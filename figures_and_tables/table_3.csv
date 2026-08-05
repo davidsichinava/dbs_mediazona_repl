@@ -1,0 +1,23 @@
+Variable,Model 1,Model 2,Model 3,Model 4,Model 5,Model 6,Model 7,Model 8,Model 9
+NESE (Memorial),-0.02~,0~,,,0.07~,,,,
+NESE (B et al),,,-0.06~,-0.07~,,0.037~,,,
+Gender controls,Y,Y,Y,Y,Y,Y,Y,Y,Y
+Branch/Force type controls,Y,Y,Y,Y,Y,Y,Y,Y,Y
+Region FEs,N,Y,N,Y,N,N,N,N,N
+Region’s ethnic demography controls,,,,,"Y, neg. sig.","Y, neg. sig.","Y, neg. sig.","Y, neg. sig.","Y, neg. sig."
+Region’s socio-economic status,,,,,-0.039,-0.039,-0.036,-0.036,-0.119
+Large city controls,,,,,0.385,0.362,0.37,0.354,1.076
+National republic controls,,,,,-0.269,-0.266,-0.284,-0.339,-0.721
+Age controls,,,,,,,"Y, sig.","Y, sig.","Y, sig."
+"NESE × Age, 30-39",,,,,-0.077,-0.057,,,
+"NESE × Age, 40+",,,,,-0.127,-0.183,,,
+Tatar or Bashkir,,,,,,,-0.021~,0.091~,0.854~
+Jews,,,,,,,-0.337,-0.36,-1.061
+"Chechen, Ingush, Daghestani",,,,,,,0.134~,0.106~,0.392~
+"Tajik, Uzbek",,,,,,,-0.251~,-0.495~,-0.975~
+Buryat,,,,,,,0.133~,0.068~,-0.819~
+Tuvan,,,,,,,-0.504,-0.713,-0.711
+Yakut,,,,,,,-11.368,-11.468,Not present
+McFadden pseudo R^2,0.1,0.205470128225834,0.1,0.0937541436213613,0.269443913056292,0.166569769502867,0.167231705001884,0.544062668455394,0.964500043266445
+AIC,54232.4355104975,53698.2502643609,61867.4330557249,61244.6309169386,49392.8406305832,56341.9576196213,56319.244078755,30854.4275458674,2460.01123903553
+N,59084,59084,67170,67170,54210,61568,61568,18198,1317
