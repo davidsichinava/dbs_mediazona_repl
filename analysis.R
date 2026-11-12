@@ -132,7 +132,7 @@ ggplot() +
   annotate("text", x = 7.85, y = 5, label = "2022 RUSSO-UKRAINE WAR", family = "Arial Narrow", size = 6.5) +
   annotate("text", x = 7.85, y = 8.4, label = "Data Generation\nProcess For DSB (2025)", family = "Arial Narrow", size = 6.5, lineheight = 0.9) +
   annotate("text", x = 7.85, y = 6.9, label = "[Data Leak Likely Originated In\nFar Eastern Military District, 2017]", family = "Arial Narrow", size = 3.5) +
-  annotate("text", x = 7.85, y = 3.1, label = "Data Generation\nProcess For DBS (2026)", family = "Arial Narrow", size = 6.5, lineheight = 0.9) +
+  annotate("text", x = 7.85, y = 3.1, label = "Data Generation\nProcess For DSB (2027)", family = "Arial Narrow", size = 6.5, lineheight = 0.9) +
   annotate("text", x = 7.85, y = 1.9, label = "[Data Scraping CAO 7.27.2026]", family = "Arial Narrow", size = 3.5) +
   coord_cartesian(xlim = c(0, 10), ylim = c(0, 10), expand = FALSE) +
   theme_void() +
@@ -719,13 +719,6 @@ writeLines(
 ## Proportional odds checks for the ordered models
 #####################################################
 
-# The ordered models assume that a variable shifts every step of the rank ladder by the
-# same amount. Two checks, for the NESE score (Model 1) and the groups (Models 3 and 4):
-# 1. Likelihood ratio test (Brant-type) of the ordered model against one in which the
-#    variable may differ at each step (nominal effects in ordinal::clm). Senior and
-#    general officers are merged: with 18 general officers the model with step-specific
-#    effects does not converge.
-# 2. Binary logits at each cut-point, with the same controls and region fixed effects.
 
 proportional_odds_test <- function(lpm, variable, model_name) {
   fixest::fixest_data(lpm, sample = "estimation") |>
