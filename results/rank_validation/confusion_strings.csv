@@ -1,0 +1,9 @@
+Regex,Enl/Sgt,Warrant,Junior,Senior,General,Officer?,No rank,Ambiguous,Total,% agree
+Enl/Sgt,142,0,0,1,0,0,0,17,160,88.8
+Warrant,0,27,0,0,0,0,0,5,32,84.4
+Junior,0,0,62,0,0,0,0,10,72,86.1
+Senior,5,0,2,84,0,0,0,10,101,83.2
+General,0,0,0,0,7,0,0,0,7,100
+Officer?,0,0,0,0,0,6,0,0,6,100
+No rank,5,0,1,0,0,0,27,0,33,81.8
+Total,152,27,65,85,7,6,27,42,411,86.4

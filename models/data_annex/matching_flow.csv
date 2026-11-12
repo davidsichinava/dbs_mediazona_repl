@@ -1,0 +1,10 @@
+Step,N
+Mediazona records,214113
+Mediazona records with a complete date of birth,196956
+Leaked file records,119960
+Leaked file records with a date of birth,97250
+Name and date of birth pairs found in both files,2111
+Pairs dropped because a side has more than one record,31
+Matched records (one to one),2080
+Matched records with known officer status,1349
+Matched records in the model sample,1349

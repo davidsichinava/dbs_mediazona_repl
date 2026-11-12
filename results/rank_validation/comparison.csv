@@ -1,0 +1,412 @@
+rank,code_claude,code_gpt,code_gemini,n,Coded,Coded_rank,regex,consensus,llms_agree,regex_agrees,officer_regex,officer_consensus
+рядовой,0,0,0,33621,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант,0,0,0,6970,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор,0,0,0,6906,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант,0,0,0,5570,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант,0,0,0,2632,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший лейтенант,2,2,2,1800,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант,2,2,2,1555,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан,2,2,2,1104,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+прапорщик,1,1,1,971,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+матрос,0,0,0,916,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина,0,0,0,739,Старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+майор,3,3,3,713,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+младший лейтенант,2,2,2,664,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший прапорщик,1,1,1,603,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший матрос,0,0,0,482,Старший матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+подполковник,3,3,3,382,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+офицер,9,9,9,143,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+полковник,3,3,3,129,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+старшина 2 статьи,0,0,0,69,Старшина 2 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина 1 статьи,0,0,0,66,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+мичман,1,1,1,45,Мичман,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший стрелок,No rank,No rank,No rank,28,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший мичман,1,1,1,26,Старший мичман,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший сержант полиции,0,0,0,25,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+майор полиции,3,3,3,23,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+главный старшина,0,0,0,21,Главный старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+капитан полиции,2,2,2,21,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+подполковник полиции,3,3,3,21,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+прапорщик полиции,1,1,1,20,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший лейтенант полиции,2,2,2,20,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+подполковник полиции в отставке,3,3,3,19,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан-лейтенант,2,2,2,16,Капитан-лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+майор полиции в отставке,3,3,3,15,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+главный корабельный старшина,0,0,0,14,Главный корабельный старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина второй статьи,0,0,0,14,Старшина 2 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+майор запаса,3,3,3,13,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой запаса,0,0,0,13,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+капитан 3 ранга,3,3,3,12,Капитан 3 ранга,3,3,3,TRUE,TRUE,TRUE,TRUE
+офицер?,9,9,9,12,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+лейтенант полиции,2,2,2,11,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+майор МВД,3,3,3,11,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник запаса,3,3,3,11,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+стрелок,No rank,No rank,No rank,11,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+младший офицер,2,2,2,10,NA,2,2,2,TRUE,TRUE,TRUE,TRUE
+подполковник в отставке,3,3,3,10,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой?,0,0,0,10,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор?,0,0,0,9,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+капитан 2 ранга,3,3,3,9,Капитан 2 ранга,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан полиции в отставке,2,2,2,9,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+подполковник МВД в отставке,3,3,3,9,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+старший лейтенант медицинской службы,2,2,2,9,Старший лейтенант медицинской службы,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант медицинской службы,2,2,2,8,Лейтенант медицинской службы,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший сержейтант,Ambiguous,0,Ambiguous,8,Младший сержант,0,0,Ambiguous,FALSE,FALSE,FALSE,FALSE
+полковник полиции в отставке,3,3,3,8,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой матрос,0,0,0,8,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина первой статьи,0,0,0,8,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+генерал-майор,4,4,4,7,Генерал-майор,4,4,4,TRUE,TRUE,TRUE,TRUE
+капитан запаса,2,2,2,7,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший сержант запаса,0,0,0,7,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший прапорщик полиции,1,1,1,7,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+майор в отставке,3,3,3,6,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+матрос рядовой,0,0,0,6,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший серйант,0,0,0,6,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+офицер запаса,9,9,9,6,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+подполковник МВД,3,3,3,6,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+сержант запаса,0,0,0,6,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший лейтенант полиции в отставке,2,2,2,6,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+генерал-лейтенант,4,4,4,5,Генерал-лейтенант,4,4,4,TRUE,TRUE,TRUE,TRUE
+капитан МВД,2,2,2,5,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+майор?,3,3,3,5,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+младший сержант?,0,0,0,5,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший срежант,0,0,0,5,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+подполковник медицинской службы,3,3,3,5,Подполковник медицинской службы,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник полиции,3,3,3,5,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой ефрейтор,0,0,0,5,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой младший сержант,Ambiguous,Ambiguous,Ambiguous,5,Младший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+сержант?,0,0,0,5,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор рядовой,0,0,0,4,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+капитан медицинской службы,2,2,2,4,Капитан медицинской службы,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант?,2,2,2,4,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+майор ФСБ в отставке,3,3,3,4,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор внутренней службы в отставке,3,3,3,4,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+младший сержант полиции,0,0,0,4,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младщий сержант,0,0,0,4,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+подполковник ФСБ,3,3,3,4,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник внутренней службы,3,3,3,4,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник юстиции,3,3,3,4,Подполковник юстиции,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник юстиции,3,3,3,4,Полковник юстиции,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой.,0,0,0,4,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант полиции,0,0,0,4,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+срочник,No rank,No rank,No rank,4,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший лейтенант запаса,2,2,2,4,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший разведчик,No rank,No rank,No rank,4,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+ефрейтор запаса,0,0,0,3,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+капитан в отставке,2,2,2,3,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан-лейтенант запаса,2,2,2,3,Капитан-лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант запаса,2,2,2,3,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+майор МВД в отставке,3,3,3,3,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор милиции в отставке,3,3,3,3,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+младший лейтенант полиции,2,2,2,3,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший сержейнт,0,0,0,3,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержейт,0,0,0,3,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший.сержант,0,0,0,3,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+подполковник ФСИН,3,3,3,3,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник милиции в отставке,3,3,3,3,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник МВД,3,3,3,3,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник внутренней службы в отставке,3,3,3,3,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+прапорщик запаса,1,1,1,3,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик медицинской службы,1,1,1,3,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик?,1,1,1,3,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+рядовой призыву,0,0,0,3,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой стрелок,0,0,0,3,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+срочник?,No rank,No rank,No rank,3,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший сержант МВД,0,0,0,3,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант рядовой,Ambiguous,Ambiguous,Ambiguous,3,Старший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старшийсержант,0,0,0,3,NA,NA,No rank,0,TRUE,FALSE,FALSE,FALSE
+cтарший лейтенант,2,2,2,2,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+cтарший матрос,0,0,0,2,Старший матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+cтарший прапорщик,1,1,1,2,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+гвардии.рядовой,0,0,0,2,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+генерал-майор МВД в отставке,4,4,4,2,Генерал-майор,4,4,4,TRUE,TRUE,TRUE,TRUE
+капитан 1 ранга,3,3,3,2,Капитан 1 ранга,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан внутренней службы,2,2,2,2,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан третьего ранга,3,3,3,2,Капитан 3 ранга,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан?,2,2,2,2,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант прапорщик,Ambiguous,Ambiguous,Ambiguous,2,Прапорщик,1,1,Ambiguous,TRUE,FALSE,FALSE,FALSE
+майор МЧС,3,3,3,2,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор внутренней службы,3,3,3,2,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор медицинской службы,3,3,3,2,Майор медицинской службы,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор полиции рядовой,Ambiguous,Ambiguous,Ambiguous,2,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+малдший сержант,0,0,0,2,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержан,0,0,0,2,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант ефрейтор,Ambiguous,Ambiguous,Ambiguous,2,Младший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+младший сержант матрос,Ambiguous,Ambiguous,Ambiguous,2,Младший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+младший сержант.,0,0,0,2,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший серйтенант,Ambiguous,Ambiguous,Ambiguous,2,Младший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+младший урядник,0,0,0,2,NA,NA,No rank,0,TRUE,FALSE,FALSE,FALSE
+млажший сержант,0,0,0,2,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+мотострелок,No rank,No rank,No rank,2,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+офицер МВД,9,9,9,2,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+подполковник МЧС,3,3,3,2,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник ФСБ в запасе,3,3,3,2,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник милиции,3,3,3,2,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник МВД в отставке,3,3,3,2,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник МЧС,3,3,3,2,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник ФСБ в отставке,3,3,3,2,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник в отставке,3,3,3,2,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник запаса,3,3,3,2,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+рядовой к,0,0,0,2,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой майор полиции в отставке,0,0,0,2,Майор,3,3,0,TRUE,FALSE,TRUE,FALSE
+рядовой подполковник полиции в отставке,0,0,0,2,Подполковник,3,3,0,TRUE,FALSE,TRUE,FALSE
+рядовой сержант,Ambiguous,Ambiguous,Ambiguous,2,Сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+рядовой срочник,0,0,0,2,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой срочной службы,0,0,0,2,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой старший сержант,Ambiguous,Ambiguous,Ambiguous,2,Старший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+сержант росгвардии,0,0,0,2,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант рядовой,Ambiguous,Ambiguous,Ambiguous,2,Сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старш. 2 статьи,0,0,0,2,Старшина 2 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший вахмистр,0,0,0,2,NA,NA,No rank,0,TRUE,FALSE,FALSE,FALSE
+старший ефрейтор,0,0,0,2,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший лейтенант МВД,2,2,2,2,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший матрос рядовой,0,0,0,2,Старший матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший огнеметчик,No rank,No rank,No rank,2,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший прапорщик внутренней службы,1,1,1,2,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший прапорщик запаса,1,1,1,2,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший сержант запаса,0,0,0,2,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант?,0,0,0,2,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержейтант,Ambiguous,0,Ambiguous,2,Старший сержант,0,0,Ambiguous,FALSE,FALSE,FALSE,FALSE
+старшина i статьи,0,0,0,2,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина старший прапорщик,Ambiguous,Ambiguous,Ambiguous,2,Старший прапорщик,1,1,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старщина 1 статьи,0,0,0,2,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+страший лейтенант,2,2,2,2,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+. матрос,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+mладший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+бичии лейтенант,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+бывший майор полиции,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+бывший полковник ФСИН,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+вардии рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+войсковой старшина,3,3,3,1,Старшина,0,0,3,TRUE,FALSE,FALSE,TRUE
+высший офицер,4,4,4,1,NA,4,4,4,TRUE,TRUE,TRUE,TRUE
+гвардии-младший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+гвардия матрос,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+гвардия сержант,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+генерал-майор в отставке,4,4,4,1,Генерал-майор,4,4,4,TRUE,TRUE,TRUE,TRUE
+генерал-майор сбу,4,4,4,1,Генерал-майор,4,4,4,TRUE,TRUE,TRUE,TRUE
+генерал-майор таможенной службы,4,4,4,1,Генерал-майор,4,4,4,TRUE,TRUE,TRUE,TRUE
+главная старшина,0,0,0,1,Главный старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+гранатометчик,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+гранатометчик штурмовой роты,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+грардии рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+доброволец. рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор ),0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор 3 разряда рядовой запаса,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтор младший лейтенант,Ambiguous,Ambiguous,Ambiguous,1,Младший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+ефрейтор сержант,Ambiguous,0,Ambiguous,1,Сержант,0,0,Ambiguous,FALSE,FALSE,FALSE,FALSE
+ефрейтор.,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+ефрейтором,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+казачий полковник,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан 3 ранга в отставке,3,3,3,1,Капитан 3 ранга,3,3,3,TRUE,TRUE,TRUE,TRUE
+капитан ?,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан МВД в отставке,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан МЧС,2,3,2,1,Капитан,2,2,2,FALSE,TRUE,TRUE,TRUE
+капитан ФСБ,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан вс россии,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан ефрейтор,Ambiguous,Ambiguous,Ambiguous,1,Капитан,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+капитан милиции,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан младший сержант,Ambiguous,Ambiguous,Ambiguous,1,Младший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+капитан пограничных войск в отставке,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан полиции в запасе,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан росгвардии,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан таможенной службы,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан юстиции,2,2,2,1,Капитан юстиции,2,2,2,TRUE,TRUE,TRUE,TRUE
+капитан-лейтенант капитан 3 ранга,Ambiguous,Ambiguous,Ambiguous,1,Капитан 3 ранга,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+капитана спецназа гру,2,2,2,1,Капитан,2,2,2,TRUE,TRUE,TRUE,TRUE
+корабельный старшина,0,0,0,1,Старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+"лейтенант ""доброволец""",2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант МВД,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант к,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант майор МВД,Ambiguous,Ambiguous,Ambiguous,1,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+лейтенант милиции,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант полиции в отставке,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+лейтенант полиции прапорщик,Ambiguous,Ambiguous,Ambiguous,1,Прапорщик,1,1,Ambiguous,TRUE,FALSE,FALSE,FALSE
+лейтенант полиции старший сержант,Ambiguous,Ambiguous,Ambiguous,1,Старший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+м-б. майор полиции,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+м-б. рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+м-б? прапорщик,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+м-б??? майор,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор ФСБ запаса,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор ФСБ?,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор ФСИН в отставке,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор в запасе,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор в отставке лейтенант,2,2,2,1,Майор,3,3,2,TRUE,FALSE,TRUE,TRUE
+майор в отставке?,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор внутренних войск,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор военной контрразведки ФСБ,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор м-б?,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор милиции,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор полиции в запасе,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор полиции в отставке матрос,0,0,0,1,Майор,3,3,0,TRUE,FALSE,TRUE,FALSE
+майор рядовой,Ambiguous,Ambiguous,Ambiguous,1,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+майор спецназа,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майор спецназа ФСКН в отставке,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+майора милиции в отставке,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+матрос ефрейтор,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+матрос мсо мср мсб,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+матрос.,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+матрос. разведчик,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+младгий сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младшего сержанта.,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младшей сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший вахмистр,0,0,0,1,NA,NA,No rank,0,TRUE,FALSE,FALSE,FALSE
+младший ефрейтор,0,0,Ambiguous,1,Ефрейтор,0,0,0,FALSE,TRUE,FALSE,FALSE
+младший исержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший лейтенант внутренней службы,2,2,2,1,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший лейтенант медицинской службы,2,2,2,1,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший лейтенант —,2,2,2,1,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший лейтенант?,2,2,2,1,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+младший серейтенант,Ambiguous,Ambiguous,Ambiguous,1,Младший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+младший сержант ),0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант ФСБ,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант внутренней службы,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант военная часть:,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант гвардии,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержант майор МВД,Ambiguous,Ambiguous,Ambiguous,1,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+младший сержант рядовой,Ambiguous,Ambiguous,Ambiguous,1,Младший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+младший сержант стрелок-наводчик,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержейант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младший сержнт,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младшший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+младщий лейтенант,2,2,2,1,Младший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+мледший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+млпдший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+на должности гранатометчика первого мотострелкового отделения третьего мотострелкового взвода,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+офицер ВМФ,9,9,9,1,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+офицер в отставке,9,9,9,1,NA,9,9,9,TRUE,TRUE,TRUE,TRUE
+офицер запаса старший лейтенант,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+офицер лейтенант,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+офицер-лейтенант,2,2,2,1,Лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+подполковник МВД младший сержант,Ambiguous,Ambiguous,Ambiguous,1,Подполковник,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+подполковник МВД?,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник ФСБ запаса,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник ФСИН в отставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник авиации в отставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник в запасе,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник полиции в оставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник полиции в отставке старший лейтенант,2,2,2,1,Подполковник,3,3,2,TRUE,FALSE,TRUE,TRUE
+подполковник росгвардии,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник росгвардии в отставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник собр,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник таможенной службы,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник фссп в отставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник юстиции в отставке,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+подполковник?,3,3,3,1,Подполковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник ФСБ,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник ФСИН,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник внутренней службы,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник медицинской службы в отставке,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник полиции в отставке рядовой вс рф,0,0,0,1,Полковник,3,3,0,TRUE,FALSE,TRUE,FALSE
+полковник таможенной службы,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+полковник юстиции в оставке,3,3,3,1,Полковник,3,3,3,TRUE,TRUE,TRUE,TRUE
+получил звание старшего сержанта. был командиром миномёта.,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+прапорщик МЧС,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик ФСБ,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик ФСИН капитан,Ambiguous,Ambiguous,Ambiguous,1,Прапорщик,1,1,Ambiguous,TRUE,FALSE,FALSE,FALSE
+прапорщик военной медицинской службы,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик медслужбы,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик полиции?,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик старшина медицинской роты,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик старшина роты,1,1,1,1,Прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+прапорщик? младший лейтенант?,Ambiguous,Ambiguous,Ambiguous,1,Младший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+разведчик мотострелкового отделения,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+разведчик-снайпер разведвзвода,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+ррядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой - контракт,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой 3 разряда,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой ?,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой \,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой гранатометчик мотострелкового отделения мотострелкового взвода мотострелковой роты мотострелкового батальона войсковой части,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой гранатомётчик 228 мсп,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой доброволец?,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой затем младший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой капитан,Ambiguous,Ambiguous,Ambiguous,1,Капитан,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+рядовой лейтенант полиции,Ambiguous,Ambiguous,Ambiguous,1,Лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+рядовой майор МВД в отставке,0,0,0,1,Майор,3,3,0,TRUE,FALSE,TRUE,FALSE
+рядовой мотострелкового отделения,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой оператор,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой повышен до ефрейтора во время службы,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой подполковник внутренней службы,Ambiguous,Ambiguous,Ambiguous,1,Подполковник,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+рядовой полковник юстиции,Ambiguous,Ambiguous,Ambiguous,1,Полковник,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+рядовой приказ командира войсковой части №237 от,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой стрелкового взвода,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой чвк,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+рядовой-матрос,0,0,0,1,Матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант МВД,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант в артиллерийском взводе,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант внутренних войск,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант водитель-стрелок,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант гвардии матрос,Ambiguous,Ambiguous,Ambiguous,1,Матрос,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+сержант м-б?,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант младший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант старший матрос,Ambiguous,0,Ambiguous,1,Старший матрос,0,0,Ambiguous,FALSE,FALSE,FALSE,FALSE
+сержант стрелок-сапер,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант фото?,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+сержант.,0,0,0,1,Сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+стааший лейтенант,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старгина 1 статьи,0,0,0,1,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старш. 1 статьи,0,0,0,1,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший лейстенант,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант в отставке,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант внутренней службы,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант гибдд,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант майор полиции,Ambiguous,Ambiguous,Ambiguous,1,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+старший лейтенант милиции,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант младший сержант,Ambiguous,Ambiguous,Ambiguous,1,Старший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+старший лейтенант юстиции,2,2,2,1,Старший лейтенант юстиции,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтенант.,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший лейтинант,2,2,2,1,Старший лейтенант,2,2,2,TRUE,TRUE,TRUE,TRUE
+старший матрос ефрейтор,0,0,0,1,Старший матрос,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший митчман,1,1,1,1,Старший мичман,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший наводчик,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший наводчик стрелкового отделения рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший оперуполномоченный третьего боевого отделения отряда,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший прапорщик милиции,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший прапорщик милиции в отставке,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший прапорщик полиции в отставке,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший прапорщик?,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старший разведчик-пулемётчик,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший сапер,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший сапёр,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший сержан,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант .,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант ? старший лейтенант ?,Ambiguous,Ambiguous,Ambiguous,1,Старший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+старший сержант лейтенант,Ambiguous,Ambiguous,Ambiguous,1,Старший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старший сержант майор полиции,Ambiguous,Ambiguous,Ambiguous,1,Майор,3,3,Ambiguous,TRUE,FALSE,TRUE,FALSE
+старший сержант младший лейтенант,Ambiguous,Ambiguous,Ambiguous,1,Младший лейтенант,2,2,Ambiguous,TRUE,FALSE,TRUE,FALSE
+старший сержант полиции в отставке,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержант.,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержейт,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший сержейтенант,Ambiguous,Ambiguous,Ambiguous,1,Старший сержант,0,0,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старший снайпер,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший стрелок гранатометного взвода,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший стрелок ефрейтор,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший стрелок мотострелкового отделения ефрейтор,0,0,0,1,Ефрейтор,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший стрелок мотострелкового отделения младший сержант,0,0,0,1,Младший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+старший стрелок штурмовой роты,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший стрелок-сапёр,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+старший урядник,0,0,0,1,NA,NA,No rank,0,TRUE,FALSE,FALSE,FALSE
+старшийлейтенант,2,2,2,1,NA,NA,No rank,2,TRUE,FALSE,FALSE,TRUE
+старшийпрапорщик,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+старшийсержант мобилиз старшина 1 старший к старшина 1 статьи,0,0,0,1,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина 1 статьи?,0,0,0,1,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина 1ой статьи,0,0,0,1,Старшина 1 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина 2-ой статьи,0,0,0,1,Старшина 2 статьи,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина запаса,0,0,0,1,Старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина полиции,0,0,0,1,Старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина полиции в отставке,0,0,0,1,Старшина,0,0,0,TRUE,TRUE,FALSE,FALSE
+старшина прапорщик,Ambiguous,Ambiguous,Ambiguous,1,Старший прапорщик,1,1,Ambiguous,TRUE,FALSE,FALSE,FALSE
+старщий прапорщик,1,1,1,1,Старший прапорщик,1,1,1,TRUE,TRUE,FALSE,FALSE
+сташий сержант,0,0,0,1,Старший сержант,0,0,0,TRUE,TRUE,FALSE,FALSE
+стрелок мотострелкового батальона,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+стрелок мотострелкового отделения рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+стрелок мотострелковой роты,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+стрелок парашютно-десантной роты рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+стрелок рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+стрелок штурмовой роты,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+стрелок-помощник гранатометчика и рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE
+стрелок-помощник гранатомётчика,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+стрелок-радиотелефонист,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+стрелок-санитар,No rank,No rank,No rank,1,NA,NA,No rank,No rank,TRUE,TRUE,FALSE,FALSE
+️майор,3,3,3,1,Майор,3,3,3,TRUE,TRUE,TRUE,TRUE
+️рядовой,0,0,0,1,Рядовой,0,0,0,TRUE,TRUE,FALSE,FALSE

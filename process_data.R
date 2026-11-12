@@ -1,84 +1,98 @@
+# Run from the repository root. This reads raw JSON cases that we pulled from the Mediazona website (please refer to the
+# download_data.R file for details), classifier models and
+# ancillary lookups. Outputs are classifier input/results and a dated processed CSV.
+# To speed up the process, the JSON cache contains source names; keep that local alongside the raw data.
+
 library(tidyverse)
-library(jsonlite)
+
+# Source helper functions for age group classification, caching and rank/force type coding
+
+source("helpers/age_groups.R")
+source("helpers/rank_force_regex.R", encoding = "UTF-8")
+source("helpers/read_cases.R")
 
 # List files and read JSON files into a data frame
 
-json_files <- list.files("raw_json/json_cases/", full.names = TRUE)
+json_files <- list.files("raw_json/json_cases/", pattern = "\\.json$",
+                         full.names = TRUE, ignore.case = TRUE)
 
-# Note that this takes a fair bit of time to run, as it reads 
-# in all the JSON files and flattens them into a single data frame.
-# Disable if you have syncing services such as Dropbox or OneDrive, as they may interfere with the reading of files.
+# First run parses every file; later runs reuse unchanged batches. File paths,
+# sizes and modification times invalidate the cache when the source changes.
+# Delete processed_data/cache/json_cases to rebuild, or use cache_dir = NULL.
+# Download synced source files locally before running; remote placeholders still
+# incur download latency on the first read.
 
-cases_df <- map_dfr(json_files, function(file) {
-  json_data <- fromJSON(file, flatten = TRUE)
-  if (length(json_data) == 0) return(NULL)
-  json_data[sapply(json_data, is.null)] <- NA
-  as_tibble(json_data) |>
-    mutate(file_name = basename(file))
-})
+cases_df <- read_cases(json_files)
+dir.create("processed_data", showWarnings = FALSE)
+dir.create("results", showWarnings = FALSE)
 
-# Save the processed data frame to a CSV file
+# Split names and infer sex (1 = male, 2 = female) through patronymic heuristics;
+# unmatched names currently default to male.
 
-cases_df |> 
-  separate(name, into = c("last_name", "first_name", "patronymic"), sep = " ", extra = "merge", remove = F) |> 
+cases_df |>
+  distinct() |> # Remove identical records that may have been duplicated in the source files
+  separate(name, into = c("last_name", "first_name", "patronymic"), sep = " ", extra = "merge", remove = FALSE) |>
   mutate(
     across(
-      first_name:patronymic, ~ str_trim(str_squish(.x))
+      first_name:patronymic, ~ str_squish(.x)
     ),
     sex = case_when(
     # Infer sex from patronymic names
-      str_detect(patronymic, "ч$|Ч$|лы$|ЛЫ$|ли$|ЛИ$|лу$|ЛУ$") == T ~ 1,
-      str_detect(patronymic, "а$|А$|зы$|ЗЫ$") == T ~ 2,
-      str_detect(last_name, "ва$|вa-|на$|НА$|ВА$") == T ~ 2,
-      str_detect(last_name, "в$|н$|Н$|В$") == T ~ 1,
-      str_detect(first_name, "Раса|Гюльнара") == T ~ 2,
-      T ~ 1
-    ),
-    age_group = case_when(
-      age == 0 ~ 98, # Missing
-      age < 25 ~ 1, #  "<24",
-      age >=25 & age < 30 ~ 2, # 
-      age >= 30 & age < 35 ~ 3,
-      age >= 35 & age < 40 ~ 4,
-      age >=40 ~ 5,
-      T ~ 98
-    ),
-    age_group2 = case_when(
-      age == 0 ~ 98, # Missing
-      age < 29 ~ 1, #  "<30",
-      age >=30 & age < 40 ~ 2, # "30-39",
-      age >= 40 ~ 3, # "40+",
+      str_detect(patronymic, "ч$|Ч$|лы$|ЛЫ$|ли$|ЛИ$|лу$|ЛУ$") ~ 1,
+      str_detect(patronymic, "а$|А$|зы$|ЗЫ$") ~ 2,
+      str_detect(last_name, "ва$|вa-|на$|НА$|ВА$") ~ 2,
+      str_detect(last_name, "в$|н$|Н$|В$") ~ 1,
+      str_detect(first_name, "Раса|Гюльнара") ~ 2,
+      TRUE ~ 1
     )
   ) -> mz_proc
+
+mz_proc |>
+  bind_cols(classify_age_groups(mz_proc$age)) -> mz_proc
 
 # Subset first and last names so that it is ready for applying the Bessudnov et al.
 # nationality classifier
 
-mz_proc |> 
-  select(last_name, first_name) |> 
-  write.csv("processed_data/mz_lf.csv", row.names = F)
+mz_proc |>
+  select(last_name, first_name) |>
+  write_csv("processed_data/mz_lf.csv", na = "")
 
-# Run the predict_nationality_bsd.py script in the terminal to generate nationality predictions using the Bessudnov et al. classifier, which will save the results in a CSV file.
-# alternatively, you can run the script from R. Note that 
-
-system("py predict_nationality_bsd.py")
+# Generate classifier results before joining them. Stop on failure instead of
+# silently using CSVs left over from an earlier run. Requires the Windows Python
+# launcher and the classifier's Python dependencies/models. 
+classifier_python <- Sys.getenv("PYTHON_EXECUTABLE", unset = "py")
+classifier_status <- system2(classifier_python, "predict_nationality_bsd.py")
+if (classifier_status != 0L) stop("Nationality classifier failed; processing stopped.")
 
 # Import the processed data frame back into R and add ancillary columns
 
 read_csv("results/mz_lf_categorical.csv") |>distinct() -> bsd_natl_cats
 read_csv("results/mz_lf_probs.csv") |>distinct() -> bsd_natl_probs
 
-# Memorial nationality data is alreay processed. Please refer to 
+classifier_input_keys <- mz_proc |> distinct(first_name, last_name) |>
+  filter(!is.na(first_name), !is.na(last_name), first_name != "", last_name != "")
+for (lookup in list(bsd_natl_cats, bsd_natl_probs)) {
+  if (nrow(anti_join(classifier_input_keys, lookup, by = c("first_name", "last_name"))) > 0) {
+    stop("Classifier lookup keys do not match the UTF-8 source names; processing stopped.")
+  }
+}
+if (!"BelRusUkr" %in% bsd_natl_cats$agr_ethnos) {
+  stop("Classifier output has lost the expected baseline category; check input encoding and model runtime.")
+}
+
+# Memorial nationality data is already processed. Please refer to
 # our 2025 paper for full details and a replicable pipeline
 
 read_csv("results/last_names.csv") -> mem_natl
 
-# Append nationality predictions to the main data frame
+# Append predictions by name pair and Memorial data by surname. These lookups
+# should contain one row per join key; distinct() above removes only identical
+# rows, so conflicting predictions could still multiply casualty rows.
 
-mz_proc |> 
+mz_proc |>
   left_join(
     bsd_natl_cats, by = c("first_name", "last_name")
-  ) |> 
+  ) |>
   left_join(
     bsd_natl_probs, by = c("first_name", "last_name")
   ) |>
@@ -87,9 +101,7 @@ mz_proc |>
   ) -> mz_proc_nationalities
 
 
-# Source helper functions for calculating force type and ranks
-
-source("helpers/rank_force_regex.R")
+# Build lookup tables from unique source labels using the sourced coding rules.
 
 ranks_coded <- generate_ranks(mz_proc_nationalities$rank)
 force_types <- generate_force_types(mz_proc_nationalities$type)
@@ -99,10 +111,26 @@ force_types <- generate_force_types(mz_proc_nationalities$type)
 census_econ_upd <- readxl::read_excel("ancillary_data/ancillary_data.xlsx", sheet = "census_econ_upd")
 fed_okrug_lookup_tab <- readxl::read_excel("ancillary_data/ancillary_data.xlsx", sheet = "geography")
 
-mz_proc_nationalities |> 
+# Check morpekhs, VDV, vagner
+
+mz_proc_nationalities |>
+  filter(str_detect(type, "орпех")) |> nrow() -> morpekhs
+print(morpekhs)
+
+mz_proc_nationalities |>
+  filter(str_detect(type, "ВДВ")) |> nrow() -> vdv
+print(vdv)
+
+mz_proc_nationalities |>
+  filter(str_detect(type, "вагнер")) |> nrow() -> vagner
+print(vagner)
+
+
+mz_proc_nationalities |>
   left_join(
-    ranks_coded |> select(rank, Coded, Coded_rank), by = "rank"
-  ) |> 
+    ranks_coded |> select(rank, Coded, Coded_rank, rank_num, rank_branch, officer,
+                          rank_missing_source, rank_coding_status), by = "rank"
+  ) |>
   left_join(
     force_types, by = "type"
   ) |>
@@ -110,15 +138,8 @@ mz_proc_nationalities |>
     census_econ_upd, by = "region"
   ) |>
 mutate(
-    rank_large_f = factor(
-      Coded_rank, levels = c(0:4), labels = c("Enlisted", "Sergeants", "Junior officers", "Senior officers", "General officers")
-    ),
-    age_group = factor(age_group, levels = c(1, 2, 3, 4, 5, 98), labels = c(
-      "<24", "25-29", "30-34", "35-40", "40+", "Missing"
-    )),
-    age_group2 = factor(age_group2, levels = c(1, 2, 3, 98), labels = c(
-      "<30", "30-39", "40+", "Missing"
-    )),
+    rank_large_f = rank_large_factor(Coded_rank),
+    rank_group_f = rank_group_factor(Coded_rank, rank_num),
     force_type = case_when(
       type_edited == "Army" ~ 1,
       type_edited == "Navy" ~ 2,
@@ -132,24 +153,27 @@ mutate(
     force_type = factor(force_type, levels = c(1, 2, 3, 4, 5, 6, 7, 98), labels = c(
       "Army", "Navy", "PMC", "Incarcerated", "Mobilized", "Volunteers", "Other", "No data"
     )),
+    # Complement of the three East Slavic Memorial probabilities. Missing
+    # classifier/lookup probabilities remain NA rather than becoming zero.
     ethn_non_e_slavs = 1-ethn_1-ethn_2-ethn_11,
-    # millionaires
+    # Indicator for residence in the listed cities with populations over 1 million.
     millionaires = case_when(
       locationName %in% c(
         "Волгоград", "Воронеж", "Екатеринбург", "Казань", "Москва", "Нижний Новгород", "Новосибирск", "Омск", "Пермь", "Ростов-на-Дону", "Самара", "Санкт-Петербург", "Уфа", "Челябинск", "Красноярск", "Краснодар"
       ) ~ 1,
-      T ~ 0
+      TRUE ~ 0
     ),
+    # Study-defined list includes national republics and autonomous territories.
     national_republics = case_when(
       region %in% c(
         "Ненецкий автономный округ", "Кабардино-Балкарская Республика",
-        "Коми-Пермяцкий АО", "Ненецкий АО", "Республика Адыгея", "Республика Алтай", "Республика Башкортостан", "Республика Бурятия", 
-        "Республика Дагестан", "Республика Ингушетия", "Республика Кабардино-Балкария", "Республика Калмыкия", "Республика Карачаево-Черкесия", 
+        "Коми-Пермяцкий АО", "Ненецкий АО", "Республика Адыгея", "Республика Алтай", "Республика Башкортостан", "Республика Бурятия",
+        "Республика Дагестан", "Республика Ингушетия", "Республика Кабардино-Балкария", "Республика Калмыкия", "Республика Карачаево-Черкесия",
         "Республика Карелия", "Республика Коми", "Республика Марий Эл", "Республика Мордовия", "Республика Саха (Якутия)",
-         "Республика Северная Осетия-Алания", "Республика Татарстан", "Республика Тыва", "Республика Хакасия", "Республика Чувашия", 
+         "Республика Северная Осетия-Алания", "Республика Татарстан", "Республика Тыва", "Республика Хакасия", "Республика Чувашия",
          "Удмуртская Республика", "Ханты-Мансийский автономный округ - Югра", "Чувашская Республика", "Чеченская Республика", "Чукотский автономный округ", "Ямало-Ненецкий автономный округ"
       ) ~ 1,
-      T ~ 0
+      TRUE ~ 0
     ),
     agr_ethnos = fct_relevel(agr_ethnos, "BelRusUkr", after = 0L),
     nese_bessudnov = 1-BelRusUkr_agr
@@ -160,19 +184,21 @@ mutate(
 
 # Clean up unnecessary variables
 
-mz_natl_ranks_ethn_type |>  
+mz_natl_ranks_ethn_type |>
   select(
     c(
       uid, name, last_name, first_name, patronymic, sex, age, birth, death,
       age_group, age_group2, source, file_name, ethnos, agr_ethnos,
-      nese_bessudnov, ethn_non_e_slavs, rank_large_f, force_type,
-      quintile, millionaires, ethn_category, national_republics, region, federal_district 
+      nese_bessudnov, ethn_non_e_slavs, rank_large_f, rank_group_f, officer,
+      rank_missing_source, rank_coding_status, rank_num, rank_branch, force_type,
+      quintile, millionaires, ethn_category, national_republics, region, federal_district
     )
   ) -> mz_natl_ranks_ethn_type_write
 
-# Save the final processed data frame to a CSV file
+# Save the final processed data frame. Re-running on the same day overwrites
+# this path. This export retains names; it is not the de-identified public file.
 
 path_processed_data <- paste0("processed_data/mediazona_cases_processed_", Sys.Date(), ".csv")
 
-mz_natl_ranks_ethn_type_write |> 
+mz_natl_ranks_ethn_type_write |>
   write_csv(path_processed_data)

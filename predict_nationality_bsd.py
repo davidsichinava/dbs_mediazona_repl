@@ -18,6 +18,14 @@ import os
 import sys
 from pathlib import Path
 
+# Windows consoles often default to a legacy codepage (e.g. cp1252) that can't
+# encode characters like "→" used in status messages below. Force UTF-8 for
+# stdout/stderr so the script doesn't crash on non-ASCII output regardless of
+# the system codepage.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 HERE = Path(__file__).resolve().parent
 MLPIPELINE = HERE / "ruEthnicNamesPublic" / "mlPipeline"
 DATA_CSV = HERE / "processed_data" / "mz_lf.csv"

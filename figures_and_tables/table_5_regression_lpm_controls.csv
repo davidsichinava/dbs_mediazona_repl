@@ -1,0 +1,13 @@
+model,variable,included,n_terms,p_value,status
+Model 1,force_type,TRUE,7,6.162164252186348e-45,OK
+Model 1,age_group2,TRUE,3,1.1301210011696816e-16,OK
+Model 2,force_type,TRUE,7,6.733228124285656e-45,OK
+Model 2,age_group2,TRUE,3,2.8113513063759103e-15,OK
+Model 3,force_type,TRUE,7,5.0769496795166985e-45,OK
+Model 3,age_group2,TRUE,3,1.1453341480843123e-16,OK
+Model 4,force_type,TRUE,2,1.2039680398520725e-10,OK
+Model 4,age_group2,TRUE,3,6.444714549955597e-4,OK
+Model 5,force_type,TRUE,7,1.1558469135074864e-17,OK
+Model 5,age_group2,TRUE,3,2.477990688493136e-44,OK
+Model 6,force_type,TRUE,2,1.584606908091322e-9,OK
+Model 6,age_group2,TRUE,3,8.080546953975589e-41,OK

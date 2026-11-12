@@ -1,0 +1,412 @@
+input_echo,rank_text,rank_group,service,status,multiple_ranks,uncertain_marker,position_or_status_only,other_ranks,confidence,note,input_tokens,output_tokens,cached_input_tokens,error,rank,n,coder,echo_ok
+Rank field: рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,12,115,2065,NA,рядовой,33621,gpt,FALSE
+Rank field: младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,115,2065,NA,младший сержант,6970,gpt,FALSE
+Rank field: ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,111,2065,NA,ефрейтор,6906,gpt,FALSE
+Rank field: сержант,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,147,2065,NA,сержант,5570,gpt,FALSE
+Rank field: старший сержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,144,2065,NA,старший сержант,2632,gpt,FALSE
+Rank field: старший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,161,2065,NA,старший лейтенант,1800,gpt,FALSE
+Rank field: лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,130,2065,NA,лейтенант,1555,gpt,FALSE
+Rank field: капитан,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,12,112,2065,NA,капитан,1104,gpt,FALSE
+Rank field: прапорщик,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,131,2065,NA,прапорщик,971,gpt,FALSE
+Rank field: матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,2077,118,0,NA,матрос,916,gpt,FALSE
+Rank field: старшина,старшина,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,141,2065,NA,старшина,739,gpt,FALSE
+Rank field: майор,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,12,116,2065,NA,майор,713,gpt,FALSE
+Rank field: младший лейтенант,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,124,2065,NA,младший лейтенант,664,gpt,FALSE
+Rank field: старший прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,121,2065,NA,старший прапорщик,603,gpt,FALSE
+Rank field: старший матрос,старший матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,14,122,2065,NA,старший матрос,482,gpt,FALSE
+Rank field: подполковник,подполковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,149,2065,NA,подполковник,382,gpt,FALSE
+Rank field: офицер,NA,"Officer, level unknown",Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,136,2065,NA,офицер,143,gpt,FALSE
+Rank field: полковник,полковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,117,2065,NA,полковник,129,gpt,FALSE
+Rank field: старшина 2 статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,127,2065,NA,старшина 2 статьи,69,gpt,FALSE
+Rank field: старшина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,144,2065,NA,старшина 1 статьи,66,gpt,FALSE
+Rank field: мичман,мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,13,105,2065,NA,мичман,45,gpt,FALSE
+Rank field: старший стрелок,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,126,2065,NA,старший стрелок,28,gpt,FALSE
+Rank field: старший мичман,старший мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,15,153,2065,NA,старший мичман,26,gpt,FALSE
+Rank field: старший сержант полиции,старший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции указывает на специальное звание; применено правило R4.,16,304,2065,NA,старший сержант полиции,25,gpt,FALSE
+Rank field: майор полиции,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции указывает на специальное звание; майор соответствует группе старших офицеров.,13,163,2065,NA,майор полиции,23,gpt,FALSE
+Rank field: главный старшина,главный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,14,123,2065,NA,главный старшина,21,gpt,FALSE
+Rank field: капитан полиции,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"«Капитан полиции» — специальное звание, отнесённое к группе младших офицеров.",13,160,2065,NA,капитан полиции,21,gpt,FALSE
+Rank field: подполковник полиции,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции обозначает специальное звание.,15,202,2065,NA,подполковник полиции,21,gpt,FALSE
+Rank field: прапорщик полиции,прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Прапорщик полиции — специальное звание.,14,179,2065,NA,прапорщик полиции,20,gpt,FALSE
+Rank field: старший лейтенант полиции,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Специальное звание полиции отнесено к соответствующему воинскому званию.,17,213,2065,NA,старший лейтенант полиции,20,gpt,FALSE
+Rank field: подполковник полиции в отставке,Подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Подполковник полиции — специальное звание; звание в отставке кодируется как звание на момент смерти.,19,221,2065,NA,подполковник полиции в отставке,19,gpt,FALSE
+Rank field: капитан-лейтенант,капитан-лейтенант,Junior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,124,2065,NA,капитан-лейтенант,16,gpt,FALSE
+Rank field: майор полиции в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание полиции.,17,198,2065,NA,майор полиции в отставке,15,gpt,FALSE
+главный корабельный старшина,главный корабельный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,17,124,2065,NA,главный корабельный старшина,14,gpt,TRUE
+Rank field: старшина второй статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,15,159,2065,NA,старшина второй статьи,14,gpt,FALSE
+Rank field: майор запаса,майор,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,«Запаса» обозначает статус и не меняет группу звания.,14,166,2065,NA,майор запаса,13,gpt,FALSE
+Rank field: рядовой запаса,рядовой,Enlisted,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,14,115,2065,NA,рядовой запаса,13,gpt,FALSE
+Rank field: капитан 3 ранга,капитан 3 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,120,2065,NA,капитан 3 ранга,12,gpt,FALSE
+Rank field: офицер?,офицер,"Officer, level unknown",Not stated,None stated,FALSE,TRUE,FALSE,,high,,14,183,2065,NA,офицер?,12,gpt,FALSE
+Rank field: лейтенант полиции,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Police rank coded as the equivalent military rank.,15,174,2065,NA,лейтенант полиции,11,gpt,FALSE
+Rank field: майор МВД,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,«Майор МВД» is treated as a special-service rank.,13,278,2065,NA,майор МВД,11,gpt,FALSE
+Rank field: подполковник запаса,подполковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank.,16,211,2065,NA,подполковник запаса,11,gpt,FALSE
+Rank field: стрелок,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,12,113,2065,NA,стрелок,11,gpt,FALSE
+Rank field: младший офицер,младший офицер,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,186,2065,NA,младший офицер,10,gpt,FALSE
+Rank field: подполковник в отставке,подполковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,18,130,2065,NA,подполковник в отставке,10,gpt,FALSE
+Rank field: рядовой?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,13,138,2065,NA,рядовой?,10,gpt,FALSE
+Rank field: ефрейтор?,ефрейтор,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,14,160,2065,NA,ефрейтор?,9,gpt,FALSE
+Rank field: капитан 2 ранга,капитан 2 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,128,2065,NA,капитан 2 ранга,9,gpt,FALSE
+Rank field: капитан полиции в отставке,капитан,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Retired police special-service rank; retained as the rank at death.,17,187,2065,NA,капитан полиции в отставке,9,gpt,FALSE
+Rank field: подполковник МВД в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,"Подполковник МВД — специальное звание, соответствующее воинскому званию подполковника.",19,256,2065,NA,подполковник МВД в отставке,9,gpt,FALSE
+старший лейтенант медицинской службы,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,19,121,2065,NA,старший лейтенант медицинской службы,9,gpt,TRUE
+Rank field: лейтенант медицинской службы,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,152,2065,NA,лейтенант медицинской службы,8,gpt,FALSE
+Rank field: младший сержейтант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в названии звания.,16,143,2065,NA,младший сержейтант,8,gpt,FALSE
+Rank field: полковник полиции в отставке,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Трактовано как специальное звание полиции в отставке.,18,238,2065,NA,полковник полиции в отставке,8,gpt,FALSE
+Rank field: рядовой матрос,рядовой матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,,medium,"Both ranks are in the enlisted group, so the group is coded and both are retained.",14,296,2065,NA,рядовой матрос,8,gpt,FALSE
+Rank field: старшина первой статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,15,170,2065,NA,старшина первой статьи,8,gpt,FALSE
+Rank field: генерал-майор,генерал-майор,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,136,2065,NA,генерал-майор,7,gpt,FALSE
+Rank field: капитан запаса,капитан,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank group.,14,125,2065,NA,капитан запаса,7,gpt,FALSE
+Rank field: младший сержант запаса,младший сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Статус запаса не меняет группу ранга.,17,209,2065,NA,младший сержант запаса,7,gpt,FALSE
+Rank field: старший прапорщик полиции,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Police rank coded as a special-service rank under R4.,16,173,2065,NA,старший прапорщик полиции,7,gpt,FALSE
+Rank field: майор в отставке,майор,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Применено правило для звания в отставке.,16,165,2065,NA,майор в отставке,6,gpt,FALSE
+Rank field: матрос рядовой,матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,рядовой,medium,Оба звания относятся к группе рядовых; указан матрос как военно-морское звание.,14,291,2065,NA,матрос рядовой,6,gpt,FALSE
+младший серйант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована очевидная опечатка в слове «сержант».,15,161,2065,NA,младший серйант,6,gpt,TRUE
+Rank field: офицер запаса,NA,"Officer, level unknown",Not stated,Reserve,FALSE,FALSE,FALSE,,high,,15,170,2065,NA,офицер запаса,6,gpt,FALSE
+подполковник МВД,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МВД трактуется как специальная служба.,15,333,2065,NA,подполковник МВД,6,gpt,TRUE
+Rank field: сержант запаса,сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank group.,15,127,2065,NA,сержант запаса,6,gpt,FALSE
+Rank field: старший лейтенант полиции в отставке,старший лейтенант,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодирована отставная специальная полицейская звание по эквиваленту воинского звания.,21,203,2065,NA,старший лейтенант полиции в отставке,6,gpt,FALSE
+Rank field: генерал-лейтенант,генерал-лейтенант,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,130,2065,NA,генерал-лейтенант,5,gpt,FALSE
+Rank field: капитан МВД,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МВД трактовано как специальная служба; звание капитана отнесено к младшим офицерам.,13,327,2065,NA,капитан МВД,5,gpt,FALSE
+Rank field: майор?,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,13,145,2065,NA,майор?,5,gpt,FALSE
+Rank field: младший сержант?,младший сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,high,,16,178,2065,NA,младший сержант?,5,gpt,FALSE
+Rank field: младший срежант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «срежант».,15,174,2065,NA,младший срежант,5,gpt,FALSE
+Rank field: подполковник медицинской службы,подполковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,198,2065,NA,подполковник медицинской службы,5,gpt,FALSE
+Rank field: полковник полиции,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции указывает на специальное звание; полковник относится к старшему офицерскому составу.,14,210,2065,NA,полковник полиции,5,gpt,FALSE
+Rank field: рядовой ефрейтор,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор,medium,Two military ranks from the same group are listed without an order.,15,263,2065,NA,рядовой ефрейтор,5,gpt,FALSE
+Rank field: рядовой младший сержант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; младший сержант,medium,Два воинских звания разных групп указаны без пояснения их последовательности.,17,205,2065,NA,рядовой младший сержант,5,gpt,FALSE
+Rank field: сержант?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,high,,14,143,2065,NA,сержант?,5,gpt,FALSE
+Rank field: ефрейтор рядовой,ефрейтор,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,"Both ranks are enlisted ranks, so the rank group is clear, but the text gives no cue about which rank was held.",15,296,2065,NA,ефрейтор рядовой,4,gpt,FALSE
+Rank field: капитан медицинской службы,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,139,2065,NA,капитан медицинской службы,4,gpt,FALSE
+Rank field: лейтенант?,лейтенант,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,15,154,2065,NA,лейтенант?,4,gpt,FALSE
+Rank field: майор ФСБ в отставке,майор,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,high,,19,191,2065,NA,майор ФСБ в отставке,4,gpt,FALSE
+Rank field: майор внутренней службы в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Retired special-service rank.,19,208,2065,NA,майор внутренней службы в отставке,4,gpt,FALSE
+Rank field: младший сержант полиции,младший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Police rank treated as a special-service rank under R4.,16,205,2065,NA,младший сержант полиции,4,gpt,FALSE
+Rank field: младщий сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка: «младщий» → «младший».,15,175,2065,NA,младщий сержант,4,gpt,FALSE
+Rank field: подполковник ФСБ,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,17,158,2065,NA,подполковник ФСБ,4,gpt,FALSE
+Rank field: подполковник внутренней службы,подполковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,Внутренняя служба указывает на специальное звание; закодирован эквивалентный воинский ранг.,17,176,2065,NA,подполковник внутренней службы,4,gpt,FALSE
+подполковник юстиции,подполковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,high,justice,17,236,2065,NA,подполковник юстиции,4,gpt,TRUE
+Rank field: полковник юстиции,полковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,high,justice,16,198,2065,NA,полковник юстиции,4,gpt,FALSE
+Rank field: рядовой.,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,122,2065,NA,рядовой.,4,gpt,FALSE
+Rank field: сержант полиции,сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции указывает на специальное звание.,14,151,2065,NA,сержант полиции,4,gpt,FALSE
+Rank field: срочник,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,12,127,2065,NA,срочник,4,gpt,FALSE
+Rank field: старший лейтенант запаса,старший лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Статус запаса не меняет группу звания.,18,173,2065,NA,старший лейтенант запаса,4,gpt,FALSE
+Rank field: старший разведчик,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,136,2065,NA,старший разведчик,4,gpt,FALSE
+Rank field: ефрейтор запаса,ефрейтор,Enlisted,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank.,15,145,2065,NA,ефрейтор запаса,3,gpt,FALSE
+Rank field: капитан в отставке,Капитан,Junior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Капитан в отставке кодируется как retired rank без изменения группы.,16,159,2065,NA,капитан в отставке,3,gpt,FALSE
+Rank field: капитан-лейтенант запаса,капитан-лейтенант,Junior officers,Navy,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status is recorded without changing the rank group.,18,158,2065,NA,капитан-лейтенант запаса,3,gpt,FALSE
+Rank field: лейтенант запаса,лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank group.,16,141,2065,NA,лейтенант запаса,3,gpt,FALSE
+Rank field: майор МВД в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодирован специальный чин МВД как майор.,17,296,2065,NA,майор МВД в отставке,3,gpt,FALSE
+Rank field: майор милиции в отставке,майор,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,medium,Retained the retired special-service rank as the rank at death.,18,173,2065,NA,майор милиции в отставке,3,gpt,FALSE
+Rank field: младший лейтенант полиции,младший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание полиции по правилу R4.,17,161,2065,NA,младший лейтенант полиции,3,gpt,FALSE
+Rank field: младший сержейнт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в названии звания.,16,148,2065,NA,младший сержейнт,3,gpt,FALSE
+Rank field: младший сержейт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в названии звания.,15,166,2065,NA,младший сержейт,3,gpt,FALSE
+Rank field: младший.сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована пунктуация в названии звания.,16,234,2065,NA,младший.сержант,3,gpt,FALSE
+Rank field: подполковник ФСИН,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"ФСИН is a special service, so its rank is coded by the equivalent military rank.",17,188,2065,NA,подполковник ФСИН,3,gpt,FALSE
+Rank field: подполковник милиции в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,"Подполковник милиции — специальное звание, отнесённое к группе старших офицеров.",20,214,2065,NA,подполковник милиции в отставке,3,gpt,FALSE
+Rank field: полковник МВД,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МВД special-service rank coded by its equivalent military rank group.,14,323,2065,NA,полковник МВД,3,gpt,FALSE
+Rank field: полковник внутренней службы в отставке,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодирован специальный чин внутренней службы по R4.,20,198,2065,NA,полковник внутренней службы в отставке,3,gpt,FALSE
+Rank field: прапорщик запаса,прапорщик,Warrant officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status does not change the rank.,15,152,2065,NA,прапорщик запаса,3,gpt,FALSE
+Rank field: прапорщик медицинской службы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,165,2065,NA,прапорщик медицинской службы,3,gpt,FALSE
+Rank field: прапорщик?,прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,14,150,2065,NA,прапорщик?,3,gpt,FALSE
+Rank field: рядовой призыву,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,202,2065,NA,рядовой призыву,3,gpt,FALSE
+Rank field: рядовой стрелок,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,122,2065,NA,рядовой стрелок,3,gpt,FALSE
+Rank field: срочник?,NA,No rank stated,Not stated,None stated,FALSE,TRUE,TRUE,,high,,13,156,2065,NA,срочник?,3,gpt,FALSE
+Rank field: старший сержант МВД,старший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated МВД as a special-service qualifier under R4.,16,256,2065,NA,старший сержант МВД,3,gpt,FALSE
+Rank field: старший сержант рядовой,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; рядовой,medium,The two military ranks belong to different groups and no order is indicated.,17,228,2065,NA,старший сержант рядовой,3,gpt,FALSE
+Rank field: старшийсержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано слитное написание «старшийсержант».,15,162,2065,NA,старшийсержант,3,gpt,FALSE
+Rank field: cтарший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована латинская буква «c» в слове «старший».,17,194,2065,NA,cтарший лейтенант,2,gpt,FALSE
+Rank field: cтарший матрос,старший матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized the initial Latin look-alike letter to Cyrillic.,15,182,2065,NA,cтарший матрос,2,gpt,FALSE
+Rank field: cтарший прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована начальная латинская буква «c» как кириллическая «с».,16,198,2065,NA,cтарший прапорщик,2,gpt,FALSE
+Rank field: гвардии.рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,140,2065,NA,гвардии.рядовой,2,gpt,FALSE
+Rank field: генерал-майор МВД в отставке,генерал-майор,General officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодирована специальная rank МВД; статус «в отставке» не меняет группу.,19,223,2065,NA,генерал-майор МВД в отставке,2,gpt,FALSE
+Rank field: капитан 1 ранга,капитан 1 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,142,2065,NA,капитан 1 ранга,2,gpt,FALSE
+Rank field: капитан внутренней службы,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank of internal service; coded by its military equivalent.,15,173,2065,NA,капитан внутренней службы,2,gpt,FALSE
+Rank field: капитан третьего ранга,капитан 3 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,121,2065,NA,капитан третьего ранга,2,gpt,FALSE
+Rank field: капитан?,капитан,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,Вопросительный знак указывает на неопределённость.,13,149,2065,NA,капитан?,2,gpt,FALSE
+Rank field: лейтенант прапорщик,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,лейтенант; прапорщик,medium,Два воинских звания разных групп указаны без пояснения их последовательности.,17,196,2065,NA,лейтенант прапорщик,2,gpt,FALSE
+Rank field: майор МЧС,майор,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,МЧС special-service rank is coded as the equivalent military rank.,15,257,2065,NA,майор МЧС,2,gpt,FALSE
+Rank field: майор внутренней службы,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание внутренней службы.,15,184,2065,NA,майор внутренней службы,2,gpt,FALSE
+майор медицинской службы,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,138,2065,NA,майор медицинской службы,2,gpt,TRUE
+Rank field: майор полиции рядовой,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,майор полиции; рядовой,medium,A special-service rank and a military rank appear without a cue identifying which is current.,15,227,2065,NA,майор полиции рядовой,2,gpt,FALSE
+Rank field: малдший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в слове «младший».,16,154,2065,NA,малдший сержант,2,gpt,FALSE
+Rank field: младший сержан,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано как «младший сержант».,14,149,2065,NA,младший сержан,2,gpt,FALSE
+Rank field: младший сержант ефрейтор,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант; ефрейтор,medium,"Указаны два воинских звания из разных групп без указания, какое из них актуально.",18,245,2065,NA,младший сержант ефрейтор,2,gpt,FALSE
+Rank field: младший сержант матрос,NA,Ambiguous,Navy,None stated,TRUE,FALSE,FALSE,младший сержант; матрос,medium,Указаны два воинских звания из разных групп без указания их порядка.,17,224,2065,NA,младший сержант матрос,2,gpt,FALSE
+Rank field: младший сержант.,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,182,2065,NA,младший сержант.,2,gpt,FALSE
+Rank field: младший серйтенант,NA,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,младший сержант; младший лейтенант,low,Опечатка «серйтенант» может означать младший сержант или младший лейтенант.,16,369,2065,NA,младший серйтенант,2,gpt,FALSE
+Rank field: младший урядник,младший урядник,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,high,,15,150,2065,NA,младший урядник,2,gpt,FALSE
+Rank field: млажший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Исправлена опечатка в слове «младший».,16,150,2065,NA,млажший сержант,2,gpt,FALSE
+Rank field: мотострелок,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,137,2065,NA,мотострелок,2,gpt,FALSE
+Rank field: офицер МВД,NA,"Officer, level unknown",Other,None stated,FALSE,FALSE,FALSE,,high,,14,404,2065,NA,офицер МВД,2,gpt,FALSE
+Rank field: подполковник МЧС,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МЧС indicates a special-service rank.,17,254,2065,NA,подполковник МЧС,2,gpt,FALSE
+Rank field: подполковник ФСБ в запасе,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,medium,ФСБ uses military ranks; reserve status does not change the rank.,20,239,2065,NA,подполковник ФСБ в запасе,2,gpt,FALSE
+Rank field: подполковник милиции,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"«Подполковник милиции» is a special-service rank, coded as the equivalent military rank.",16,233,2065,NA,подполковник милиции,2,gpt,FALSE
+Rank field: полковник МВД в отставке,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,МВД указано без уточнения подразделения; ранг МВД трактуется как специальное звание.,18,279,2065,NA,полковник МВД в отставке,2,gpt,FALSE
+Rank field: полковник МЧС,полковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,"МЧС is a special service, so its rank is coded by the equivalent military rank.",16,190,2065,NA,полковник МЧС,2,gpt,FALSE
+Rank field: полковник ФСБ в отставке,полковник,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Кодирован как воинское звание ФСБ в отставке.,20,191,2065,NA,полковник ФСБ в отставке,2,gpt,FALSE
+полковник в отставке,полковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,17,123,2065,NA,полковник в отставке,2,gpt,TRUE
+Rank field: полковник запаса,полковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status recorded under R6.,15,143,2065,NA,полковник запаса,2,gpt,FALSE
+Rank field: рядовой к,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,216,2065,NA,рядовой к,2,gpt,FALSE
+Rank field: рядовой майор полиции в отставке,рядовой,Enlisted,Special-service rank,Retired,TRUE,FALSE,FALSE,майор полиции,medium,The retired special-service rank is listed as an additional rank; рядовой is coded as the other rank.,19,365,2065,NA,рядовой майор полиции в отставке,2,gpt,FALSE
+Rank field: рядовой подполковник полиции в отставке,рядовой,Enlisted,Special-service rank,None stated,TRUE,FALSE,FALSE,подполковник полиции,medium,По правилу R4 кодируется рядовой; подполковник полиции указан в отставке.,21,445,2065,NA,рядовой подполковник полиции в отставке,2,gpt,FALSE
+Rank field: рядовой сержант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; сержант,medium,Указаны два воинских звания из разных групп без указания порядка.,15,194,2065,NA,рядовой сержант,2,gpt,FALSE
+Rank field: рядовой срочник,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,142,2065,NA,рядовой срочник,2,gpt,FALSE
+Rank field: рядовой срочной службы,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,148,2065,NA,рядовой срочной службы,2,gpt,FALSE
+Rank field: рядовой старший сержант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; старший сержант,medium,"Два воинских звания из разных групп указаны без уточнения, какое из них актуально.",17,169,2065,NA,рядовой старший сержант,2,gpt,FALSE
+Rank field: сержант росгвардии,сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,18,165,2065,NA,сержант росгвардии,2,gpt,FALSE
+Rank field: сержант рядовой,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,сержант; рядовой,medium,"Указаны воинские звания из разных групп без уточнения, какое из них актуально.",15,222,2065,NA,сержант рядовой,2,gpt,FALSE
+Rank field: старш. 2 статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано сокращение «старш.».,16,178,2065,NA,старш. 2 статьи,2,gpt,FALSE
+Rank field: старший вахмистр,старший вахмистр,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,medium,Казачий чин отнесён к группе сержантов по соответствию вахмистру.,16,347,2065,NA,старший вахмистр,2,gpt,FALSE
+Rank field: старший ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,«Старший ефрейтор» не является отдельным указанным званием; кодировано как ефрейтор.,15,287,2065,NA,старший ефрейтор,2,gpt,FALSE
+Rank field: старший лейтенант МВД,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,17,402,2065,NA,старший лейтенант МВД,2,gpt,FALSE
+Rank field: старший матрос рядовой,старший матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,рядовой,medium,Два воинских звания относятся к одной группе; указано звание старший матрос.,16,434,2065,NA,старший матрос рядовой,2,gpt,FALSE
+Rank field: старший огнеметчик,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,16,137,2065,NA,старший огнеметчик,2,gpt,FALSE
+Rank field: старший прапорщик внутренней службы,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,«Внутренней службы» указывает на специальное звание.,18,174,2065,NA,старший прапорщик внутренней службы,2,gpt,FALSE
+Rank field: старший прапорщик запаса,старший прапорщик,Warrant officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status is recorded; the rank group is unchanged.,17,177,2065,NA,старший прапорщик запаса,2,gpt,FALSE
+Rank field: старший сержант запаса,старший сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status recorded under R6.,17,147,2065,NA,старший сержант запаса,2,gpt,FALSE
+Rank field: старший сержант?,старший сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,high,,16,142,2065,NA,старший сержант?,2,gpt,FALSE
+Rank field: старший сержейтант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the misspelling «сержейтант» to «сержант».,16,184,2065,NA,старший сержейтант,2,gpt,FALSE
+старшина i статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано «i» как цифра 1 в названии военно-морского звания.,15,205,2065,NA,старшина i статьи,2,gpt,TRUE
+Rank field: старшина старший прапорщик,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старшина; старший прапорщик,medium,Указаны два воинских звания из разных групп без указания порядка.,18,225,2065,NA,старшина старший прапорщик,2,gpt,FALSE
+Rank field: старщина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в названии военно-морского звания.,15,157,2065,NA,старщина 1 статьи,2,gpt,FALSE
+Rank field: страший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the typo «страший» to «старший».,16,192,2065,NA,страший лейтенант,2,gpt,FALSE
+Rank field: . матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,13,126,2065,NA,. матрос,1,gpt,FALSE
+Rank field: mладший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the Latin look-alike letter to Cyrillic.,16,167,2065,NA,mладший сержант,1,gpt,FALSE
+Rank field: бичии лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,The modifier «бичии» is unclear; «лейтенант» is identifiable as the rank.,16,338,2065,NA,бичии лейтенант,1,gpt,FALSE
+Rank field: бывший майор полиции,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,15,243,2065,NA,бывший майор полиции,1,gpt,FALSE
+Rank field: бывший полковник ФСИН,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание ФСИН по правилу R4.,18,206,2065,NA,бывший полковник ФСИН,1,gpt,FALSE
+Rank field: вардии рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано как «гвардии рядовой»; «гвардии» — почётный квалификатор.,15,204,2065,NA,вардии рядовой,1,gpt,FALSE
+Rank field: войсковой старшина,войсковой старшина,Senior officers,Cossack,None stated,FALSE,FALSE,FALSE,,high,,16,132,2065,NA,войсковой старшина,1,gpt,FALSE
+Rank field: высший офицер,высший офицер,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,160,2065,NA,высший офицер,1,gpt,FALSE
+Rank field: гвардии-младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,137,2065,NA,гвардии-младший сержант,1,gpt,FALSE
+Rank field: гвардия матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,16,135,2065,NA,гвардия матрос,1,gpt,FALSE
+Rank field: гвардия сержант,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,163,2065,NA,гвардия сержант,1,gpt,FALSE
+Rank field: генерал-майор в отставке,генерал-майор,General officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Retired status does not change the rank.,18,160,2065,NA,генерал-майор в отставке,1,gpt,FALSE
+Rank field: генерал-майор сбу,генерал-майор,General officers,Other,None stated,FALSE,FALSE,FALSE,,high,,16,436,2065,NA,генерал-майор сбу,1,gpt,FALSE
+Rank field: генерал-майор таможенной службы,генерал-майор,General officers,Other,None stated,FALSE,FALSE,FALSE,,medium,Таможенной службы отмечает специальное звание; закодировано по эквивалентной военной группе.,18,212,2065,NA,генерал-майор таможенной службы,1,gpt,FALSE
+Rank field: главная старшина,главный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано как военно-морское звание «главный старшина».,15,195,2065,NA,главная старшина,1,gpt,FALSE
+Rank field: гранатометчик,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,172,2065,NA,гранатометчик,1,gpt,FALSE
+Rank field: гранатометчик штурмовой роты,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,20,128,2065,NA,гранатометчик штурмовой роты,1,gpt,FALSE
+Rank field: грардии рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,119,2065,NA,грардии рядовой,1,gpt,FALSE
+Rank field: доброволец. рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,138,2065,NA,доброволец. рядовой,1,gpt,FALSE
+Rank field: ефрейтор ),ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,162,2065,NA,ефрейтор ),1,gpt,FALSE
+Rank field: ефрейтор 3 разряда рядовой запаса,ефрейтор,Enlisted,Not stated,Reserve,TRUE,FALSE,FALSE,рядовой,medium,«Рядовой» отмечен как запасной ранг; кодирован ефрейтор.,22,458,2065,NA,ефрейтор 3 разряда рядовой запаса,1,gpt,FALSE
+Rank field: ефрейтор младший лейтенант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор; младший лейтенант,medium,Два воинских звания из разных групп указаны без пояснения их последовательности.,19,176,2065,NA,ефрейтор младший лейтенант,1,gpt,FALSE
+Rank field: ефрейтор сержант,"ефрейтор, сержант",Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,,medium,Оба звания относятся к одной группе.,16,338,2065,NA,ефрейтор сержант,1,gpt,FALSE
+Rank field: ефрейтор.,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,123,2065,NA,ефрейтор.,1,gpt,FALSE
+Rank field: ефрейтором,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована грамматическая форма «ефрейтором».,14,149,2065,NA,ефрейтором,1,gpt,FALSE
+Rank field: казачий полковник,казачий полковник,Senior officers,Cossack,None stated,FALSE,FALSE,FALSE,,high,,16,143,2065,NA,казачий полковник,1,gpt,FALSE
+Rank field: капитан 3 ранга в отставке,капитан 3 ранга,Senior officers,Navy,Retired,FALSE,FALSE,FALSE,,medium,Retired status does not change the rank.,20,151,2065,NA,капитан 3 ранга в отставке,1,gpt,FALSE
+Rank field: капитан ?,капитан,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,13,138,2065,NA,капитан ?,1,gpt,FALSE
+Rank field: капитан МВД в отставке,капитан,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Капитан МВД трактуется как специальное звание; статус в отставке не меняет группу.,17,235,2065,NA,капитан МВД в отставке,1,gpt,FALSE
+Rank field: капитан МЧС,капитан,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,МЧС is a special-service qualifier; coded капитан as the equivalent military rank.,15,214,2065,NA,капитан МЧС,1,gpt,FALSE
+Rank field: капитан ФСБ,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,15,152,2065,NA,капитан ФСБ,1,gpt,FALSE
+Rank field: капитан вс россии,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,222,2065,NA,капитан вс россии,1,gpt,FALSE
+Rank field: капитан ефрейтор,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,капитан; ефрейтор,medium,Указаны два воинских звания из разных групп без указания их порядка.,15,181,2065,NA,капитан ефрейтор,1,gpt,FALSE
+Rank field: капитан милиции,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"«Капитан милиции» — специальное звание, соответствующее воинскому званию капитана.",14,252,2065,NA,капитан милиции,1,gpt,FALSE
+Rank field: капитан младший сержант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,капитан; младший сержант,medium,Указаны два воинских звания из разных групп без указания порядка.,17,170,2065,NA,капитан младший сержант,1,gpt,FALSE
+Rank field: капитан пограничных войск в отставке,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,high,,21,375,2065,NA,капитан пограничных войск в отставке,1,gpt,FALSE
+Rank field: капитан полиции в запасе,капитан,Junior officers,Special-service rank,Reserve,FALSE,FALSE,FALSE,,medium,Капитан полиции — специальное звание; статус запаса сохранён.,16,203,2065,NA,капитан полиции в запасе,1,gpt,FALSE
+Rank field: капитан росгвардии,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,17,156,2065,NA,капитан росгвардии,1,gpt,FALSE
+Rank field: капитан таможенной службы,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Таможенной службы — специальное звание; учтено по правилу R4.,16,221,2065,NA,капитан таможенной службы,1,gpt,FALSE
+Rank field: капитан юстиции,капитан,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,high,justice,15,223,2065,NA,капитан юстиции,1,gpt,FALSE
+Rank field: капитан-лейтенант капитан 3 ранга,NA,Ambiguous,Navy,None stated,TRUE,FALSE,FALSE,капитан-лейтенант; капитан 3 ранга,medium,Указаны два военно-морских звания из разных групп без указания порядка.,22,197,2065,NA,капитан-лейтенант капитан 3 ранга,1,gpt,FALSE
+Rank field: капитана спецназа гру,капитан,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,Нормализована форма «капитана» до «капитан»; ГРУ отнесено к другой службе.,16,265,2065,NA,капитана спецназа гру,1,gpt,FALSE
+корабельный старшина,главный корабельный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized to the naval rank главный корабельный старшина.,16,443,2065,NA,корабельный старшина,1,gpt,TRUE
+"Rank field: лейтенант ""доброволец""",лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,153,2065,NA,"лейтенант ""доброволец""",1,gpt,FALSE
+Rank field: лейтенант МВД,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"МВД indicates a special-service rank, coded by its military equivalent.",15,231,2065,NA,лейтенант МВД,1,gpt,FALSE
+Rank field: лейтенант к,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,The rank is clearly лейтенант; the trailing «к» appears to be an incomplete fragment.,15,292,2065,NA,лейтенант к,1,gpt,FALSE
+Rank field: лейтенант майор МВД,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,лейтенант; майор МВД,medium,The text gives a military lieutenant and an MVD special-service major with no cue indicating which rank was current.,17,426,2065,NA,лейтенант майор МВД,1,gpt,FALSE
+Rank field: лейтенант милиции,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиции — специальное звание; закодировано по эквивалентной воинской категории.,16,189,2065,NA,лейтенант милиции,1,gpt,FALSE
+Rank field: лейтенант полиции в отставке,лейтенант,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Retired police special-service rank; coded by its military equivalent.,19,221,2065,NA,лейтенант полиции в отставке,1,gpt,FALSE
+Rank field: лейтенант полиции прапорщик,NA,Ambiguous,Other,None stated,TRUE,FALSE,FALSE,лейтенант полиции; прапорщик,medium,A special-service rank and a military rank are given without indicating which is current.,18,245,2065,NA,лейтенант полиции прапорщик,1,gpt,FALSE
+Rank field: лейтенант полиции старший сержант,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,лейтенант полиции; старший сержант,medium,A special-service rank and a military rank are listed without indicating which is current.,20,265,2065,NA,лейтенант полиции старший сержант,1,gpt,FALSE
+Rank field: м-б. майор полиции,майор полиции,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Звание полиции отнесено к группе старших офицеров по правилу о специальных званиях.,16,359,2065,NA,м-б. майор полиции,1,gpt,FALSE
+Rank field: м-б. рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,«м-б.» неясно; явно указанное звание — рядовой.,15,310,2065,NA,м-б. рядовой,1,gpt,FALSE
+Rank field: м-б? прапорщик,прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,«м-б?» is unclear; прапорщик is the identifiable rank.,16,341,2065,NA,м-б? прапорщик,1,gpt,FALSE
+Rank field: м-б??? майор,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,low,"Неясное «м-б» может обозначать дополнительное звание, но «майор» читается однозначно.",15,417,2065,NA,м-б??? майор,1,gpt,FALSE
+Rank field: майор ФСБ запаса,майор,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,medium,"The rank is coded as reserve under R6, and ФСБ uses military ranks under R5.",17,210,2065,NA,майор ФСБ запаса,1,gpt,FALSE
+Rank field: майор ФСБ?,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,TRUE,FALSE,,high,,16,199,2065,NA,майор ФСБ?,1,gpt,FALSE
+Rank field: майор ФСИН в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,ФСИН indicates a special-service rank; the retired rank is coded.,19,211,2065,NA,майор ФСИН в отставке,1,gpt,FALSE
+Rank field: майор в запасе,майор,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status recorded under R6.,15,165,2065,NA,майор в запасе,1,gpt,FALSE
+Rank field: майор в отставке лейтенант,лейтенант,Junior officers,Not stated,None stated,TRUE,FALSE,FALSE,майор,medium,The retired major is not the current rank; coded лейтенант.,20,291,2065,NA,майор в отставке лейтенант,1,gpt,FALSE
+Rank field: майор в отставке?,майор,Senior officers,Not stated,Retired,FALSE,TRUE,FALSE,,high,,17,179,2065,NA,майор в отставке?,1,gpt,FALSE
+Rank field: майор внутренних войск,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,15,133,2065,NA,майор внутренних войск,1,gpt,FALSE
+Rank field: майор военной контрразведки ФСБ,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,22,160,2065,NA,майор военной контрразведки ФСБ,1,gpt,FALSE
+Rank field: майор м-б?,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,low,«м-б» не удаётся уверенно распознать как звание.,15,288,2065,NA,майор м-б?,1,gpt,FALSE
+Rank field: майор милиции,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Звание милиции классифицировано как специальное звание.,14,237,2065,NA,майор милиции,1,gpt,FALSE
+Rank field: майор полиции в запасе,майор,Senior officers,Special-service rank,Reserve,FALSE,FALSE,FALSE,,medium,Кодирован специальный полицейский ранг майора.,16,212,2065,NA,майор полиции в запасе,1,gpt,FALSE
+майор полиции в отставке матрос,матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,майор полиции,medium,The retired police rank is secondary; the other stated rank is матрос.,19,542,2065,NA,майор полиции в отставке матрос,1,gpt,TRUE
+Rank field: майор рядовой,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,майор; рядовой,medium,"Два воинских звания относятся к разным группам, а порядок не указан.",14,204,2065,NA,майор рядовой,1,gpt,FALSE
+Rank field: майор спецназа,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,15,220,2065,NA,майор спецназа,1,gpt,FALSE
+Rank field: майор спецназа ФСКН в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,ФСКН указывает на специальное звание; статус отставки не меняет группу.,22,344,2065,NA,майор спецназа ФСКН в отставке,1,gpt,FALSE
+Rank field: майора милиции в отставке,майор,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,medium,Майор милиции — специальное звание; указана отставка.,18,256,2065,NA,майора милиции в отставке,1,gpt,FALSE
+Rank field: матрос ефрейтор,матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,ефрейтор,medium,Оба звания относятся к группе рядового состава; указаны без обозначения порядка.,15,262,2065,NA,матрос ефрейтор,1,gpt,FALSE
+Rank field: матрос мсо мср мсб,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,20,164,2065,NA,матрос мсо мср мсб,1,gpt,FALSE
+Rank field: матрос.,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,13,101,2065,NA,матрос.,1,gpt,FALSE
+Rank field: матрос. разведчик,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,15,154,2065,NA,матрос. разведчик,1,gpt,FALSE
+Rank field: младгий сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «младгий» в «младший».,16,181,2065,NA,младгий сержант,1,gpt,FALSE
+Rank field: младшего сержанта.,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,186,2065,NA,младшего сержанта.,1,gpt,FALSE
+младшей сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано грамматическое несоответствие.,15,157,2065,NA,младшей сержант,1,gpt,TRUE
+Rank field: младший вахмистр,младший вахмистр,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,medium,Вахмистр отнесён к группе сержантов по казачьей классификации.,16,312,2065,NA,младший вахмистр,1,gpt,FALSE
+Rank field: младший ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано как звание «ефрейтор»; «младший ефрейтор» не является официальным званием.,15,328,2065,NA,младший ефрейтор,1,gpt,FALSE
+Rank field: младший исержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована очевидная опечатка «исержант» как «сержант».,15,166,2065,NA,младший исержант,1,gpt,FALSE
+Rank field: младший лейтенант внутренней службы,младший лейтенант,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,"Внутренней службы указывает на специальное звание, поэтому применено правило R4.",19,195,2065,NA,младший лейтенант внутренней службы,1,gpt,FALSE
+Rank field: младший лейтенант медицинской службы,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,19,131,2065,NA,младший лейтенант медицинской службы,1,gpt,FALSE
+Rank field: младший лейтенант —,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,145,2065,NA,младший лейтенант —,1,gpt,FALSE
+Rank field: младший лейтенант?,младший лейтенант,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,17,167,2065,NA,младший лейтенант?,1,gpt,FALSE
+младший серейтенант,NA,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,младший сержант; младший лейтенант,low,The misspelling could refer to either младший сержант or младший лейтенант.,16,310,2065,NA,младший серейтенант,1,gpt,TRUE
+Rank field: младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,145,2065,NA,младший сержант ),1,gpt,FALSE
+Rank field: младший сержант ФСБ,младший сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,18,160,2065,NA,младший сержант ФСБ,1,gpt,FALSE
+Rank field: младший сержант внутренней службы,младший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Внутренняя служба — специальное звание.,18,211,2065,NA,младший сержант внутренней службы,1,gpt,FALSE
+Rank field: младший сержант военная часть:,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,19,156,2065,NA,младший сержант военная часть:,1,gpt,FALSE
+Rank field: младший сержант гвардии,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,19,139,2065,NA,младший сержант гвардии,1,gpt,FALSE
+Rank field: младший сержант майор МВД,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,младший сержант; майор МВД,medium,A military rank and a special-service rank appear without a cue indicating which was current.,18,296,2065,NA,младший сержант майор МВД,1,gpt,FALSE
+Rank field: младший сержант рядовой,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант; рядовой,medium,Указаны два воинских звания из разных групп без указания последовательности.,17,179,2065,NA,младший сержант рядовой,1,gpt,FALSE
+Rank field: младший сержант стрелок-наводчик,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,136,2065,NA,младший сержант стрелок-наводчик,1,gpt,FALSE
+Rank field: младший сержейант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано как «младший сержант».,15,172,2065,NA,младший сержейант,1,gpt,FALSE
+Rank field: младший сержнт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка: «сержнт» → «сержант».,16,166,2065,NA,младший сержнт,1,gpt,FALSE
+Rank field: младшший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the misspelling «младшший» to «младший».,16,199,2065,NA,младшший сержант,1,gpt,FALSE
+младщий лейтенант,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the misspelling to младший лейтенант.,16,181,2065,NA,младщий лейтенант,1,gpt,TRUE
+Rank field: мледший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the typo «мледший» to «младший».,16,163,2065,NA,мледший сержант,1,gpt,FALSE
+Rank field: млпдший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка в слове «младший».,17,161,2065,NA,млпдший сержант,1,gpt,FALSE
+Rank field: на должности гранатометчика первого мотострелкового отделения третьего мотострелкового взвода,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,33,136,2065,NA,на должности гранатометчика первого мотострелкового отделения третьего мотострелкового взвода,1,gpt,FALSE
+Rank field: офицер ВМФ,офицер,"Officer, level unknown",Navy,None stated,FALSE,FALSE,FALSE,,high,,16,197,2065,NA,офицер ВМФ,1,gpt,FALSE
+Rank field: офицер в отставке,NA,"Officer, level unknown",Not stated,Retired,FALSE,FALSE,FALSE,,high,,17,143,2065,NA,офицер в отставке,1,gpt,FALSE
+Rank field: офицер запаса старший лейтенант,старший лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Ранг запаса сохранён согласно R6.,21,210,2065,NA,офицер запаса старший лейтенант,1,gpt,FALSE
+Rank field: офицер лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,143,2065,NA,офицер лейтенант,1,gpt,FALSE
+Rank field: офицер-лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,139,2065,NA,офицер-лейтенант,1,gpt,FALSE
+Rank field: подполковник МВД младший сержант,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,подполковник МВД; младший сержант,medium,A special-service rank and a military rank are listed without indicating which is current.,20,257,2065,NA,подполковник МВД младший сержант,1,gpt,FALSE
+Rank field: подполковник МВД?,подполковник,Senior officers,Other,None stated,FALSE,TRUE,FALSE,,medium,МВД принято за указание на специальное звание; вопросительный знак отмечает неопределённость.,16,385,2065,NA,подполковник МВД?,1,gpt,FALSE
+Rank field: подполковник ФСБ запаса,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,medium,Reserve status is recorded without changing the rank.,19,159,2065,NA,подполковник ФСБ запаса,1,gpt,FALSE
+Rank field: подполковник ФСИН в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,ФСИН is a special-service rank; the retired status does not change the rank group.,21,242,2065,NA,подполковник ФСИН в отставке,1,gpt,FALSE
+Rank field: подполковник авиации в отставке,подполковник,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,high,,20,201,2065,NA,подполковник авиации в отставке,1,gpt,FALSE
+подполковник в запасе,подполковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Звание в запасе кодируется без изменения группы.,17,170,2065,NA,подполковник в запасе,1,gpt,TRUE
+Rank field: подполковник полиции в оставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Кодировано звание полиции в отставке как специальное звание.,18,173,2065,NA,подполковник полиции в оставке,1,gpt,FALSE
+Rank field: подполковник полиции в отставке старший лейтенант,старший лейтенант,Junior officers,Special-service rank,None stated,TRUE,FALSE,FALSE,подполковник полиции,medium,The retired police rank is listed as an other rank; the unmarked military rank is coded as current.,25,383,2065,NA,подполковник полиции в отставке старший лейтенант,1,gpt,FALSE
+Rank field: подполковник росгвардии,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,19,142,2065,NA,подполковник росгвардии,1,gpt,FALSE
+Rank field: подполковник росгвардии в отставке,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Отставной статус не меняет группу ранга.,23,306,2065,NA,подполковник росгвардии в отставке,1,gpt,FALSE
+Rank field: подполковник собр,подполковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,204,2065,NA,подполковник собр,1,gpt,FALSE
+Rank field: подполковник таможенной службы,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Таможенной службы — специальное звание; классифицировано по эквивалентному воинскому званию.,18,182,2065,NA,подполковник таможенной службы,1,gpt,FALSE
+Rank field: подполковник фссп в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Подполковник ФССП — специальное звание; статус в отставке не меняет кодируемый ранг.,21,204,2065,NA,подполковник фссп в отставке,1,gpt,FALSE
+Rank field: подполковник юстиции в отставке,подполковник,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,high,justice,21,247,2065,NA,подполковник юстиции в отставке,1,gpt,FALSE
+Rank field: подполковник?,подполковник,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,15,207,2065,NA,подполковник?,1,gpt,FALSE
+Rank field: полковник ФСБ,полковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,medium,Normalized the look-alike letter in «ФСБ».,16,180,2065,NA,полковник ФСБ,1,gpt,FALSE
+Rank field: полковник ФСИН,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,ФСИН indicates a special-service rank.,16,170,2065,NA,полковник ФСИН,1,gpt,FALSE
+Rank field: полковник внутренней службы,полковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,"Внутренней службы indicates a special-service rank, coded under R4.",16,167,2065,NA,полковник внутренней службы,1,gpt,FALSE
+полковник медицинской службы в отставке,полковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Учтён статус в отставке; медицинская служба не меняет звание.,20,184,2065,NA,полковник медицинской службы в отставке,1,gpt,TRUE
+Rank field: полковник полиции в отставке рядовой вс рф,рядовой,Enlisted,Special-service rank,None stated,TRUE,FALSE,FALSE,полковник полиции,medium,The retired special-service rank is listed as an additional rank; the unretired military rank is coded.,23,421,2065,NA,полковник полиции в отставке рядовой вс рф,1,gpt,FALSE
+Rank field: полковник таможенной службы,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Таможенной службы — специальное звание; полковник соответствует группе старших офицеров.,17,236,2065,NA,полковник таможенной службы,1,gpt,FALSE
+Rank field: полковник юстиции в оставке,полковник,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,medium,justice; retired rank retained.,19,197,2065,NA,полковник юстиции в оставке,1,gpt,FALSE
+Rank field: получил звание старшего сержанта. был командиром миномёта.,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,28,154,2065,NA,получил звание старшего сержанта. был командиром миномёта.,1,gpt,FALSE
+Rank field: прапорщик МЧС,прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МЧС is a special service; its rank is coded by the equivalent military rank.,16,201,2065,NA,прапорщик МЧС,1,gpt,FALSE
+Rank field: прапорщик ФСБ,прапорщик,Warrant officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,16,163,2065,NA,прапорщик ФСБ,1,gpt,FALSE
+Rank field: прапорщик ФСИН капитан,NA,Ambiguous,Other,None stated,TRUE,FALSE,FALSE,прапорщик ФСИН; капитан,medium,A special-service rank and a military rank are given without indicating which is current.,18,234,2065,NA,прапорщик ФСИН капитан,1,gpt,FALSE
+Rank field: прапорщик военной медицинской службы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,18,140,2065,NA,прапорщик военной медицинской службы,1,gpt,FALSE
+Rank field: прапорщик медслужбы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,134,2065,NA,прапорщик медслужбы,1,gpt,FALSE
+Rank field: прапорщик полиции?,прапорщик,Warrant officers,Special-service rank,None stated,FALSE,TRUE,FALSE,,medium,"Полиции указывает на специальное звание, а вопросительный знак отмечает неопределённость.",15,247,2065,NA,прапорщик полиции?,1,gpt,FALSE
+Rank field: прапорщик старшина медицинской роты,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,230,2065,NA,прапорщик старшина медицинской роты,1,gpt,FALSE
+Rank field: прапорщик старшина роты,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,18,167,2065,NA,прапорщик старшина роты,1,gpt,FALSE
+Rank field: прапорщик? младший лейтенант?,NA,Ambiguous,Not stated,None stated,TRUE,TRUE,FALSE,прапорщик; младший лейтенант,medium,"Даны две неопределённые альтернативы из разных групп, поэтому ранг неоднозначен.",21,270,2065,NA,прапорщик? младший лейтенант?,1,gpt,FALSE
+Rank field: разведчик мотострелкового отделения,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,18,141,2065,NA,разведчик мотострелкового отделения,1,gpt,FALSE
+Rank field: разведчик-снайпер разведвзвода,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,19,140,2065,NA,разведчик-снайпер разведвзвода,1,gpt,FALSE
+Rank field: ррядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «ррядовой».,13,148,2065,NA,ррядовой,1,gpt,FALSE
+Rank field: рядовой - контракт,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,129,2065,NA,рядовой - контракт,1,gpt,FALSE
+Rank field: рядовой 3 разряда,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,164,2065,NA,рядовой 3 разряда,1,gpt,FALSE
+Rank field: рядовой ?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,13,123,2065,NA,рядовой ?,1,gpt,FALSE
+Rank field: рядовой \,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,116,2065,NA,рядовой \,1,gpt,FALSE
+Rank field: рядовой гранатометчик мотострелкового отделения мотострелкового взвода мотострелковой роты мотострелкового батальона войсковой части,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,46,159,2065,NA,рядовой гранатометчик мотострелкового отделения мотострелкового взвода мотострелковой роты мотострелкового батальона войсковой части,1,gpt,FALSE
+Rank field: рядовой гранатомётчик 228 мсп,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,169,2065,NA,рядовой гранатомётчик 228 мсп,1,gpt,FALSE
+Rank field: рядовой доброволец?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,16,228,2065,NA,рядовой доброволец?,1,gpt,FALSE
+Rank field: рядовой затем младший сержант,младший сержант,Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,The text gives a rank change; coded the latest rank.,18,195,2065,NA,рядовой затем младший сержант,1,gpt,FALSE
+Rank field: рядовой капитан,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; капитан,medium,Указаны два воинских звания из разных групп без пояснения их последовательности.,14,165,2065,NA,рядовой капитан,1,gpt,FALSE
+Rank field: рядовой лейтенант полиции,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,рядовой; лейтенант полиции,medium,A military rank and a special-service rank appear without a cue indicating which is current.,17,237,2065,NA,рядовой лейтенант полиции,1,gpt,FALSE
+Rank field: рядовой майор МВД в отставке,рядовой,Enlisted,Other,Retired,TRUE,FALSE,FALSE,майор МВД,medium,По правилу R4 указанное в отставке специальное звание МВД не кодируется вместо воинского звания рядового.,19,484,2065,NA,рядовой майор МВД в отставке,1,gpt,FALSE
+Rank field: рядовой мотострелкового отделения,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,18,146,2065,NA,рядовой мотострелкового отделения,1,gpt,FALSE
+Rank field: рядовой оператор,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,13,137,2065,NA,рядовой оператор,1,gpt,FALSE
+Rank field: рядовой повышен до ефрейтора во время службы,ефрейтор,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,По формулировке «повышен до» закодирован последний чин.,21,213,2065,NA,рядовой повышен до ефрейтора во время службы,1,gpt,FALSE
+Rank field: рядовой подполковник внутренней службы,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,рядовой; подполковник внутренней службы,medium,A military rank and a special-service rank are given with no cue identifying which is current.,19,233,2065,NA,рядовой подполковник внутренней службы,1,gpt,FALSE
+Rank field: рядовой полковник юстиции,NA,Ambiguous,Other,None stated,TRUE,FALSE,FALSE,рядовой; полковник юстиции,medium,"The text gives both рядовой and полковник юстиции, ranks in different groups.",18,362,2065,NA,рядовой полковник юстиции,1,gpt,FALSE
+Rank field: рядовой приказ командира войсковой части №237 от,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,23,154,2065,NA,рядовой приказ командира войсковой части №237 от,1,gpt,FALSE
+Rank field: рядовой стрелкового взвода,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,122,2065,NA,рядовой стрелкового взвода,1,gpt,FALSE
+Rank field: рядовой чвк,рядовой,Enlisted,Other,None stated,FALSE,FALSE,FALSE,,high,,15,152,2065,NA,рядовой чвк,1,gpt,FALSE
+Rank field: рядовой-матрос,рядовой,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,матрос,medium,Both ranks are in the enlisted group; the text gives no order.,15,447,2065,NA,рядовой-матрос,1,gpt,FALSE
+Rank field: сержант МВД,сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,МВД indicates a special-service rank.,14,208,2065,NA,сержант МВД,1,gpt,FALSE
+Rank field: сержант в артиллерийском взводе,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,22,160,2065,NA,сержант в артиллерийском взводе,1,gpt,FALSE
+Rank field: сержант внутренних войск,сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,16,151,2065,NA,сержант внутренних войск,1,gpt,FALSE
+Rank field: сержант водитель-стрелок,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,18,147,2065,NA,сержант водитель-стрелок,1,gpt,FALSE
+Rank field: сержант гвардии матрос,NA,Ambiguous,Navy,None stated,TRUE,FALSE,FALSE,сержант; матрос,medium,The text gives two military ranks from different groups with no indication of which was current.,19,184,2065,NA,сержант гвардии матрос,1,gpt,FALSE
+Rank field: сержант м-б?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,low,"«м-б» неясно, но «сержант» читается однозначно.",16,286,2065,NA,сержант м-б?,1,gpt,FALSE
+Rank field: сержант младший сержант,сержант,Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант,medium,Two military ranks in the same group are listed without an order cue.,18,287,2065,NA,сержант младший сержант,1,gpt,FALSE
+Rank field: сержант старший матрос,сержант,Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,старший матрос,medium,Два воинских звания одной группы указаны без порядка; служба неясна.,17,468,2065,NA,сержант старший матрос,1,gpt,FALSE
+Rank field: сержант стрелок-сапер,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,18,131,2065,NA,сержант стрелок-сапер,1,gpt,FALSE
+Rank field: сержант фото?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,high,,15,170,2065,NA,сержант фото?,1,gpt,FALSE
+Rank field: сержант.,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,104,2065,NA,сержант.,1,gpt,FALSE
+Rank field: стааший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the misspelling to «старший лейтенант».,17,176,2065,NA,стааший лейтенант,1,gpt,FALSE
+старгина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «старгина».,16,161,2065,NA,старгина 1 статьи,1,gpt,TRUE
+Rank field: старш. 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized the abbreviation to старшина 1 статьи.,16,186,2065,NA,старш. 1 статьи,1,gpt,FALSE
+Rank field: старший лейстенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «лейстенант».,17,163,2065,NA,старший лейстенант,1,gpt,FALSE
+Rank field: старший лейтенант в отставке,старший лейтенант,Junior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Учтён статус в отставке; он не меняет группу звания.,20,156,2065,NA,старший лейтенант в отставке,1,gpt,FALSE
+Rank field: старший лейтенант внутренней службы,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание внутренней службы.,19,196,2065,NA,старший лейтенант внутренней службы,1,gpt,FALSE
+Rank field: старший лейтенант гибдд,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,ГИБДД указывает на специальное звание полиции.,19,207,2065,NA,старший лейтенант гибдд,1,gpt,FALSE
+Rank field: старший лейтенант майор полиции,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,старший лейтенант; майор полиции,medium,A military rank and a police special-service rank are given without indicating which is current.,19,267,2065,NA,старший лейтенант майор полиции,1,gpt,FALSE
+Rank field: старший лейтенант милиции,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Звание милиции отнесено к соответствующему воинскому званию.,18,185,2065,NA,старший лейтенант милиции,1,gpt,FALSE
+Rank field: старший лейтенант младший сержант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший лейтенант; младший сержант,medium,Указаны два воинских звания из разных групп без указания их порядка.,21,173,2065,NA,старший лейтенант младший сержант,1,gpt,FALSE
+Rank field: старший лейтенант юстиции,старший лейтенант,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,high,justice,19,208,2065,NA,старший лейтенант юстиции,1,gpt,FALSE
+Rank field: старший лейтенант.,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,122,2065,NA,старший лейтенант.,1,gpt,FALSE
+Rank field: старший лейтинант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «лейтинант».,16,145,2065,NA,старший лейтинант,1,gpt,FALSE
+Rank field: старший матрос ефрейтор,старший матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,ефрейтор,medium,Оба звания относятся к рядовому составу; указаны без порядка.,17,313,2065,NA,старший матрос ефрейтор,1,gpt,FALSE
+Rank field: старший митчман,старший мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка «митчман» в «мичман».,15,147,2065,NA,старший митчман,1,gpt,FALSE
+Rank field: старший наводчик,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,15,119,2065,NA,старший наводчик,1,gpt,FALSE
+Rank field: старший наводчик стрелкового отделения рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,21,123,2065,NA,старший наводчик стрелкового отделения рядовой,1,gpt,FALSE
+Rank field: старший оперуполномоченный третьего боевого отделения отряда,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,28,129,2065,NA,старший оперуполномоченный третьего боевого отделения отряда,1,gpt,FALSE
+Rank field: старший прапорщик милиции,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Кодировано как специальное звание милиции по правилу R4.,17,252,2065,NA,старший прапорщик милиции,1,gpt,FALSE
+Rank field: старший прапорщик милиции в отставке,старший прапорщик,Warrant officers,Other,Retired,FALSE,FALSE,FALSE,,medium,Кодирован специальный ранг милиции в отставке.,21,207,2065,NA,старший прапорщик милиции в отставке,1,gpt,FALSE
+Rank field: старший прапорщик полиции в отставке,старший прапорщик,Warrant officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Специальное звание полиции кодируется по эквивалентному воинскому званию.,20,264,2065,NA,старший прапорщик полиции в отставке,1,gpt,FALSE
+Rank field: старший прапорщик?,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,16,161,2065,NA,старший прапорщик?,1,gpt,FALSE
+старший разведчик-пулемётчик,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,19,135,2065,NA,старший разведчик-пулемётчик,1,gpt,TRUE
+Rank field: старший сапер,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,119,2065,NA,старший сапер,1,gpt,FALSE
+Rank field: старший сапёр,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,14,142,2065,NA,старший сапёр,1,gpt,FALSE
+Rank field: старший сержан,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована опечатка: «старший сержан» прочитано как «старший сержант».,14,174,2065,NA,старший сержан,1,gpt,FALSE
+Rank field: старший сержант .,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,150,2065,NA,старший сержант .,1,gpt,FALSE
+Rank field: старший сержант ? старший лейтенант ?,NA,Ambiguous,Not stated,None stated,TRUE,TRUE,FALSE,старший сержант; старший лейтенант,low,Question-marked alternatives belong to different rank groups.,23,198,2065,NA,старший сержант ? старший лейтенант ?,1,gpt,FALSE
+Rank field: старший сержант лейтенант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; лейтенант,medium,"Два воинских звания из разных групп указаны без уточнения, какое из них актуально.",19,194,2065,NA,старший сержант лейтенант,1,gpt,FALSE
+Rank field: старший сержант майор полиции,NA,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,старший сержант; майор полиции,medium,A military rank and a special-service police rank are both given without indicating which is current.,18,359,2065,NA,старший сержант майор полиции,1,gpt,FALSE
+Rank field: старший сержант младший лейтенант,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; младший лейтенант,medium,Два воинских звания из разных групп указаны без уточнения порядка.,21,203,2065,NA,старший сержант младший лейтенант,1,gpt,FALSE
+Rank field: старший сержант полиции в отставке,старший сержант,Sergeants,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Полиции указана специальная служба; звание в отставке сохранено как звание на момент смерти.,20,224,2065,NA,старший сержант полиции в отставке,1,gpt,FALSE
+Rank field: старший сержант.,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,16,120,2065,NA,старший сержант.,1,gpt,FALSE
+Rank field: старший сержейт,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the apparent typo «сержейт» to «сержант».,15,169,2065,NA,старший сержейт,1,gpt,FALSE
+Rank field: старший сержейтенант,NA,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,старший сержант; старший лейтенант,low,«Сержейтенант» может быть искажением слова «сержант» или «лейтенант».,16,348,2065,NA,старший сержейтенант,1,gpt,FALSE
+Rank field: старший снайпер,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,15,126,2065,NA,старший снайпер,1,gpt,FALSE
+старший стрелок гранатометного взвода,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,21,119,2065,NA,старший стрелок гранатометного взвода,1,gpt,TRUE
+Rank field: старший стрелок ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,17,140,2065,NA,старший стрелок ефрейтор,1,gpt,FALSE
+Rank field: старший стрелок мотострелкового отделения ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,23,153,2065,NA,старший стрелок мотострелкового отделения ефрейтор,1,gpt,FALSE
+Rank field: старший стрелок мотострелкового отделения младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,25,174,2065,NA,старший стрелок мотострелкового отделения младший сержант,1,gpt,FALSE
+Rank field: старший стрелок штурмовой роты,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,20,140,2065,NA,старший стрелок штурмовой роты,1,gpt,FALSE
+Rank field: старший стрелок-сапёр,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,17,127,2065,NA,старший стрелок-сапёр,1,gpt,FALSE
+Rank field: старший урядник,старший урядник,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,high,,15,119,2065,NA,старший урядник,1,gpt,FALSE
+Rank field: старшийлейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the joined spelling to старший лейтенант.,15,175,2065,NA,старшийлейтенант,1,gpt,FALSE
+Rank field: старшийпрапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Слитное написание нормализовано как «старший прапорщик».,16,168,2065,NA,старшийпрапорщик,1,gpt,FALSE
+Rank field: старшийсержант мобилиз старшина 1 старший к старшина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,TRUE,FALSE,FALSE,старший сержант,medium,The text contains multiple sergeant-group ranks; «мобилиз» is a mobilization status.,31,408,2065,NA,старшийсержант мобилиз старшина 1 старший к старшина 1 статьи,1,gpt,FALSE
+Rank field: старшина 1 статьи?,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,TRUE,FALSE,,high,,17,154,2065,NA,старшина 1 статьи?,1,gpt,FALSE
+Rank field: старшина 1ой статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Нормализовано написание «1ой» до «1 статьи».,17,183,2065,NA,старшина 1ой статьи,1,gpt,FALSE
+Rank field: старшина 2-ой статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,18,126,2065,NA,старшина 2-ой статьи,1,gpt,FALSE
+Rank field: старшина запаса,старшина,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied the reserve-status rule; старшина is a sergeant-group rank.,15,185,2065,NA,старшина запаса,1,gpt,FALSE
+Rank field: старшина полиции,старшина,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Полиция указывает на специальное звание; «старшина» соответствует группе сержантов.,14,257,2065,NA,старшина полиции,1,gpt,FALSE
+Rank field: старшина полиции в отставке,старшина полиции,Sergeants,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Специальное звание полиции отнесено к группе сержантов.,18,280,2065,NA,старшина полиции в отставке,1,gpt,FALSE
+Rank field: старшина прапорщик,NA,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старшина; прапорщик,medium,Two military ranks from different groups are given with no cue indicating which is current.,16,207,2065,NA,старшина прапорщик,1,gpt,FALSE
+Rank field: старщий прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the typo «старщий» to «старший».,15,143,2065,NA,старщий прапорщик,1,gpt,FALSE
+Rank field: сташий сержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Нормализована очевидная опечатка в слове «старший».,15,164,2065,NA,сташий сержант,1,gpt,FALSE
+Rank field: стрелок мотострелкового батальона,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,19,146,2065,NA,стрелок мотострелкового батальона,1,gpt,FALSE
+Rank field: стрелок мотострелкового отделения рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,20,162,2065,NA,стрелок мотострелкового отделения рядовой,1,gpt,FALSE
+Rank field: стрелок мотострелковой роты,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,18,137,2065,NA,стрелок мотострелковой роты,1,gpt,FALSE
+Rank field: стрелок парашютно-десантной роты рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,24,166,2065,NA,стрелок парашютно-десантной роты рядовой,1,gpt,FALSE
+Rank field: стрелок рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,177,2065,NA,стрелок рядовой,1,gpt,FALSE
+Rank field: стрелок штурмовой роты,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,18,140,2065,NA,стрелок штурмовой роты,1,gpt,FALSE
+Rank field: стрелок-помощник гранатометчика и рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,23,137,2065,NA,стрелок-помощник гранатометчика и рядовой,1,gpt,FALSE
+Rank field: стрелок-помощник гранатомётчика,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,20,160,2065,NA,стрелок-помощник гранатомётчика,1,gpt,FALSE
+Rank field: стрелок-радиотелефонист,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,19,115,2065,NA,стрелок-радиотелефонист,1,gpt,FALSE
+Rank field: стрелок-санитар,NA,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,15,121,2065,NA,стрелок-санитар,1,gpt,FALSE
+Rank field: ️майор,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,147,2065,NA,️майор,1,gpt,FALSE
+Rank field: ️рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,14,181,2065,NA,️рядовой,1,gpt,FALSE

@@ -91,6 +91,13 @@ normalize_rank_text <- function(x) {
     stringr::str_squish()
 }
 
+rank_reference <- function() {
+  # Verbatim copy of source_data/merge_sources/ranks_csv.tsv supplied by David.
+  reference <- readr::read_tsv("helpers/ranks_csv.tsv", show_col_types = FALSE)
+  stopifnot(!anyDuplicated(reference$rank), setequal(reference$rank_large, 0:4))
+  reference
+}
+
 classify_rank_regex <- function(x) {
   x_norm <- normalize_rank_text(x)
 
@@ -110,13 +117,14 @@ classify_rank_regex <- function(x) {
     stringr::str_detect(x_norm, "\\bмладш\\w*\\s+лейтенант\\w*\\b") ~ "Младший лейтенант",
     stringr::str_detect(x_norm, "\\bстарш\\w*\\s+прапорщик\\w*\\b") ~ "Старший прапорщик",
     stringr::str_detect(x_norm, "\\bстарш\\w*\\s+мичман\\w*\\b") ~ "Старший мичман",
-    stringr::str_detect(
-      x_norm,
-      "главн\\w*\\s+корабельн\\w*\\s+старшин\\w*|главн\\w*\\s+старшин\\w*|корабельн\\w*\\s+старшин\\w*|старшин\\w*\\s+[12]\\s+стать"
-    ) ~ "Старшина",
+    stringr::str_detect(x_norm, "главн\\w*\\s+корабельн\\w*\\s+старшин\\w*") ~ "Главный корабельный старшина",
+    stringr::str_detect(x_norm, "главн\\w*\\s+старшин\\w*") ~ "Главный старшина",
+    stringr::str_detect(x_norm, "старшин\\w*\\s+1\\s+стать") ~ "Старшина 1 статьи",
+    stringr::str_detect(x_norm, "старшин\\w*\\s+2\\s+стать") ~ "Старшина 2 статьи",
     stringr::str_detect(x_norm, "\\bстарш\\w*\\s+сержант\\w*\\b") ~ "Старший сержант",
     stringr::str_detect(x_norm, "\\bмладш\\w*\\s+сержант\\w*\\b") ~ "Младший сержант",
-    stringr::str_detect(x_norm, "\\b(?:старш\\w*\\s+)?матрос\\w*\\b") ~ "Матрос",
+    stringr::str_detect(x_norm, "\\bстарш\\w*\\s+матрос\\w*\\b") ~ "Старший матрос",
+    stringr::str_detect(x_norm, "\\bматрос\\w*\\b") ~ "Матрос",
     stringr::str_detect(x_norm, "\\bпрапорщик\\w*\\b") ~ "Прапорщик",
     stringr::str_detect(x_norm, "\\bмичман\\w*\\b") ~ "Мичман",
     stringr::str_detect(
@@ -139,34 +147,76 @@ classify_rank_regex <- function(x) {
     TRUE ~ NA_character_
   )
 
+  reference <- rank_reference()
+  # Prefer exact reference labels, including medical, legal and naval variants.
+  exact <- match(x_norm, normalize_rank_text(reference$rank))
+  coded[!is.na(exact)] <- reference$rank[exact[!is.na(exact)]]
+  index <- match(coded, reference$rank)
   coded_rank <- dplyr::case_when(
-    coded %in% c(
-      "Матрос", "Рядовой", "Ефрейтор", "Младший сержант",
-      "Сержант", "Старший сержант", "Старшина"
-    ) ~ 0,
-    coded %in% c("Мичман", "Старший мичман", "Прапорщик", "Старший прапорщик") ~ 1,
-    coded %in% c(
-      "Младший лейтенант", "Лейтенант", "Старший лейтенант",
-      "Капитан", "Капитан-лейтенант"
-    ) ~ 2,
-    coded %in% c(
-      "Майор", "Подполковник", "Полковник",
-      "Капитан 3 ранга", "Капитан 2 ранга", "Капитан 1 ранга"
-    ) ~ 3,
-    coded %in% c("Генерал-майор", "Генерал-лейтенант", "Контр-адмирал") ~ 4,
-    stringr::str_detect(x_norm, "высш\\w*\\s+офицер") ~ 4,
-    stringr::str_detect(x_norm, "\\bофицер\\w*\\b") ~ 3,
-    stringr::str_detect(
-      x_norm,
-      "срочник|стрелок|гранатометчик|разведчик|снайпер|сап[её]р|огнеметчик|мотострелок|наводчик|радиотелефонист|санитар|урядник|вахмистр"
-    ) ~ 0,
+    !is.na(index) ~ reference$rank_large[index],
+    # Recognized general rank absent from the supplied finite lookup.
+    coded == "Генерал-лейтенант" ~ 4,
+    stringr::str_detect(x_norm, "\\bвысш\\w*\\s+офицер\\w*\\b") ~ 4,
+    stringr::str_detect(x_norm, "\\bстарш\\w*\\s+офицер\\w*\\b") ~ 3,
+    stringr::str_detect(x_norm, "\\bмладш\\w*\\s+офицер\\w*\\b") ~ 2,
+    # Generic officer: binary status is known, ordinal level is not.
+    stringr::str_detect(x_norm, "\\bофицер\\w*\\b") ~ 9,
+    # An occupation alone does not establish a military rank.
     TRUE ~ NA_real_
   )
 
   tibble::tibble(
     Coded = coded,
-    Coded_rank = coded_rank
+    Coded_rank = coded_rank,
+    rank_num = reference$rank_num[index],
+    rank_branch = dplyr::case_when(
+      stringr::str_detect(x_norm, "медицинск|медслужб") ~ 3,
+      stringr::str_detect(x_norm, "юстици") ~ 4,
+      stringr::str_detect(x_norm, "корабельн\\w*\\s+состав") ~ 2,
+      !is.na(index) ~ reference$branch[index],
+      coded == "Генерал-лейтенант" ~ 1,
+      TRUE ~ NA_real_
+    ),
+    officer = dplyr::case_when(
+      coded_rank %in% c(2:4, 9) ~ 1L,
+      coded_rank %in% 0:1 ~ 0L,
+      TRUE ~ NA_integer_
+    ),
+    rank_missing_source = is.na(x_norm) | x_norm == "" |
+      stringr::str_detect(x_norm, "^нет\\s+данных$"),
+    rank_coding_status = dplyr::case_when(
+      rank_missing_source ~ "Source missing",
+      coded_rank == 9 ~ "Officer, level unknown",
+      !is.na(coded_rank) ~ "Rank group coded",
+      TRUE ~ "Unclassified"
+    )
   )
+}
+
+# Five rank groups (Coded_rank 0-4) are the outcome of the ordered models
+rank_large_levels <- function() {
+  c("Enlisted and sergeants", "Warrant officers", "Junior officers",
+    "Senior officers", "General officers")
+}
+
+rank_large_factor <- function(coded_rank) {
+  factor(coded_rank, levels = 0:4, labels = rank_large_levels(), ordered = TRUE)
+}
+
+# Six rank groups for figures and tables: splits group 0 by rank_num,
+# privates and seamen (0-1) vs sergeants and petty officers (2-5)
+rank_group_levels <- function() {
+  c("Enlisted", "Sergeants", "Warrant officers", "Junior officers",
+    "Senior officers", "General officers")
+}
+
+rank_group_factor <- function(coded_rank, rank_num) {
+  rank_group <- dplyr::case_when(
+    coded_rank == 0 & rank_num <= 1 ~ 0,
+    coded_rank == 0 & rank_num >= 2 ~ 1,
+    coded_rank %in% 1:4 ~ coded_rank + 1
+  )
+  factor(rank_group, levels = 0:5, labels = rank_group_levels(), ordered = TRUE)
 }
 
 generate_force_types <- function(type) {
@@ -178,7 +228,7 @@ generate_force_types <- function(type) {
 
 generate_ranks <- function(rank) {
   rank_counts <- tibble::tibble(rank = rank) |>
-    dplyr::filter(!is.na(rank), stringr::str_squish(rank) != "") |>
+    # Retain empty/NA inputs so source missingness survives the processing join.
     dplyr::count(rank, name = "n", sort = TRUE)
 
   dplyr::bind_cols(

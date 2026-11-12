@@ -1,0 +1,200 @@
+---
+title: "How Russian is Russia's Military? Tables and figures"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    fontsize: 10pt
+    tbl-cap-location: top
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=typst}
+#set par(justify: false)
+```
+
+```{r setup}
+# Tables and figures of the manuscript, in the manuscript's order and with its labels.
+# Everything is read from figures_and_tables/, so run analysis.R first.
+library(tidyverse)
+
+read_output <- function(file) {
+  read_csv(file.path("figures_and_tables", file), show_col_types = FALSE, col_types = cols(.default = "c"))
+}
+
+# Typst treats these characters as markup inside table cells
+typst_escape <- function(x) {
+  x |>
+    replace_na("") |>
+    str_replace_all("([\\\\#\\[\\]*_$@<>`])", "\\\\\\1")
+}
+
+# Print a data frame as a Typst table: header and bottom rules, no grid lines.
+# widths are Typst column widths, for example c("2fr", "1fr") or "auto".
+typst_table <- function(data, widths = "auto", align = NULL, size = "10pt", inset = "5pt") {
+  if (length(widths) == 1) widths <- rep(widths, ncol(data))
+  if (is.null(align)) align <- c("left", rep("right", ncol(data) - 1))
+
+  cells <- function(values) paste0("[", typst_escape(values), "]", collapse = ", ")
+  rows <- data |>
+    mutate(across(everything(), as.character)) |>
+    pmap_chr(function(...) cells(c(...)))
+
+  cat(
+    "```{=typst}",
+    paste0("#text(size: ", size, ")[#table("),
+    paste0("  columns: (", paste(widths, collapse = ", "), "),"),
+    paste0("  align: (", paste(align, collapse = ", "), "),"),
+    "  stroke: none,",
+    paste0("  inset: ", inset, ","),
+    "  table.hline(),",
+    paste0("  table.header(", cells(names(data)), "),"),
+    "  table.hline(stroke: 0.5pt),",
+    paste0("  ", rows, ","),
+    "  table.hline(),",
+    ")]",
+    "```",
+    sep = "\n"
+  )
+}
+```
+
+```{r}
+#| label: tbl-missing
+#| tbl-cap: "Distribution of missing values by the variable of interest"
+#| output: asis
+
+read_output("table_1_missing_values.csv") |>
+  mutate(
+    n = as.numeric(n),
+    `Count, %` = if_else(
+      Description == "Total number of records",
+      scales::comma(n),
+      paste0(scales::comma(n), "; ", `%`, "%")
+    )
+  ) |>
+  select(Description, `Count, %`) |>
+  typst_table()
+```
+
+```{r}
+#| label: tbl-population
+#| tbl-cap: "Distribution of inferred nationality group in the Mediazona dataset vs 2020 census"
+#| output: asis
+
+read_output("table_2_population_deaths_by_group.csv") |>
+  mutate(
+    across(c(Population, `Men 18-54`, `Deaths documented by Mediazona`), ~ scales::comma(as.numeric(.x))),
+    across(starts_with("%"), ~ sprintf("%.2f", as.numeric(.x)))
+  ) |>
+  rename(`% of deaths documented by Mediazona` = `% of deaths`) |>
+  typst_table(widths = c("2.4fr", rep("1fr", 6)), size = "9pt")
+```
+
+Population and men aged 18-54 from the 2020 census (Rosstat 2020, volume 5, table 8), by Bessudnov et al. group. Men aged 18-19 are estimated as 40% of men aged 15-19. Percentages are out of everyone with a known nationality; nationalities without a classifier group count in the 100% but are not shown.
+
+{{< pagebreak >}}
+
+```{r}
+#| label: tbl-districts
+#| tbl-cap: "Distribution of KIAs per federal district"
+#| output: asis
+
+# Shares of deaths in the Rosstat leaks, as reported in the manuscript.
+# These are not computed from our data.
+leak_shares <- c(
+  "Volga" = "21.7", "Central" = "16.9", "Siberia" = "14.7", "Far east" = "12.0",
+  "Ural" = "8.8", "South" = "15.3", "Northwest" = "6.3", "North Caucasus" = "4.3"
+)
+
+district_names <- c(
+  "Volga" = "Volga",
+  "Central" = "Central (includes Moscow)",
+  "Siberia" = "Siberian",
+  "Far east" = "Far East",
+  "Ural" = "Ural",
+  "South" = "Southern",
+  "Northwest" = "North West (includes St. Petersburg)",
+  "North Caucasus" = "North Caucasus",
+  "Other" = "No known geography, LNR, DNR, foreigners"
+)
+
+read_output("table_3_deaths_by_district.csv") |>
+  mutate(
+    leak = leak_shares[federal_district],
+    # The shares are out of records in Russian districts, so the other records have none
+    pct_of_records = if_else(federal_district == "Other", NA_character_, pct_of_records),
+    pct_men_18_54 = if_else(is.na(pct_men_18_54), NA_character_, paste0(pct_men_18_54, "%")),
+    n = scales::comma(as.numeric(n)),
+    federal_district = district_names[federal_district]
+  ) |>
+  select(
+    `Federal district` = federal_district,
+    `Confirmed deaths` = n,
+    `% in confirmed deaths` = pct_of_records,
+    `% in confirmed deaths, Rosstat leaks` = leak,
+    `% of 18-54 y/o male population, as of January 2022` = pct_men_18_54
+  ) |>
+  typst_table(widths = c("2.2fr", "1fr", "1fr", "1.2fr", "1.6fr"))
+```
+
+Men aged 18-54 on 1 January 2022 (Rosstat, with the results of the 2020 census). The leak shares are as reported in the manuscript and are not computed from the Mediazona data.
+
+```{r}
+#| label: tbl-ranks
+#| tbl-cap: "Distribution of ranks by ethnic group"
+#| output: asis
+
+read_output("table_4_rank_by_name_group.csv") |>
+  rename(`Eastern Slavs` = `Eastern Slavic`, `NESE (Ethnic Soldiers)` = `Non-Eastern Slavic`) |>
+  typst_table()
+```
+
+Records with a known rank group and a valid Bessudnov et al. prediction. Column percentages.
+
+{{< pagebreak >}}
+
+```{=typst}
+#set page(flipped: true)
+```
+
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Summary of regression models used for main analysis"
+#| output: asis
+
+read_output("table_5_regression_lpm.csv") |>
+  filter(Variable != "Region random intercept") |>
+  mutate(across(-Variable, ~ if_else(Variable == "N", scales::comma(suppressWarnings(as.numeric(.x))), .x))) |>
+  rename(
+    `Model 1: Full sample, NESE score` = `Model 1`,
+    `Model 2: Full sample, NESE x age` = `Model 2`,
+    `Model 3: Full sample, ethnic categories` = `Model 3`,
+    `Model 4: Professional subsample, ethnic categories` = `Model 4`,
+    `Model 5: Officer subsample (junior vs. senior/general officers)` = `Model 5`,
+    `Model 6: Professional officer subsample (junior vs. senior/general officers)` = `Model 6`
+  ) |>
+  typst_table(widths = c("2.2fr", rep("1fr", 6)), size = "9pt", inset = "(x: 5pt, y: 3pt)")
+```
+
+Linear probability models with region fixed effects. Models 1-4: officer (junior, senior or general officer) vs non-officer. Models 5-6: senior or general officer vs junior officer. Coefficients and region-clustered standard errors (in parentheses) in percentage points. Control rows report a joint test. Jewish-classified names are in the models but not shown. \* p \< .05; \*\* p \< .01; \*\*\* p \< .001.
+
+```{=typst}
+#set page(flipped: false)
+```
+
+![Distribution of the Mediazona KIA data by regions (population corrected)](figures_and_tables/figure_1_map_casualty_per_male_pop.png){#fig-map width="100%"}
+
+![Distribution of ranks by the type of armed forces](figures_and_tables/figure_2_rank_by_force_type.png){#fig-force-type width="100%"}
+
+{{< pagebreak >}}
+
+![Adjusted group differences between Eastern Slavs, Tatars/Bashkirs and select minority groups.](figures_and_tables/figure_3_group_differences_senior.png){#fig-senior width="100%"}
+
+![Flow chart of data generation process described in Driscoll et al, 2025 and the current text.](figures_and_tables/figure_4_flow_chart_data_generation.png){#fig-flow width="100%"}

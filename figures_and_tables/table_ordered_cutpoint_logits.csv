@@ -1,0 +1,101 @@
+sample,cut,term,estimate,se,p,n
+All force types,Sergeants or above,nese_bessudnov,0.12242455298451405,0.03449468533716253,3.865730113874668e-4,65401
+All force types,Warrant officers or above,nese_bessudnov,-0.025492655827878366,0.04362800063826197,0.5590059254070145,65401
+All force types,Junior officers or above,nese_bessudnov,-0.044777194861405856,0.05204332447011054,0.3895779195623275,65401
+All force types,Senior officers or above,nese_bessudnov,-0.3307043738789316,0.11950538358160137,0.00565268852363873,65070
+All force types,Sergeants or above,ethnic_groupArmenian,-0.21663306849245892,0.10098295064083873,0.031933343692556015,65401
+All force types,Sergeants or above,ethnic_groupAzerbaijani,-0.02816267201391517,0.13447377374353742,0.8341135646187436,65401
+All force types,Sergeants or above,ethnic_groupBashTat,0.09529343416734742,0.04520190076302399,0.03501601363468076,65401
+All force types,Sergeants or above,ethnic_groupSiberian,0.3967433156072046,0.06935435418020859,1.0619541262077813e-8,65401
+All force types,Sergeants or above,ethnic_groupCheDagIng,0.11278995022814045,0.06366361384480773,0.07645186876013242,65401
+All force types,Sergeants or above,ethnic_groupGeorgian,-0.08767655776395866,0.23132231090416547,0.7046705226717913,65401
+All force types,Sergeants or above,ethnic_groupJewish,0.033609192623254694,0.10285285260325855,0.7438421016228032,65401
+All force types,Sergeants or above,ethnic_groupKabAdKarBalOs,0.1632722498602137,0.0786634262140752,0.03793279432635755,65401
+All force types,Sergeants or above,ethnic_groupKalmyk,0.3297098519765763,0.16405663536054996,0.044459572772632516,65401
+All force types,Sergeants or above,ethnic_groupKazKyr,0.34509762032214625,0.06691385456718568,2.504802970337355e-7,65401
+All force types,Sergeants or above,ethnic_groupMoldovan,-0.20310707606260628,0.1256915801464224,0.10611240589603513,65401
+All force types,Sergeants or above,ethnic_groupTajUzb,-0.181766962468413,0.09398149701019567,0.05310430139136814,65401
+All force types,Warrant officers or above,ethnic_groupArmenian,-0.45625930948854454,0.14368520197966966,0.0014962535026361201,65401
+All force types,Warrant officers or above,ethnic_groupAzerbaijani,-0.056962661104684224,0.2262507314051452,0.801220505886155,65401
+All force types,Warrant officers or above,ethnic_groupBashTat,0.11025406958308143,0.07155547324703238,0.12336071851130882,65401
+All force types,Warrant officers or above,ethnic_groupSiberian,0.0597268226201666,0.1119162731914667,0.5935669927393664,65401
+All force types,Warrant officers or above,ethnic_groupCheDagIng,0.09199340520019653,0.1321641888333234,0.4863950462847492,65401
+All force types,Warrant officers or above,ethnic_groupGeorgian,-0.44598034969057104,0.28654593209491147,0.1196127887645202,65401
+All force types,Warrant officers or above,ethnic_groupJewish,-0.29398075029883053,0.14786233744474434,0.04678893873185134,65401
+All force types,Warrant officers or above,ethnic_groupKabAdKarBalOs,0.10956413841051392,0.14615576180606416,0.45347182860310375,65401
+All force types,Warrant officers or above,ethnic_groupKalmyk,0.7357732180233609,0.22383033928980076,0.0010119194795996677,65401
+All force types,Warrant officers or above,ethnic_groupKazKyr,0.11376628983695293,0.11660627910240466,0.3292406006508712,65401
+All force types,Warrant officers or above,ethnic_groupMoldovan,-0.2725630587016796,0.2350217305893528,0.24615648682049202,65401
+All force types,Warrant officers or above,ethnic_groupTajUzb,-0.2544213748871739,0.15910787337556312,0.10980959100002759,65401
+All force types,Junior officers or above,ethnic_groupArmenian,-0.5131211379488485,0.1724590105087213,0.00292680875197532,65401
+All force types,Junior officers or above,ethnic_groupAzerbaijani,-0.1822472871360068,0.22872387311954545,0.4255669283694501,65401
+All force types,Junior officers or above,ethnic_groupBashTat,0.16316803975928662,0.084914285940352,0.054660931563361576,65401
+All force types,Junior officers or above,ethnic_groupSiberian,0.014748573114299536,0.08501805067733101,0.8622774597604639,65401
+All force types,Junior officers or above,ethnic_groupCheDagIng,-0.03312825508050317,0.15272432999526955,0.828274296530973,65401
+All force types,Junior officers or above,ethnic_groupGeorgian,-0.5453319852349964,0.3076829868343688,0.07633106111888466,65401
+All force types,Junior officers or above,ethnic_groupJewish,-0.28672393250508105,0.17106543240445402,0.09371727733096559,65401
+All force types,Junior officers or above,ethnic_groupKabAdKarBalOs,0.10298129004729024,0.17011850992581962,0.5449462702355056,65401
+All force types,Junior officers or above,ethnic_groupKalmyk,0.34574795220937377,0.26436572220196247,0.19092773000162538,65401
+All force types,Junior officers or above,ethnic_groupKazKyr,0.032632534911461425,0.13217144356880695,0.8049890974663385,65401
+All force types,Junior officers or above,ethnic_groupMoldovan,-0.2907603325855398,0.23983154427949196,0.22537753859313675,65401
+All force types,Junior officers or above,ethnic_groupTajUzb,-0.31379966456950154,0.1786968273872434,0.07908073057710892,65401
+All force types,Senior officers or above,ethnic_groupArmenian,-1.7723475541541198,0.7364831080130415,0.016106146863522852,65070
+All force types,Senior officers or above,ethnic_groupAzerbaijani,-0.9405412840413165,0.589300305315658,0.11048197519598627,65070
+All force types,Senior officers or above,ethnic_groupBashTat,0.19538058529310104,0.13575371547403967,0.15008585773816063,65070
+All force types,Senior officers or above,ethnic_groupSiberian,-1.7683748636192171,0.40291851083878827,1.1391788200263538e-5,65070
+All force types,Senior officers or above,ethnic_groupCheDagIng,-0.16082679566120486,0.2596469458923483,0.5356491336898125,65070
+All force types,Senior officers or above,ethnic_groupGeorgian,-11.851769525755921,0.026079500795201382,0,65070
+All force types,Senior officers or above,ethnic_groupJewish,-0.5860944981715964,0.37118281652037244,0.11433801541100619,65070
+All force types,Senior officers or above,ethnic_groupKabAdKarBalOs,-0.13698640119643024,0.29969969566256754,0.6476143501403098,65070
+All force types,Senior officers or above,ethnic_groupKalmyk,-0.8509082067110734,0.5498800449687271,0.12175638017187762,65070
+All force types,Senior officers or above,ethnic_groupKazKyr,-0.008353824032073354,0.25431188682686734,0.9737952134547672,65070
+All force types,Senior officers or above,ethnic_groupMoldovan,0.055316050210819354,0.35422282086203,0.8759055378453254,65070
+All force types,Senior officers or above,ethnic_groupTajUzb,-0.5930786345548374,0.48053270811383714,0.21712438231782566,65070
+"Army, Navy and Other",Sergeants or above,ethnic_groupArmenian,0.05288599821180609,0.15406803102334665,0.7313999118322838,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupAzerbaijani,0.32785214971517335,0.25289423834092933,0.194837631575011,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupBashTat,0.21567669892489807,0.09321218485702418,0.020677314439402458,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupSiberian,0.36786432182479617,0.11559512666225659,0.0014608442044457494,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupCheDagIng,0.35524201471855554,0.11210794885329682,0.0015309624643614166,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupGeorgian,0.014705636789633847,0.35588138362499494,0.96703940457887,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupJewish,0.08769132001250263,0.1867383288647871,0.6386446483763334,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupKabAdKarBalOs,0.19658332953415902,0.11907682902149666,0.09876003774830806,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupKalmyk,0.8598527178350491,0.31148702446175874,0.005771704967281242,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupKazKyr,0.4654702827979412,0.11493539408830498,5.125204123078155e-5,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupMoldovan,-0.34942120917392105,0.229041885624838,0.1271150517669713,19188
+"Army, Navy and Other",Sergeants or above,ethnic_groupTajUzb,-0.3383886288870636,0.18224673134894434,0.06334516010966224,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupArmenian,-0.12132548602827925,0.17497378598126268,0.4880633568398329,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupAzerbaijani,-0.032165987512679795,0.26250776191482345,0.9024765388343936,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupBashTat,0.185629042989845,0.10525877105817857,0.0778078725158906,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupSiberian,-0.033168338441611586,0.12258751603249603,0.7867228121105455,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupCheDagIng,0.13823469015988576,0.15898249020405755,0.3845757200815332,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupGeorgian,-0.4803017385181374,0.3337576823036137,0.1501297820476499,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupJewish,-0.33749684042683226,0.1920706390101344,0.0788923186930698,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupKabAdKarBalOs,0.12857318369061693,0.19804916131862016,0.5162101945751809,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupKalmyk,0.8423532511507428,0.2603576144419722,0.0012148513308637466,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupKazKyr,0.21126954609923748,0.14787489119951022,0.15308913798258778,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupMoldovan,-0.3583927357629695,0.27630302213879,0.19459667477255196,19188
+"Army, Navy and Other",Warrant officers or above,ethnic_groupTajUzb,-0.4485529878265577,0.233530261966539,0.05476337471568926,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupArmenian,-0.2173502089352684,0.1950682716086967,0.2651820924193644,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupAzerbaijani,-0.19883855350023777,0.2921731381415084,0.4961560044817321,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupBashTat,0.2053059088077319,0.10991141023310251,0.061772984998898946,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupSiberian,-0.09795996196098891,0.13559622975402705,0.4700248097711893,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupCheDagIng,9.326074673515709e-4,0.15375189411143036,0.9951603293027558,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupGeorgian,-0.4758337157945773,0.33166599738421965,0.151379042916315,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupJewish,-0.1789137124226896,0.18490464602624948,0.33324423961625965,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupKabAdKarBalOs,0.06684314021780113,0.2330913897065687,0.7742900041234189,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupKalmyk,0.4671159268390132,0.28868775043148304,0.1056483052372417,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupKazKyr,0.1971367513786611,0.14247189042332575,0.1664537810451979,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupMoldovan,-0.3829762768683708,0.2921948057063532,0.1899631351018527,19188
+"Army, Navy and Other",Junior officers or above,ethnic_groupTajUzb,-0.5187697341275349,0.238377707745534,0.029536494396217063,19188
+"Army, Navy and Other",Senior officers or above,ethnic_groupArmenian,-1.4466565015341324,0.7472011881503772,0.052855408466861334,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupAzerbaijani,-1.2330961670810445,1.0838486635981524,0.25524517896179216,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupBashTat,0.16881230242172607,0.171641402619724,0.3253528662289169,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupSiberian,-3.7397440412941774,1.222790461965581,0.002225456000657785,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupCheDagIng,-0.10973612121044447,0.25496565359310674,0.666907822011026,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupGeorgian,-12.668159366383705,0.033377814950903605,0,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupJewish,-0.49795092680995073,0.45670074242771447,0.27557126968277174,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupKabAdKarBalOs,-0.12924772860468428,0.4084039308992977,0.7516455386320187,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupKalmyk,-1.4865404240337967,0.575563518442134,0.009801447039830201,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupKazKyr,0.1980479269757193,0.2869473363755891,0.49007527018424446,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupMoldovan,0.03697659529563755,0.4962203859479801,0.9405994303540656,18847
+"Army, Navy and Other",Senior officers or above,ethnic_groupTajUzb,-0.6435544860313036,0.4946291259794404,0.19322939637212116,18847

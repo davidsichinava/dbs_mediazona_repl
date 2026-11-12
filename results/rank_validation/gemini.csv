@@ -1,0 +1,412 @@
+input_echo,rank_text,rank_group,service,status,multiple_ranks,uncertain_marker,position_or_status_only,other_ranks,confidence,note,input_tokens,output_tokens,cached_input_tokens,error,rank,n,coder,echo_ok
+рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,300,0,NA,рядовой,33621,gemini,TRUE
+младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,435,0,NA,младший сержант,6970,gemini,TRUE
+ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,194,0,NA,ефрейтор,6906,gemini,TRUE
+сержант,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1753,192,0,NA,сержант,5570,gemini,TRUE
+старший сержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,427,0,NA,старший сержант,2632,gemini,TRUE
+старший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,905,0,NA,старший лейтенант,1800,gemini,TRUE
+лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,424,0,NA,лейтенант,1555,gemini,TRUE
+капитан,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,196,0,NA,капитан,1104,gemini,TRUE
+прапорщик,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1753,279,0,NA,прапорщик,971,gemini,TRUE
+матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1753,493,0,NA,матрос,916,gemini,TRUE
+старшина,старшина,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,193,0,NA,старшина,739,gemini,TRUE
+майор,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,196,0,NA,майор,713,gemini,TRUE
+младший лейтенант,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,748,0,NA,младший лейтенант,664,gemini,TRUE
+старший прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,625,0,NA,старший прапорщик,603,gemini,TRUE
+старший матрос,старший матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1755,438,0,NA,старший матрос,482,gemini,TRUE
+подполковник,подполковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1753,484,0,NA,подполковник,382,gemini,TRUE
+офицер,офицер,"Officer, level unknown",Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,244,0,NA,офицер,143,gemini,TRUE
+полковник,полковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1752,453,0,NA,полковник,129,gemini,TRUE
+старшина 2 статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1755,555,0,NA,старшина 2 статьи,69,gemini,TRUE
+старшина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1755,695,0,NA,старшина 1 статьи,66,gemini,TRUE
+мичман,мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1753,413,0,NA,мичман,45,gemini,TRUE
+старший стрелок,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1754,568,0,NA,старший стрелок,28,gemini,TRUE
+старший мичман,старший мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1755,484,0,NA,старший мичман,26,gemini,TRUE
+старший сержант полиции,старший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated special-service rank as rank at death according to Rule 4.,1756,285,0,NA,старший сержант полиции,25,gemini,TRUE
+майор полиции,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1753,212,0,NA,майор полиции,23,gemini,TRUE
+главный старшина,главный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1753,263,0,NA,главный старшина,21,gemini,TRUE
+капитан полиции,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule 4 for a special-service rank.,1753,551,0,NA,капитан полиции,21,gemini,TRUE
+подполковник полиции,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank treated as equivalent military rank under R4.,1754,303,0,NA,подполковник полиции,21,gemini,TRUE
+прапорщик полиции,прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank.,1754,389,0,NA,прапорщик полиции,20,gemini,TRUE
+старший лейтенант полиции,старший лейтенант полиции,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank.,1757,441,0,NA,старший лейтенант полиции,20,gemini,TRUE
+подполковник полиции в отставке,подполковник полиции,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 for a retired special-service rank.,1758,278,0,NA,подполковник полиции в отставке,19,gemini,TRUE
+капитан-лейтенант,капитан-лейтенант,Junior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,586,0,NA,капитан-лейтенант,16,gemini,TRUE
+майор полиции в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 to code a retired special-service rank since no alternative military rank is provided.,1757,731,0,NA,майор полиции в отставке,15,gemini,TRUE
+главный корабельный старшина,главный корабельный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,543,0,NA,главный корабельный старшина,14,gemini,TRUE
+старшина второй статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1754,567,0,NA,старшина второй статьи,14,gemini,TRUE
+майор запаса,майор,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule R6 for reserve status.,1754,355,0,NA,майор запаса,13,gemini,TRUE
+рядовой запаса,рядовой,Enlisted,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1754,411,0,NA,рядовой запаса,13,gemini,TRUE
+капитан 3 ранга,капитан 3 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,378,0,NA,капитан 3 ранга,12,gemini,TRUE
+офицер?,офицер,"Officer, level unknown",Not stated,None stated,FALSE,TRUE,FALSE,,medium,Question mark indicates uncertainty about the officer status.,1753,367,0,NA,офицер?,12,gemini,TRUE
+лейтенант полиции,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 to treat a special-service police rank as the equivalent military rank group.,1755,515,0,NA,лейтенант полиции,11,gemini,TRUE
+майор МВД,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated MVD rank as equivalent to military rank per R4.,1753,435,0,NA,майор МВД,11,gemini,TRUE
+подполковник запаса,подполковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1755,521,0,NA,подполковник запаса,11,gemini,TRUE
+стрелок,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1752,584,0,NA,стрелок,11,gemini,TRUE
+младший офицер,младший офицер,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,280,0,NA,младший офицер,10,gemini,TRUE
+подполковник в отставке,подполковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,1757,542,0,NA,подполковник в отставке,10,gemini,TRUE
+рядовой?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1753,314,0,NA,рядовой?,10,gemini,TRUE
+ефрейтор?,ефрейтор,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1755,669,0,NA,ефрейтор?,9,gemini,TRUE
+капитан 2 ранга,капитан 2 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,374,0,NA,капитан 2 ранга,9,gemini,TRUE
+капитан полиции в отставке,капитан,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,high,,1757,296,0,NA,капитан полиции в отставке,9,gemini,TRUE
+подполковник МВД в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Coded retired MVD rank as rank at death per R4 and R6.,1758,1894,0,NA,подполковник МВД в отставке,9,gemini,TRUE
+старший лейтенант медицинской службы,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,349,0,NA,старший лейтенант медицинской службы,9,gemini,TRUE
+лейтенант медицинской службы,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,624,0,NA,лейтенант медицинской службы,8,gemini,TRUE
+младший сержейтант,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,"The typo 'сержейтант' blends 'сержант' and 'лейтенант' (which belong to different groups), making it ambiguous.",1756,1173,0,NA,младший сержейтант,8,gemini,TRUE
+полковник полиции в отставке,полковник полиции,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,high,,1757,242,0,NA,полковник полиции в отставке,8,gemini,TRUE
+рядовой матрос,рядовой,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,матрос,medium,Applied R8 for multiple military ranks in the same group.,1755,1364,0,NA,рядовой матрос,8,gemini,TRUE
+старшина первой статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1754,397,0,NA,старшина первой статьи,8,gemini,TRUE
+генерал-майор,генерал-майор,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,581,0,NA,генерал-майор,7,gemini,TRUE
+капитан запаса,капитан,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1754,287,0,NA,капитан запаса,7,gemini,TRUE
+младший сержант запаса,младший сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Coded reserve rank as rank at death per R6.,1757,524,0,NA,младший сержант запаса,7,gemini,TRUE
+старший прапорщик полиции,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied R4 to code a special-service rank.,1756,373,0,NA,старший прапорщик полиции,7,gemini,TRUE
+майор в отставке,майор,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,1756,553,0,NA,майор в отставке,6,gemini,TRUE
+матрос рядовой,матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,рядовой,medium,Applied R8 because the text contains two ranks belonging to the same group (Enlisted).,1755,1203,0,NA,матрос рядовой,6,gemini,TRUE
+младший серйант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized spelling of 'серйант' to 'сержант'.,1755,661,0,NA,младший серйант,6,gemini,TRUE
+офицер запаса,офицер,"Officer, level unknown",Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1754,296,0,NA,офицер запаса,6,gemini,TRUE
+подполковник МВД,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1754,422,0,NA,подполковник МВД,6,gemini,TRUE
+сержант запаса,сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule 6 regarding reserve status.,1755,711,0,NA,сержант запаса,6,gemini,TRUE
+старший лейтенант полиции в отставке,старший лейтенант,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Coded the retired special-service rank as the rank at death because no current military rank was provided.,1761,827,0,NA,старший лейтенант полиции в отставке,6,gemini,TRUE
+генерал-лейтенант,генерал-лейтенант,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,646,0,NA,генерал-лейтенант,5,gemini,TRUE
+капитан МВД,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1753,235,0,NA,капитан МВД,5,gemini,TRUE
+майор?,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1753,470,0,NA,майор?,5,gemini,TRUE
+младший сержант?,младший сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,medium,Rank coded as written despite uncertainty marker.,1756,278,0,NA,младший сержант?,5,gemini,TRUE
+младший срежант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'срежант' to 'сержант'.,1755,613,0,NA,младший срежант,5,gemini,TRUE
+подполковник медицинской службы,подполковник,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,743,0,NA,подполковник медицинской службы,5,gemini,TRUE
+полковник полиции,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied R4 to code a special-service rank.,1753,228,0,NA,полковник полиции,5,gemini,TRUE
+рядовой ефрейтор,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор,medium,Applied R8 because multiple ranks belonging to the same group are present.,1756,597,0,NA,рядовой ефрейтор,5,gemini,TRUE
+рядовой младший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; младший сержант,medium,Two ranks from different groups (Enlisted and Sergeants) are present with no cue about their order.,1757,878,0,NA,рядовой младший сержант,5,gemini,TRUE
+сержант?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,medium,A question mark is present indicating uncertainty in the source data.,1754,953,0,NA,сержант?,5,gemini,TRUE
+ефрейтор рядовой,ефрейтор,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,Multiple ranks from the same group present in the text without an explicit order.,1756,367,0,NA,ефрейтор рядовой,4,gemini,TRUE
+капитан медицинской службы,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,432,0,NA,капитан медицинской службы,4,gemini,TRUE
+лейтенант?,лейтенант,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1755,706,0,NA,лейтенант?,4,gemini,TRUE
+майор ФСБ в отставке,майор,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,high,,1759,194,0,NA,майор ФСБ в отставке,4,gemini,TRUE
+майор внутренней службы в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 for special-service rank and R6 for retired status.,1758,807,0,NA,майор внутренней службы в отставке,4,gemini,TRUE
+младший сержант полиции,младший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for special-service rank.,1756,283,0,NA,младший сержант полиции,4,gemini,TRUE
+младщий сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized the misspelled 'младщий' to 'младший'.,1755,508,0,NA,младщий сержант,4,gemini,TRUE
+подполковник ФСБ,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1756,557,0,NA,подполковник ФСБ,4,gemini,TRUE
+подполковник внутренней службы,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied R4 to code a special-service rank as the equivalent military rank group.,1755,587,0,NA,подполковник внутренней службы,4,gemini,TRUE
+подполковник юстиции,подполковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,high,justice,1756,1066,0,NA,подполковник юстиции,4,gemini,TRUE
+полковник юстиции,полковник,Senior officers,Other,None stated,FALSE,FALSE,FALSE,,high,Justice.,1755,840,0,NA,полковник юстиции,4,gemini,TRUE
+рядовой.,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1753,374,0,NA,рядовой.,4,gemini,TRUE
+сержант полиции,сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule 4 to code the special-service rank as the rank at death.,1754,365,0,NA,сержант полиции,4,gemini,TRUE
+срочник,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1752,587,0,NA,срочник,4,gemini,TRUE
+старший лейтенант запаса,старший лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule 6 to code the reserve status.,1758,797,0,NA,старший лейтенант запаса,4,gemini,TRUE
+старший разведчик,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1754,277,0,NA,старший разведчик,4,gemini,TRUE
+ефрейтор запаса,ефрейтор,Enlisted,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied Rule R6 to treat the reserve rank as the rank at death.,1756,684,0,NA,ефрейтор запаса,3,gemini,TRUE
+капитан в отставке,капитан,Junior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Treated retired rank as the rank at death under R6.,1756,300,0,NA,капитан в отставке,3,gemini,TRUE
+капитан-лейтенант запаса,капитан-лейтенант,Junior officers,Navy,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule 6 to code the reserve rank as the rank at death.,1758,442,0,NA,капитан-лейтенант запаса,3,gemini,TRUE
+лейтенант запаса,лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1756,207,0,NA,лейтенант запаса,3,gemini,TRUE
+майор МВД в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rule 4 and 6 for special-service retired rank.,1757,233,0,NA,майор МВД в отставке,3,gemini,TRUE
+майор милиции в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 for a retired special-service rank.,1758,303,0,NA,майор милиции в отставке,3,gemini,TRUE
+младший лейтенант полиции,младший лейтенант полиции,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied R4 to map a police rank to the equivalent military rank group.,1757,814,0,NA,младший лейтенант полиции,3,gemini,TRUE
+младший сержейнт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo in the rank.,1755,849,0,NA,младший сержейнт,3,gemini,TRUE
+младший сержейт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сержейт' to 'сержант'.,1755,644,0,NA,младший сержейт,3,gemini,TRUE
+младший.сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized punctuation typo.,1756,656,0,NA,младший.сержант,3,gemini,TRUE
+подполковник ФСИН,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated special-service rank of FSIN as military equivalent according to R4.,1756,310,0,NA,подполковник ФСИН,3,gemini,TRUE
+подполковник милиции в отставке,подполковник милиции,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 for a retired special-service rank.,1759,383,0,NA,подполковник милиции в отставке,3,gemini,TRUE
+полковник МВД,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank treated as rank at death under R4.,1753,276,0,NA,полковник МВД,3,gemini,TRUE
+полковник внутренней службы в отставке,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied Rule 4 and Rule 6 to code a retired special-service rank.,1758,558,0,NA,полковник внутренней службы в отставке,3,gemini,TRUE
+прапорщик запаса,прапорщик,Warrant officers,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1755,470,0,NA,прапорщик запаса,3,gemini,TRUE
+прапорщик медицинской службы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,407,0,NA,прапорщик медицинской службы,3,gemini,TRUE
+прапорщик?,прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,"A question mark is present, indicating uncertainty about the rank.",1754,819,0,NA,прапорщик?,3,gemini,TRUE
+рядовой призыву,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,912,0,NA,рядовой призыву,3,gemini,TRUE
+рядовой стрелок,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,548,0,NA,рядовой стрелок,3,gemini,TRUE
+срочник?,,No rank stated,Not stated,None stated,FALSE,TRUE,TRUE,,high,,1753,735,0,NA,срочник?,3,gemini,TRUE
+старший сержант МВД,старший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,"Coded as a special-service rank for MVD, although it could potentially refer to MVD internal troops.",1756,1707,0,NA,старший сержант МВД,3,gemini,TRUE
+старший сержант рядовой,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; рядовой,medium,Two military ranks from different groups are provided with no cue about which was the latest.,1757,496,0,NA,старший сержант рядовой,3,gemini,TRUE
+старшийсержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized missing space in 'старший сержант'.,1755,599,0,NA,старшийсержант,3,gemini,TRUE
+cтарший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized Latin 'c' to Cyrillic 'с'.,1757,901,0,NA,cтарший лейтенант,2,gemini,TRUE
+cтарший матрос,старший матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,500,0,NA,cтарший матрос,2,gemini,TRUE
+cтарший прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized Latin look-alike letter in the first word.,1756,596,0,NA,cтарший прапорщик,2,gemini,TRUE
+гвардии.рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,506,0,NA,гвардии.рядовой,2,gemini,TRUE
+генерал-майор МВД в отставке,генерал-майор,General officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Assumed special-service rank for MVD and applied rule for retired status.,1759,962,0,NA,генерал-майор МВД в отставке,2,gemini,TRUE
+капитан 1 ранга,капитан 1 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,359,0,NA,капитан 1 ранга,2,gemini,TRUE
+капитан внутренней службы,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank coded as equivalent military rank per rule R4.,1754,553,0,NA,капитан внутренней службы,2,gemini,TRUE
+капитан третьего ранга,капитан 3 ранга,Senior officers,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized spelling of 'третьего' to '3'.,1756,284,0,NA,капитан третьего ранга,2,gemini,TRUE
+капитан?,капитан,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1753,888,0,NA,капитан?,2,gemini,TRUE
+лейтенант прапорщик,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,лейтенант; прапорщик,medium,Two ranks from different groups are present without any cue about which was the final rank.,1757,314,0,NA,лейтенант прапорщик,2,gemini,TRUE
+майор МЧС,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 to code a non-military special service rank.,1755,668,0,NA,майор МЧС,2,gemini,TRUE
+майор внутренней службы,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank treated as rank at death under R4.,1754,305,0,NA,майор внутренней службы,2,gemini,TRUE
+майор медицинской службы,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,730,0,NA,майор медицинской службы,2,gemini,TRUE
+майор полиции рядовой,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,майор полиции; рядовой,medium,"Applied R4: contains both a special-service rank and a military rank with no retired or reserve markers, so it is ambiguous.",1755,788,0,NA,майор полиции рядовой,2,gemini,TRUE
+малдший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'малдший' to 'младший'.,1756,652,0,NA,малдший сержант,2,gemini,TRUE
+младший сержан,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сержан' to 'сержант'.,1754,285,0,NA,младший сержан,2,gemini,TRUE
+младший сержант ефрейтор,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант; ефрейтор,medium,Text contains two military ranks in different groups without cues about their sequence.,1759,285,0,NA,младший сержант ефрейтор,2,gemini,TRUE
+младший сержант матрос,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант; матрос,medium,The text lists two ranks from different rank groups with no order cues.,1758,912,0,NA,младший сержант матрос,2,gemini,TRUE
+младший сержант.,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,435,0,NA,младший сержант.,2,gemini,TRUE
+младший серйтенант,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,The typo 'серйтенант' is ambiguous between сержант and лейтенант.,1756,636,0,NA,младший серйтенант,2,gemini,TRUE
+младший урядник,младший урядник,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,high,,1755,476,0,NA,младший урядник,2,gemini,TRUE
+млажший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'млажший' to 'младший'.,1756,718,0,NA,млажший сержант,2,gemini,TRUE
+мотострелок,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1753,364,0,NA,мотострелок,2,gemini,TRUE
+офицер МВД,офицер,"Officer, level unknown",FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1753,373,0,NA,офицер МВД,2,gemini,TRUE
+подполковник МЧС,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Normalized special-service rank according to R4.,1756,246,0,NA,подполковник МЧС,2,gemini,TRUE
+подполковник ФСБ в запасе,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,medium,Applied R6 to treat the reserve rank as the rank at death.,1759,880,0,NA,подполковник ФСБ в запасе,2,gemini,TRUE
+подполковник милиции,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated special-service rank as equivalent military rank under rule R4.,1755,312,0,NA,подполковник милиции,2,gemini,TRUE
+полковник МВД в отставке,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 for a retired MVD special-service rank.,1757,977,0,NA,полковник МВД в отставке,2,gemini,TRUE
+полковник МЧС,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank (МЧС).,1755,625,0,NA,полковник МЧС,2,gemini,TRUE
+полковник ФСБ в отставке,полковник,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Applied R5 for FSB service and R6 for retired status.,1759,1150,0,NA,полковник ФСБ в отставке,2,gemini,TRUE
+полковник в отставке,полковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Applied rule R6 to code a retired rank as the rank at death.,1756,795,0,NA,полковник в отставке,2,gemini,TRUE
+полковник запаса,полковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1754,705,0,NA,полковник запаса,2,gemini,TRUE
+рядовой к,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,The trailing 'к' was ignored as probable noise or abbreviation for contract service.,1753,240,0,NA,рядовой к,2,gemini,TRUE
+рядовой майор полиции в отставке,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,майор полиции,medium,Coded the current military rank per R4 because the special-service rank is marked as retired.,1759,887,0,NA,рядовой майор полиции в отставке,2,gemini,TRUE
+рядовой подполковник полиции в отставке,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,подполковник полиции,medium,Coded active military rank because the special-service rank is marked as retired per R4.,1760,1327,0,NA,рядовой подполковник полиции в отставке,2,gemini,TRUE
+рядовой сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; сержант,medium,The text lists two military ranks from different groups with no cue about their order.,1755,933,0,NA,рядовой сержант,2,gemini,TRUE
+рядовой срочник,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,605,0,NA,рядовой срочник,2,gemini,TRUE
+рядовой срочной службы,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,517,0,NA,рядовой срочной службы,2,gemini,TRUE
+рядовой старший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; старший сержант,medium,Two military ranks from different groups with no cue about order.,1757,339,0,NA,рядовой старший сержант,2,gemini,TRUE
+сержант росгвардии,сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1758,649,0,NA,сержант росгвардии,2,gemini,TRUE
+сержант рядовой,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,сержант; рядовой,medium,The text contains two military ranks from different groups with no cue about their order.,1755,477,0,NA,сержант рядовой,2,gemini,TRUE
+старш. 2 статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized abbreviation 'старш.' to 'старшина'.,1756,429,0,NA,старш. 2 статьи,2,gemini,TRUE
+старший вахмистр,старший вахмистр,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,medium,Assumed 'старший вахмистр' belongs to the Sergeants group along with 'вахмистр'.,1756,591,0,NA,старший вахмистр,2,gemini,TRUE
+старший ефрейтор,старший ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Non-standard rank 'старший ефрейтор' treated as Enlisted.,1756,486,0,NA,старший ефрейтор,2,gemini,TRUE
+старший лейтенант МВД,старший лейтенант,Junior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,medium,Assigned to MVD troops as the specific branch (troops vs police) is not detailed.,1757,1075,0,NA,старший лейтенант МВД,2,gemini,TRUE
+старший матрос рядовой,старший матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,рядовой,medium,Multiple military ranks in the same group were coded to that group per rule R8.,1757,472,0,NA,старший матрос рядовой,2,gemini,TRUE
+старший огнеметчик,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1755,397,0,NA,старший огнеметчик,2,gemini,TRUE
+старший прапорщик внутренней службы,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank (внутренней службы).,1757,635,0,NA,старший прапорщик внутренней службы,2,gemini,TRUE
+старший прапорщик запаса,старший прапорщик,Warrant officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Coded reserve rank as rank at death according to rule 6.,1757,679,0,NA,старший прапорщик запаса,2,gemini,TRUE
+старший сержант запаса,старший сержант,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied R6 to code the reserve rank as the rank at death.,1757,640,0,NA,старший сержант запаса,2,gemini,TRUE
+старший сержант?,старший сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1756,481,0,NA,старший сержант?,2,gemini,TRUE
+старший сержейтант,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,"The typo 'сержейтант' blends 'сержант' and 'лейтенант', which belong to different rank groups.",1756,947,0,NA,старший сержейтант,2,gemini,TRUE
+старшина i статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized Latin 'i' to number '1' for 'старшина 1 статьи'.,1754,662,0,NA,старшина i статьи,2,gemini,TRUE
+старшина старший прапорщик,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старшина; старший прапорщик,medium,Applied Rule 8 because two military ranks from different groups are given with no cue about their order.,1757,601,0,NA,старшина старший прапорщик,2,gemini,TRUE
+старщина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'старщина' to 'старшина'.,1755,583,0,NA,старщина 1 статьи,2,gemini,TRUE
+страший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'страший' to 'старший'.,1756,481,0,NA,страший лейтенант,2,gemini,TRUE
+. матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1754,466,0,NA,. матрос,1,gemini,TRUE
+mладший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized Latin letter typo in младший.,1756,258,0,NA,mладший сержант,1,gemini,TRUE
+бичии лейтенант,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,low,"Assumed to be 'младший лейтенант' as 'бичии' means 'junior' or 'small' in Tuvan, placing it in Junior officers.",1757,1306,0,NA,бичии лейтенант,1,gemini,TRUE
+бывший майор полиции,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Interpreted 'бывший' as Retired status for the special-service police rank.,1755,690,0,NA,бывший майор полиции,1,gemini,TRUE
+бывший полковник ФСИН,полковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Interpreted 'бывший' as Retired status and applied Rule 4 for FSIN special-service rank.,1757,662,0,NA,бывший полковник ФСИН,1,gemini,TRUE
+вардии рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'вардии' to 'гвардии'.,1755,804,0,NA,вардии рядовой,1,gemini,TRUE
+войсковой старшина,войсковой старшина,Senior officers,Cossack,None stated,FALSE,FALSE,FALSE,,high,,1755,556,0,NA,войсковой старшина,1,gemini,TRUE
+высший офицер,высший офицер,General officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,295,0,NA,высший офицер,1,gemini,TRUE
+гвардии-младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1760,263,0,NA,гвардии-младший сержант,1,gemini,TRUE
+гвардия матрос,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,631,0,NA,гвардия матрос,1,gemini,TRUE
+гвардия сержант,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,471,0,NA,гвардия сержант,1,gemini,TRUE
+генерал-майор в отставке,генерал-майор,General officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Applied rule 6 to code the retired status.,1758,878,0,NA,генерал-майор в отставке,1,gemini,TRUE
+генерал-майор сбу,генерал-майор,General officers,Other,None stated,FALSE,FALSE,FALSE,,medium,Assigned to Other service because SBU refers to the Security Service of Ukraine.,1756,796,0,NA,генерал-майор сбу,1,gemini,TRUE
+генерал-майор таможенной службы,генерал-майор,General officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Rank is a special-service rank treated as equivalent to military rank.,1757,297,0,NA,генерал-майор таможенной службы,1,gemini,TRUE
+главная старшина,главный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'главная' to 'главный'.,1754,232,0,NA,главная старшина,1,gemini,TRUE
+гранатометчик,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1755,618,0,NA,гранатометчик,1,gemini,TRUE
+гранатометчик штурмовой роты,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1761,539,0,NA,гранатометчик штурмовой роты,1,gemini,TRUE
+грардии рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'грардии' to 'гвардии' and ignored it as an honorific.,1755,708,0,NA,грардии рядовой,1,gemini,TRUE
+доброволец. рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,594,0,NA,доброволец. рядовой,1,gemini,TRUE
+ефрейтор ),ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,565,0,NA,ефрейтор ),1,gemini,TRUE
+ефрейтор 3 разряда рядовой запаса,ефрейтор,Enlisted,Not stated,Reserve,TRUE,FALSE,FALSE,рядовой,medium,"Both ranks belong to the Enlisted group, so they are coded together per Rule 8.",1762,426,0,NA,ефрейтор 3 разряда рядовой запаса,1,gemini,TRUE
+ефрейтор младший лейтенант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор; младший лейтенант,medium,Applied R8 for multiple military ranks in different groups without order cues.,1760,398,0,NA,ефрейтор младший лейтенант,1,gemini,TRUE
+ефрейтор сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор; сержант,medium,Two military ranks in different groups with no cue about order.,1757,304,0,NA,ефрейтор сержант,1,gemini,TRUE
+ефрейтор.,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,375,0,NA,ефрейтор.,1,gemini,TRUE
+ефрейтором,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,739,0,NA,ефрейтором,1,gemini,TRUE
+казачий полковник,казачий полковник,Senior officers,Cossack,None stated,FALSE,FALSE,FALSE,,high,,1754,362,0,NA,казачий полковник,1,gemini,TRUE
+капитан 3 ранга в отставке,капитан 3 ранга,Senior officers,Navy,Retired,FALSE,FALSE,FALSE,,high,,1760,212,0,NA,капитан 3 ранга в отставке,1,gemini,TRUE
+капитан ?,капитан,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1753,971,0,NA,капитан ?,1,gemini,TRUE
+капитан МВД в отставке,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Applied R6 for retired status.,1757,1544,0,NA,капитан МВД в отставке,1,gemini,TRUE
+капитан МЧС,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank from MChS.,1755,697,0,NA,капитан МЧС,1,gemini,TRUE
+капитан ФСБ,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1755,678,0,NA,капитан ФСБ,1,gemini,TRUE
+капитан вс россии,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,806,0,NA,капитан вс россии,1,gemini,TRUE
+капитан ефрейтор,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,капитан; ефрейтор,medium,Two ranks from different groups are present with no indication of which one is current.,1756,697,0,NA,капитан ефрейтор,1,gemini,TRUE
+капитан милиции,капитан милиции,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Coded equivalent military rank group for special-service rank under R4.,1754,669,0,NA,капитан милиции,1,gemini,TRUE
+капитан младший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,капитан; младший сержант,medium,Multiple ranks from different groups with no indication of which is current.,1757,299,0,NA,капитан младший сержант,1,gemini,TRUE
+капитан пограничных войск в отставке,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Applied rule R6 for retired status and R5 for Border Troops (FSB).,1760,822,0,NA,капитан пограничных войск в отставке,1,gemini,TRUE
+капитан полиции в запасе,капитан,Junior officers,Special-service rank,Reserve,FALSE,FALSE,FALSE,,high,,1756,408,0,NA,капитан полиции в запасе,1,gemini,TRUE
+капитан росгвардии,капитан,Junior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1757,547,0,NA,капитан росгвардии,1,gemini,TRUE
+капитан таможенной службы,капитан,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Coded special-service rank equivalent to military rank per rule 4.,1755,962,0,NA,капитан таможенной службы,1,gemini,TRUE
+капитан юстиции,капитан,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,justice,1755,1174,0,NA,капитан юстиции,1,gemini,TRUE
+капитан-лейтенант капитан 3 ранга,,Ambiguous,Navy,None stated,TRUE,FALSE,FALSE,капитан-лейтенант; капитан 3 ранга,medium,Two military ranks belonging to different groups (Junior officers and Senior officers) with no cue about their order.,1762,710,0,NA,капитан-лейтенант капитан 3 ранга,1,gemini,TRUE
+капитана спецназа гру,капитан,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,534,0,NA,капитана спецназа гру,1,gemini,TRUE
+корабельный старшина,главный корабельный старшина,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,"Normalized incomplete naval rank to 'главный корабельный старшина', which belongs to the Sergeants group.",1755,740,0,NA,корабельный старшина,1,gemini,TRUE
+"лейтенант ""доброволец""",лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1759,226,0,NA,"лейтенант ""доброволец""",1,gemini,TRUE
+лейтенант МВД,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Assumed special-service rank as MVD generally confers special ranks of police or internal service.,1755,1608,0,NA,лейтенант МВД,1,gemini,TRUE
+лейтенант к,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,The trailing 'к' is ignored as a likely typo or incomplete word.,1755,611,0,NA,лейтенант к,1,gemini,TRUE
+лейтенант майор МВД,,Ambiguous,FSB / Rosgvardiya / MVD troops,None stated,TRUE,FALSE,FALSE,лейтенант; майор МВД,medium,Contains ranks from different groups (junior officer and senior officer) with no cue indicating which was current.,1757,1507,0,NA,лейтенант майор МВД,1,gemini,TRUE
+лейтенант милиции,лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 to code a special-service rank as equivalent to a military rank.,1756,479,0,NA,лейтенант милиции,1,gemini,TRUE
+лейтенант полиции в отставке,лейтенант полиции,Junior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Coded the retired special-service rank as the rank at death under R4 and R6.,1759,357,0,NA,лейтенант полиции в отставке,1,gemini,TRUE
+лейтенант полиции прапорщик,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,лейтенант полиции; прапорщик,medium,Classified as Ambiguous per Rule 4 because both a special-service rank and a military rank are present with no cue about which is current.,1758,988,0,NA,лейтенант полиции прапорщик,1,gemini,TRUE
+лейтенант полиции старший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,лейтенант полиции; старший сержант,medium,Applied Rule R4 because the text contains a special-service rank and a military rank with no status markers or sequence cues.,1760,1044,0,NA,лейтенант полиции старший сержант,1,gemini,TRUE
+м-б. майор полиции,майор полиции,Senior officers,Special-service rank,None stated,FALSE,TRUE,FALSE,,medium,Interpreted 'м-б.' as 'может быть' (maybe) and applied R4 for the police special-service rank.,1757,642,0,NA,м-б. майор полиции,1,gemini,TRUE
+м-б. рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,medium,Interpreted 'м-б.' as 'может быть' indicating uncertainty.,1756,261,0,NA,м-б. рядовой,1,gemini,TRUE
+м-б? прапорщик,прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,"Interpreted 'м-б?' as 'может быть' (maybe), indicating uncertainty.",1757,283,0,NA,м-б? прапорщик,1,gemini,TRUE
+м-б??? майор,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,"Interpreted 'м-б' as an abbreviation for 'может быть' (maybe), signaling uncertainty along with the question marks.",1756,674,0,NA,м-б??? майор,1,gemini,TRUE
+майор ФСБ запаса,майор,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,high,,1757,625,0,NA,майор ФСБ запаса,1,gemini,TRUE
+майор ФСБ?,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,TRUE,FALSE,,medium,Confidence is medium due to the presence of a question mark indicating uncertainty.,1756,605,0,NA,майор ФСБ?,1,gemini,TRUE
+майор ФСИН в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 to code a retired special-service rank.,1759,535,0,NA,майор ФСИН в отставке,1,gemini,TRUE
+майор в запасе,майор,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule R6 for reserve status.,1755,686,0,NA,майор в запасе,1,gemini,TRUE
+майор в отставке лейтенант,лейтенант,Junior officers,Not stated,None stated,TRUE,FALSE,FALSE,майор,medium,Coded the active rank 'лейтенант' and added the retired rank 'майор' to other_ranks per Rule 6.,1760,773,0,NA,майор в отставке лейтенант,1,gemini,TRUE
+майор в отставке?,майор,Senior officers,Not stated,Retired,FALSE,TRUE,FALSE,,medium,"Coded as Senior officers with retired status, noting the uncertainty marker.",1757,851,0,NA,майор в отставке?,1,gemini,TRUE
+майор внутренних войск,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1754,255,0,NA,майор внутренних войск,1,gemini,TRUE
+майор военной контрразведки ФСБ,майор,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1761,836,0,NA,майор военной контрразведки ФСБ,1,gemini,TRUE
+майор м-б?,майор,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,medium,"Interpreted 'м-б?' as 'может быть?' (maybe), confirming the uncertainty marker.",1756,829,0,NA,майор м-б?,1,gemini,TRUE
+майор милиции,майор,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 to code a special-service rank as the equivalent military rank.,1754,820,0,NA,майор милиции,1,gemini,TRUE
+майор полиции в запасе,майор,Senior officers,Special-service rank,Reserve,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 to code a reserve special-service rank.,1756,356,0,NA,майор полиции в запасе,1,gemini,TRUE
+майор полиции в отставке матрос,матрос,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,майор полиции,medium,Applied R4 to code the active military rank over the retired special-service rank.,1760,326,0,NA,майор полиции в отставке матрос,1,gemini,TRUE
+майор рядовой,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,майор; рядовой,medium,Two military ranks from different groups are stated with no cue about their order.,1754,314,0,NA,майор рядовой,1,gemini,TRUE
+майор спецназа,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,631,0,NA,майор спецназа,1,gemini,TRUE
+майор спецназа ФСКН в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 for a retired special-service rank.,1762,590,0,NA,майор спецназа ФСКН в отставке,1,gemini,TRUE
+майора милиции в отставке,майор,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 for police rank and R6 for retired status.,1759,719,0,NA,майора милиции в отставке,1,gemini,TRUE
+матрос ефрейтор,матрос,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,ефрейтор,medium,Applied rule R8 because two military ranks belonging to the same group were provided with no cue about their order.,1757,969,0,NA,матрос ефрейтор,1,gemini,TRUE
+матрос мсо мср мсб,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1761,509,0,NA,матрос мсо мср мсб,1,gemini,TRUE
+матрос.,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1754,407,0,NA,матрос.,1,gemini,TRUE
+матрос. разведчик,матрос,Enlisted,Navy,None stated,FALSE,FALSE,FALSE,,high,,1756,623,0,NA,матрос. разведчик,1,gemini,TRUE
+младгий сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'младгий' to 'младший'.,1755,452,0,NA,младгий сержант,1,gemini,TRUE
+младшего сержанта.,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized grammatical case and ignored punctuation.,1756,243,0,NA,младшего сержанта.,1,gemini,TRUE
+младшей сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Corrected grammatical case/typo to младший сержант.,1755,531,0,NA,младшей сержант,1,gemini,TRUE
+младший вахмистр,младший вахмистр,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,medium,Assigned to Sergeants as it is a Cossack rank closely related to the listed вахмистр.,1756,1016,0,NA,младший вахмистр,1,gemini,TRUE
+младший ефрейтор,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Ambiguous formulation that could refer to either 'младший сержант' (Sergeants) or 'ефрейтор' (Enlisted).,1756,1121,0,NA,младший ефрейтор,1,gemini,TRUE
+младший исержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'исержант' to 'сержант'.,1755,644,0,NA,младший исержант,1,gemini,TRUE
+младший лейтенант внутренней службы,младший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Coded equivalent military rank for special-service rank per Rule 4.,1758,721,0,NA,младший лейтенант внутренней службы,1,gemini,TRUE
+младший лейтенант медицинской службы,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,616,0,NA,младший лейтенант медицинской службы,1,gemini,TRUE
+младший лейтенант —,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1757,295,0,NA,младший лейтенант —,1,gemini,TRUE
+младший лейтенант?,младший лейтенант,Junior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1757,773,0,NA,младший лейтенант?,1,gemini,TRUE
+младший серейтенант,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Typo 'серейтенант' could mean either 'сержант' (Sergeants) or 'лейтенант' (Junior officers).,1756,404,0,NA,младший серейтенант,1,gemini,TRUE
+младший сержант ),младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,515,0,NA,младший сержант ),1,gemini,TRUE
+младший сержант ФСБ,младший сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1758,633,0,NA,младший сержант ФСБ,1,gemini,TRUE
+младший сержант внутренней службы,младший сержант,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied Rule 4 to code the equivalent military rank group for a special-service rank.,1757,377,0,NA,младший сержант внутренней службы,1,gemini,TRUE
+младший сержант военная часть:,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1759,243,0,NA,младший сержант военная часть:,1,gemini,TRUE
+младший сержант гвардии,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,610,0,NA,младший сержант гвардии,1,gemini,TRUE
+младший сержант майор МВД,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,младший сержант; майор МВД,medium,Text contains a military rank and a special-service rank with no cue about which is current.,1758,424,0,NA,младший сержант майор МВД,1,gemini,TRUE
+младший сержант рядовой,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант; рядовой,medium,Two ranks from different groups are present without a cue indicating which one was current.,1757,422,0,NA,младший сержант рядовой,1,gemini,TRUE
+младший сержант стрелок-наводчик,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1761,586,0,NA,младший сержант стрелок-наводчик,1,gemini,TRUE
+младший сержейант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сержейант' to 'сержант'.,1755,613,0,NA,младший сержейант,1,gemini,TRUE
+младший сержнт,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сержнт' to 'сержант'.,1755,534,0,NA,младший сержнт,1,gemini,TRUE
+младшший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo in the word младший.,1756,589,0,NA,младшший сержант,1,gemini,TRUE
+младщий лейтенант,младший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'младщий' to 'младший'.,1756,358,0,NA,младщий лейтенант,1,gemini,TRUE
+мледший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'мледший' to 'младший'.,1756,685,0,NA,мледший сержант,1,gemini,TRUE
+млпдший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'млпдший' to 'младший'.,1757,756,0,NA,млпдший сержант,1,gemini,TRUE
+на должности гранатометчика первого мотострелкового отделения третьего мотострелкового взвода,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1771,491,0,NA,на должности гранатометчика первого мотострелкового отделения третьего мотострелкового взвода,1,gemini,TRUE
+офицер ВМФ,офицер,"Officer, level unknown",Navy,None stated,FALSE,FALSE,FALSE,,high,,1755,728,0,NA,офицер ВМФ,1,gemini,TRUE
+офицер в отставке,офицер,"Officer, level unknown",Not stated,Retired,FALSE,FALSE,FALSE,,high,,1756,622,0,NA,офицер в отставке,1,gemini,TRUE
+офицер запаса старший лейтенант,старший лейтенант,Junior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Combined the general category 'офицер' with the specific rank 'старший лейтенант'.,1760,705,0,NA,офицер запаса старший лейтенант,1,gemini,TRUE
+офицер лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,277,0,NA,офицер лейтенант,1,gemini,TRUE
+офицер-лейтенант,лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,289,0,NA,офицер-лейтенант,1,gemini,TRUE
+подполковник МВД младший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,подполковник МВД; младший сержант,medium,Text contains a special-service rank and a military rank with no marker of which is current.,1759,730,0,NA,подполковник МВД младший сержант,1,gemini,TRUE
+подполковник МВД?,подполковник,Senior officers,Special-service rank,None stated,FALSE,TRUE,FALSE,,medium,Question mark indicates uncertainty and generic MVD is treated as a special-service rank.,1755,1109,0,NA,подполковник МВД?,1,gemini,TRUE
+подполковник ФСБ запаса,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Reserve,FALSE,FALSE,FALSE,,medium,Applied R6 for reserve status and recorded FSB service.,1758,796,0,NA,подполковник ФСБ запаса,1,gemini,TRUE
+подполковник ФСИН в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Coded the retired special-service rank as the rank at death since no other military rank is given.,1760,788,0,NA,подполковник ФСИН в отставке,1,gemini,TRUE
+подполковник авиации в отставке,подполковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,1759,337,0,NA,подполковник авиации в отставке,1,gemini,TRUE
+подполковник в запасе,подполковник,Senior officers,Not stated,Reserve,FALSE,FALSE,FALSE,,medium,Applied rule 6 to code the reserve rank as the rank at death.,1756,869,0,NA,подполковник в запасе,1,gemini,TRUE
+подполковник полиции в оставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Normalized typo 'в оставке' to 'в отставке' and applied R4 for special-service rank.,1757,314,0,NA,подполковник полиции в оставке,1,gemini,TRUE
+подполковник полиции в отставке старший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,TRUE,FALSE,FALSE,подполковник полиции в отставке,medium,Applied R4 to code the active military rank because the special-service rank is marked as retired.,1764,1206,0,NA,подполковник полиции в отставке старший лейтенант,1,gemini,TRUE
+подполковник росгвардии,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1758,453,0,NA,подполковник росгвардии,1,gemini,TRUE
+подполковник росгвардии в отставке,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,Retired,FALSE,FALSE,FALSE,,medium,Applied R5 for Rosgvardiya and R6 for retired status.,1762,430,0,NA,подполковник росгвардии в отставке,1,gemini,TRUE
+подполковник собр,подполковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,medium,SOBR is an abbreviation for a unit of Rosgvardiya.,1755,1122,0,NA,подполковник собр,1,gemini,TRUE
+подполковник таможенной службы,подполковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1756,277,0,NA,подполковник таможенной службы,1,gemini,TRUE
+подполковник фссп в отставке,подполковник,Senior officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 for a retired special-service rank with no current rank provided.,1760,530,0,NA,подполковник фссп в отставке,1,gemini,TRUE
+подполковник юстиции в отставке,подполковник,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,medium,Rank includes 'justice' qualifier and retired status.,1760,725,0,NA,подполковник юстиции в отставке,1,gemini,TRUE
+подполковник?,подполковник,Senior officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1754,785,0,NA,подполковник?,1,gemini,TRUE
+полковник ФСБ,полковник,Senior officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1755,574,0,NA,полковник ФСБ,1,gemini,TRUE
+полковник ФСИН,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for special-service rank.,1755,486,0,NA,полковник ФСИН,1,gemini,TRUE
+полковник внутренней службы,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1754,271,0,NA,полковник внутренней службы,1,gemini,TRUE
+полковник медицинской службы в отставке,полковник,Senior officers,Not stated,Retired,FALSE,FALSE,FALSE,,medium,Applied R6 to code the retired rank as the rank at death.,1758,852,0,NA,полковник медицинской службы в отставке,1,gemini,TRUE
+полковник полиции в отставке рядовой вс рф,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,полковник полиции,medium,Applied R4 to code the current military rank over the retired special-service rank.,1762,957,0,NA,полковник полиции в отставке рядовой вс рф,1,gemini,TRUE
+полковник таможенной службы,полковник,Senior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied rule R4 for a special-service rank.,1755,319,0,NA,полковник таможенной службы,1,gemini,TRUE
+полковник юстиции в оставке,полковник,Senior officers,Other,Retired,FALSE,FALSE,FALSE,,medium,justice; normalized typo 'в оставке' to 'в отставке' and applied retired status rule.,1758,790,0,NA,полковник юстиции в оставке,1,gemini,TRUE
+получил звание старшего сержанта. был командиром миномёта.,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1767,738,0,NA,получил звание старшего сержанта. был командиром миномёта.,1,gemini,TRUE
+прапорщик МЧС,прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated special-service rank of EMERCOM (МЧС) as equivalent to military rank per R4.,1756,668,0,NA,прапорщик МЧС,1,gemini,TRUE
+прапорщик ФСБ,прапорщик,Warrant officers,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1756,473,0,NA,прапорщик ФСБ,1,gemini,TRUE
+прапорщик ФСИН капитан,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,прапорщик ФСИН; капитан,medium,Two ranks from different groups with a special-service rank and no order cue.,1758,467,0,NA,прапорщик ФСИН капитан,1,gemini,TRUE
+прапорщик военной медицинской службы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,722,0,NA,прапорщик военной медицинской службы,1,gemini,TRUE
+прапорщик медслужбы,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,476,0,NA,прапорщик медслужбы,1,gemini,TRUE
+прапорщик полиции?,прапорщик полиции,Warrant officers,Special-service rank,None stated,FALSE,TRUE,FALSE,,medium,Applied rule R4 for special-service rank and flagged the question mark as an uncertainty marker.,1755,897,0,NA,прапорщик полиции?,1,gemini,TRUE
+прапорщик старшина медицинской роты,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,"Applied R3 to treat 'старшина медицинской роты' as a position, coding 'прапорщик' as the rank.",1758,378,0,NA,прапорщик старшина медицинской роты,1,gemini,TRUE
+прапорщик старшина роты,прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1757,618,0,NA,прапорщик старшина роты,1,gemini,TRUE
+прапорщик? младший лейтенант?,,Ambiguous,Not stated,None stated,TRUE,TRUE,FALSE,прапорщик; младший лейтенант,medium,Coded as Ambiguous because alternatives from different rank groups are offered.,1761,672,0,NA,прапорщик? младший лейтенант?,1,gemini,TRUE
+разведчик мотострелкового отделения,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1757,451,0,NA,разведчик мотострелкового отделения,1,gemini,TRUE
+разведчик-снайпер разведвзвода,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1760,401,0,NA,разведчик-снайпер разведвзвода,1,gemini,TRUE
+ррядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'ррядовой' to 'рядовой'.,1753,588,0,NA,ррядовой,1,gemini,TRUE
+рядовой - контракт,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,288,0,NA,рядовой - контракт,1,gemini,TRUE
+рядовой 3 разряда,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,205,0,NA,рядовой 3 разряда,1,gemini,TRUE
+рядовой ?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,medium,The question mark indicates uncertainty about the rank.,1753,548,0,NA,рядовой ?,1,gemini,TRUE
+рядовой \,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1753,596,0,NA,рядовой \,1,gemini,TRUE
+рядовой гранатометчик мотострелкового отделения мотострелкового взвода мотострелковой роты мотострелкового батальона войсковой части,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1785,679,0,NA,рядовой гранатометчик мотострелкового отделения мотострелкового взвода мотострелковой роты мотострелкового батальона войсковой части,1,gemini,TRUE
+рядовой гранатомётчик 228 мсп,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1764,242,0,NA,рядовой гранатомётчик 228 мсп,1,gemini,TRUE
+рядовой доброволец?,рядовой,Enlisted,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1756,424,0,NA,рядовой доброволец?,1,gemini,TRUE
+рядовой затем младший сержант,младший сержант,Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,Coded the latest rank 'младший сержант' based on the transition word 'затем' according to rule R7.,1758,787,0,NA,рядовой затем младший сержант,1,gemini,TRUE
+рядовой капитан,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; капитан,medium,Two military ranks from different groups are present with no cue to indicate which was held at the time of death.,1754,501,0,NA,рядовой капитан,1,gemini,TRUE
+рядовой лейтенант полиции,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,рядовой; лейтенант полиции,medium,Contains both a military rank and a special-service rank with no cue to determine the current one.,1757,610,0,NA,рядовой лейтенант полиции,1,gemini,TRUE
+рядовой майор МВД в отставке,рядовой,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,майор МВД в отставке,medium,Coded the active military rank because the special-service rank is marked as retired according to rule 4.,1759,923,0,NA,рядовой майор МВД в отставке,1,gemini,TRUE
+рядовой мотострелкового отделения,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1757,666,0,NA,рядовой мотострелкового отделения,1,gemini,TRUE
+рядовой оператор,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,502,0,NA,рядовой оператор,1,gemini,TRUE
+рядовой повышен до ефрейтора во время службы,ефрейтор,Enlisted,Not stated,None stated,TRUE,FALSE,FALSE,рядовой,medium,Applied R7 to code the latest rank after a promotion.,1761,330,0,NA,рядовой повышен до ефрейтора во время службы,1,gemini,TRUE
+рядовой подполковник внутренней службы,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,рядовой; подполковник внутренней службы,medium,Contains both a military rank and a special-service rank without indication of which is current.,1757,504,0,NA,рядовой подполковник внутренней службы,1,gemini,TRUE
+рядовой полковник юстиции,,Ambiguous,Other,None stated,TRUE,FALSE,FALSE,рядовой; полковник юстиции,medium,Multiple ranks from different groups are listed without a clear current rank.,1757,373,0,NA,рядовой полковник юстиции,1,gemini,TRUE
+рядовой приказ командира войсковой части №237 от,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1765,271,0,NA,рядовой приказ командира войсковой части №237 от,1,gemini,TRUE
+рядовой стрелкового взвода,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1757,584,0,NA,рядовой стрелкового взвода,1,gemini,TRUE
+рядовой чвк,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1755,1405,0,NA,рядовой чвк,1,gemini,TRUE
+рядовой-матрос,рядовой,Enlisted,Navy,None stated,TRUE,FALSE,FALSE,матрос,medium,Contains two ranks from the same group (Enlisted).,1756,380,0,NA,рядовой-матрос,1,gemini,TRUE
+сержант МВД,сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,medium,Treated МВД as MVD troops according to R5.,1754,649,0,NA,сержант МВД,1,gemini,TRUE
+сержант в артиллерийском взводе,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1761,499,0,NA,сержант в артиллерийском взводе,1,gemini,TRUE
+сержант внутренних войск,сержант,Sergeants,FSB / Rosgvardiya / MVD troops,None stated,FALSE,FALSE,FALSE,,high,,1755,508,0,NA,сержант внутренних войск,1,gemini,TRUE
+сержант водитель-стрелок,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,626,0,NA,сержант водитель-стрелок,1,gemini,TRUE
+сержант гвардии матрос,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,сержант; матрос,medium,Text contains multiple military ranks from different groups with no cue about their order.,1759,422,0,NA,сержант гвардии матрос,1,gemini,TRUE
+сержант м-б?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,medium,"'м-б?' was interpreted as an abbreviation for 'может быть' (maybe), signaling uncertainty.",1757,582,0,NA,сержант м-б?,1,gemini,TRUE
+сержант младший сержант,сержант,Sergeants,Not stated,None stated,TRUE,FALSE,FALSE,младший сержант,medium,"The text contains two ranks belonging to the same group with no cue about their order, coded per R8.",1758,1039,0,NA,сержант младший сержант,1,gemini,TRUE
+сержант старший матрос,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,сержант; старший матрос,medium,Two military ranks from different rank groups are listed without order.,1758,374,0,NA,сержант старший матрос,1,gemini,TRUE
+сержант стрелок-сапер,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,404,0,NA,сержант стрелок-сапер,1,gemini,TRUE
+сержант фото?,сержант,Sergeants,Not stated,None stated,FALSE,TRUE,FALSE,,medium,Ignored 'фото' and treated the question mark as a marker of uncertainty per the rules.,1755,752,0,NA,сержант фото?,1,gemini,TRUE
+сержант.,сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,510,0,NA,сержант.,1,gemini,TRUE
+стааший лейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'стааший' to 'старший'.,1757,255,0,NA,стааший лейтенант,1,gemini,TRUE
+старгина 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'старгина' to 'старшина'.,1755,336,0,NA,старгина 1 статьи,1,gemini,TRUE
+старш. 1 статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized abbreviation.,1756,462,0,NA,старш. 1 статьи,1,gemini,TRUE
+старший лейстенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized spelling typo from 'лейстенант' to 'лейтенант'.,1756,404,0,NA,старший лейстенант,1,gemini,TRUE
+старший лейтенант в отставке,старший лейтенант,Junior officers,Not stated,Retired,FALSE,FALSE,FALSE,,high,,1760,271,0,NA,старший лейтенант в отставке,1,gemini,TRUE
+старший лейтенант внутренней службы,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied Rule R4 to code a special-service rank.,1758,353,0,NA,старший лейтенант внутренней службы,1,gemini,TRUE
+старший лейтенант гибдд,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Treated special-service rank of GIBDD as rank at death per R4.,1759,826,0,NA,старший лейтенант гибдд,1,gemini,TRUE
+старший лейтенант майор полиции,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,старший лейтенант; майор полиции,medium,Text contains a military rank and a special-service rank without indicating which is current.,1759,497,0,NA,старший лейтенант майор полиции,1,gemini,TRUE
+старший лейтенант милиции,старший лейтенант,Junior officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Special-service rank treated as the rank at death per Rule 4.,1758,738,0,NA,старший лейтенант милиции,1,gemini,TRUE
+старший лейтенант младший сержант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший лейтенант; младший сержант,medium,Two ranks from different groups with no indication of which is current.,1761,365,0,NA,старший лейтенант младший сержант,1,gemini,TRUE
+старший лейтенант юстиции,старший лейтенант,Junior officers,Other,None stated,FALSE,FALSE,FALSE,,medium,justice,1759,739,0,NA,старший лейтенант юстиции,1,gemini,TRUE
+старший лейтенант.,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1757,323,0,NA,старший лейтенант.,1,gemini,TRUE
+старший лейтинант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized spelling from 'лейтинант' to 'лейтенант'.,1756,583,0,NA,старший лейтинант,1,gemini,TRUE
+старший матрос ефрейтор,"старший матрос, ефрейтор",Enlisted,Other,None stated,TRUE,FALSE,FALSE,,medium,Text contains two enlisted ranks from different services (naval and army).,1759,615,0,NA,старший матрос ефрейтор,1,gemini,TRUE
+старший митчман,старший мичман,Warrant officers,Navy,None stated,FALSE,FALSE,FALSE,,medium,Typo normalized from митчман to мичман.,1756,244,0,NA,старший митчман,1,gemini,TRUE
+старший наводчик,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1755,366,0,NA,старший наводчик,1,gemini,TRUE
+старший наводчик стрелкового отделения рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1761,256,0,NA,старший наводчик стрелкового отделения рядовой,1,gemini,TRUE
+старший оперуполномоченный третьего боевого отделения отряда,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1765,479,0,NA,старший оперуполномоченный третьего боевого отделения отряда,1,gemini,TRUE
+старший прапорщик милиции,старший прапорщик,Warrant officers,Special-service rank,None stated,FALSE,FALSE,FALSE,,medium,Applied Rule 4 for a special-service rank.,1757,555,0,NA,старший прапорщик милиции,1,gemini,TRUE
+старший прапорщик милиции в отставке,старший прапорщик,Warrant officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 for a retired special-service rank without another current rank.,1761,649,0,NA,старший прапорщик милиции в отставке,1,gemini,TRUE
+старший прапорщик полиции в отставке,старший прапорщик,Warrant officers,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied R4 and R6 to code a retired special-service rank as the rank at death.,1760,659,0,NA,старший прапорщик полиции в отставке,1,gemini,TRUE
+старший прапорщик?,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,TRUE,FALSE,,high,,1756,1206,0,NA,старший прапорщик?,1,gemini,TRUE
+старший разведчик-пулемётчик,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1759,480,0,NA,старший разведчик-пулемётчик,1,gemini,TRUE
+старший сапер,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1754,388,0,NA,старший сапер,1,gemini,TRUE
+старший сапёр,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1755,373,0,NA,старший сапёр,1,gemini,TRUE
+старший сержан,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo or cut-off 'старший сержан' to 'старший сержант'.,1754,447,0,NA,старший сержан,1,gemini,TRUE
+старший сержант .,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,420,0,NA,старший сержант .,1,gemini,TRUE
+старший сержант ? старший лейтенант ?,,Ambiguous,Not stated,None stated,TRUE,TRUE,FALSE,старший сержант; старший лейтенант,medium,"The text offers alternative ranks from different groups, making it ambiguous.",1763,1318,0,NA,старший сержант ? старший лейтенант ?,1,gemini,TRUE
+старший сержант лейтенант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; лейтенант,medium,Two military ranks from different groups are present with no cue about their order.,1759,602,0,NA,старший сержант лейтенант,1,gemini,TRUE
+старший сержант майор полиции,,Ambiguous,Special-service rank,None stated,TRUE,FALSE,FALSE,старший сержант; майор полиции,medium,Text contains a military rank and a special-service rank with no indication of which is current.,1758,669,0,NA,старший сержант майор полиции,1,gemini,TRUE
+старший сержант младший лейтенант,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старший сержант; младший лейтенант,medium,Two ranks from different groups are listed with no cue about order.,1761,394,0,NA,старший сержант младший лейтенант,1,gemini,TRUE
+старший сержант полиции в отставке,старший сержант,Sergeants,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Applied rules R4 and R6 for a retired special-service rank.,1760,815,0,NA,старший сержант полиции в отставке,1,gemini,TRUE
+старший сержант.,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1756,210,0,NA,старший сержант.,1,gemini,TRUE
+старший сержейт,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сержейт' to 'сержант'.,1755,616,0,NA,старший сержейт,1,gemini,TRUE
+старший сержейтенант,,Ambiguous,Not stated,None stated,FALSE,FALSE,FALSE,,medium,"The misspelling 'сержейтенант' could mean either сержант or лейтенант, which are in different groups.",1757,916,0,NA,старший сержейтенант,1,gemini,TRUE
+старший снайпер,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1755,474,0,NA,старший снайпер,1,gemini,TRUE
+старший стрелок гранатометного взвода,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1761,287,0,NA,старший стрелок гранатометного взвода,1,gemini,TRUE
+старший стрелок ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1758,233,0,NA,старший стрелок ефрейтор,1,gemini,TRUE
+старший стрелок мотострелкового отделения ефрейтор,ефрейтор,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1763,460,0,NA,старший стрелок мотострелкового отделения ефрейтор,1,gemini,TRUE
+старший стрелок мотострелкового отделения младший сержант,младший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1764,365,0,NA,старший стрелок мотострелкового отделения младший сержант,1,gemini,TRUE
+старший стрелок штурмовой роты,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1760,667,0,NA,старший стрелок штурмовой роты,1,gemini,TRUE
+старший стрелок-сапёр,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1758,651,0,NA,старший стрелок-сапёр,1,gemini,TRUE
+старший урядник,старший урядник,Sergeants,Cossack,None stated,FALSE,FALSE,FALSE,,high,,1755,577,0,NA,старший урядник,1,gemini,TRUE
+старшийлейтенант,старший лейтенант,Junior officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized missing space to 'старший лейтенант'.,1755,556,0,NA,старшийлейтенант,1,gemini,TRUE
+старшийпрапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized missing space between words.,1755,1037,0,NA,старшийпрапорщик,1,gemini,TRUE
+старшийсержант мобилиз старшина 1 старший к старшина 1 статьи,старший сержант,Sergeants,Navy,None stated,TRUE,FALSE,FALSE,старшина 1 статьи,medium,Normalized typos and applied rule for multiple ranks belonging to the same group.,1769,702,0,NA,старшийсержант мобилиз старшина 1 старший к старшина 1 статьи,1,gemini,TRUE
+старшина 1 статьи?,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,TRUE,FALSE,,high,,1756,479,0,NA,старшина 1 статьи?,1,gemini,TRUE
+старшина 1ой статьи,старшина 1 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,medium,Normalized spelling of '1ой' to '1'.,1756,603,0,NA,старшина 1ой статьи,1,gemini,TRUE
+старшина 2-ой статьи,старшина 2 статьи,Sergeants,Navy,None stated,FALSE,FALSE,FALSE,,high,,1757,387,0,NA,старшина 2-ой статьи,1,gemini,TRUE
+старшина запаса,старшина,Sergeants,Not stated,Reserve,FALSE,FALSE,FALSE,,high,,1754,406,0,NA,старшина запаса,1,gemini,TRUE
+старшина полиции,старшина полиции,Sergeants,Special-service rank,None stated,FALSE,FALSE,FALSE,,high,,1753,301,0,NA,старшина полиции,1,gemini,TRUE
+старшина полиции в отставке,старшина,Sergeants,Special-service rank,Retired,FALSE,FALSE,FALSE,,medium,Coded equivalent military group for a retired special-service rank per Rule 4 and Rule 6 since no current military rank was provided.,1757,738,0,NA,старшина полиции в отставке,1,gemini,TRUE
+старшина прапорщик,,Ambiguous,Not stated,None stated,TRUE,FALSE,FALSE,старшина; прапорщик,medium,Applied rule R8: the text lists two military ranks from different groups with no cue about their order.,1755,1017,0,NA,старшина прапорщик,1,gemini,TRUE
+старщий прапорщик,старший прапорщик,Warrant officers,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'старщий' to 'старший'.,1755,507,0,NA,старщий прапорщик,1,gemini,TRUE
+сташий сержант,старший сержант,Sergeants,Not stated,None stated,FALSE,FALSE,FALSE,,medium,Normalized typo 'сташий' to 'старший'.,1755,572,0,NA,сташий сержант,1,gemini,TRUE
+стрелок мотострелкового батальона,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1759,188,0,NA,стрелок мотострелкового батальона,1,gemini,TRUE
+стрелок мотострелкового отделения рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1759,693,0,NA,стрелок мотострелкового отделения рядовой,1,gemini,TRUE
+стрелок мотострелковой роты,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1758,483,0,NA,стрелок мотострелковой роты,1,gemini,TRUE
+стрелок парашютно-десантной роты рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1764,520,0,NA,стрелок парашютно-десантной роты рядовой,1,gemini,TRUE
+стрелок рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,701,0,NA,стрелок рядовой,1,gemini,TRUE
+стрелок штурмовой роты,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1758,417,0,NA,стрелок штурмовой роты,1,gemini,TRUE
+стрелок-помощник гранатометчика и рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1765,655,0,NA,стрелок-помощник гранатометчика и рядовой,1,gemini,TRUE
+стрелок-помощник гранатомётчика,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1762,259,0,NA,стрелок-помощник гранатомётчика,1,gemini,TRUE
+стрелок-радиотелефонист,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1759,503,0,NA,стрелок-радиотелефонист,1,gemini,TRUE
+стрелок-санитар,,No rank stated,Not stated,None stated,FALSE,FALSE,TRUE,,high,,1756,397,0,NA,стрелок-санитар,1,gemini,TRUE
+️майор,майор,Senior officers,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,558,0,NA,️майор,1,gemini,TRUE
+️рядовой,рядовой,Enlisted,Not stated,None stated,FALSE,FALSE,FALSE,,high,,1754,284,0,NA,️рядовой,1,gemini,TRUE

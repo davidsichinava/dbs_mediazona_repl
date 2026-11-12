@@ -1,0 +1,1459 @@
+---
+title: "How Russian is Russia’s Military?"
+subtitle: "Data annex"
+date: "2026-11-12"
+format:
+  docx:
+    reference-doc: refs/reference.docx
+    toc: true
+    toc-depth: 2
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: refs/packages.bib
+nocite: '@*'
+---
+
+```{r setup}
+library(tidyverse)
+library(readxl)
+library(knitr)
+
+invisible(loadNamespace("MASS"))
+invisible(loadNamespace("ordinal"))
+invisible(loadNamespace("fixest"))
+
+source("helpers/table_4.R")
+
+# Same processed file as analysis.R
+data_file <- "processed_data/mediazona_cases_processed_2026-10-24.csv"
+
+options(knitr.kable.NA = "")
+
+# Set to TRUE to re-estimate the additional models. Otherwise the document
+# reads the saved model files from models/data_annex/. Tread carefully, as it takes a lot of time to run the whole thing.
+
+refit_models <- !file.exists("models/data_annex/diagnostics.csv")
+
+# The leak used for the matched comparison is kept outside the replication folder
+
+leak_path <- "../../source_data/ruaf_full_geography.csv"
+
+# Helpers for formatted tables and text output
+show_table <- function(data, caption, digits = 2) {
+  kable(data, caption = caption, digits = digits, format.args = list(big.mark = ","))
+}
+
+# Print a table inside a results = "asis" loop
+print_table <- function(table) {
+  cat("", table, "", sep = "\n")
+}
+
+# Wilson 95% interval for a proportion, as text in percent
+wilson <- function(x, n) {
+  lower <- map2_dbl(x, n, ~ 100 * prop.test(.x, .y, correct = FALSE)$conf.int[1])
+  upper <- map2_dbl(x, n, ~ 100 * prop.test(.x, .y, correct = FALSE)$conf.int[2])
+  paste0(sprintf("%.2f", lower), "-", sprintf("%.2f", upper))
+}
+
+format_p <- function(p) {
+  case_when(is.na(p) ~ "", p < 0.001 ~ "<0.001", T ~ sprintf("%.3f", p))
+}
+
+# Five rank groups of the rank reference table; six for the descriptive tables and the ordered models
+
+rank_levels <- c("Enlisted and sergeants", "Warrant officers", "Junior officers", "Senior officers", "General officers")
+
+# Six rank groups for the descriptive tables, with enlisted and sergeants separated
+
+rank_group_levels <- c("Enlisted", "Sergeants", "Warrant officers", "Junior officers", "Senior officers", "General officers")
+
+# Eastern military district, requested by the reviewer
+
+emd_regions <- c(
+  "Амурская область", "Республика Бурятия", "Чукотский автономный округ",
+  "Еврейская автономная область", "Камчатский край", "Хабаровский край",
+  "Магаданская область", "Приморский край", "Республика Саха (Якутия)",
+  "Сахалинская область", "Забайкальский край"
+)
+
+east_siberia <- c("Республика Тыва", "Иркутская область", "Красноярский край", "Республика Хакасия")
+
+group_labels <- c(
+  "BelRusUkr" = "Eastern Slavic (Belarusian, Russian, Ukrainian)",
+  "BashTat" = "Tatar or Bashkir",
+  "CheDagIng" = "Chechen, Dagestani or Ingush",
+  "KabAdKarBalOs" = "Kabardin, Adyghe, Karachay, Balkar or Ossetian",
+  "Armenian" = "Armenian",
+  "Azerbaijani" = "Azerbaijani",
+  "Georgian" = "Georgian",
+  "KazKyr" = "Kazakh or Kyrgyz",
+  "TajUzb" = "Tajik or Uzbek",
+  "Buryat" = "Buryat",
+  "Tuvan" = "Tuvan",
+  "Yakut" = "Yakut",
+  "Kalmyk" = "Kalmyk",
+  "Moldovan" = "Moldovan",
+  "Jewish" = "Jewish",
+  "Siberian" = "Indigenous Siberian (Buryat, Tuvan, Yakut)",
+  "INVALID" = "Not classified (INVALID)"
+)
+
+read_csv(data_file, guess_max = 100000, show_col_types = FALSE) |>
+  mutate(
+    rank_large_f = factor(rank_large_f, levels = rank_levels),
+    # Privates and seamen have rank_num 0-1, sergeants and petty officers 2-5
+    rank_group_f = case_when(
+      rank_large_f == "Enlisted and sergeants" & rank_num <= 1 ~ "Enlisted",
+      rank_large_f == "Enlisted and sergeants" ~ "Sergeants",
+      T ~ as.character(rank_large_f)
+    ) |>
+      factor(levels = rank_group_levels),
+    age_group = factor(age_group, levels = c("<25", "25-29", "30-34", "35-39", "40+", "Missing")),
+    age_group2 = factor(age_group2, levels = c("<30", "30-39", "40+", "Missing")),
+    force_type = fct_relevel(force_type, "Army"),
+    agr_ethnos = fct_relevel(agr_ethnos, "BelRusUkr"),
+    # Groups used in the models: Buryat, Tuvan and Yakut names merged, as in analysis.R
+    ethnic_group = fct_collapse(agr_ethnos, Siberian = c("Buryat", "Tuvan", "Yakut")) |>
+      fct_relevel("BelRusUkr"),
+    name_group = case_when(
+      agr_ethnos == "BelRusUkr" ~ "Eastern Slavic",
+      agr_ethnos == "INVALID" | is.na(agr_ethnos) ~ NA_character_,
+      T ~ "NESE"
+    ),
+    nese_name = if_else(name_group == "NESE", 1, 0),
+    death_year = str_extract(death, "20(22|23|24|25|26)$") |> replace_na("Unknown"),
+    senior = case_when(
+      rank_large_f %in% c("Senior officers", "General officers") ~ 1,
+      !is.na(rank_large_f) ~ 0
+    ),
+    army_navy_other = force_type %in% c("Army", "Navy", "Other"),
+    emd = region %in% emd_regions,
+    emd_extended = emd | region %in% east_siberia
+  ) -> mz
+
+n_records <- nrow(mz)
+n_rank <- sum(!is.na(mz$rank_large_f))
+n_officer_known <- sum(!is.na(mz$officer))
+
+
+
+```
+
+# About this annex
+
+This annex accompanies our PSA manuscript. It reports the descriptive statistics behind the numbers in the manuscript and in the response, the regression models in the revised manuscript and their ordered logit versions, the additional models the reviewer asked for, and the population figures behind the death rates. Everything is computed from the processed file `mediazona_cases_processed_2026-10-24.csv`, which contains `r format(n_records, big.mark = ",")` records.
+
+Our data cover documented fatalities. Ethnicity is inferred from names, for which we use two classifiers. The Bessudnov et al. classifier gives each name a probability of belonging to each group and a most likely group; the Memorial classifier gives probabilities based on surnames only. The manuscript uses the Bessudnov et al. classifier. Finally, the rank variable follows our rank reference table. The descriptive tables use six rank groups: enlisted personnel (privates and seamen), sergeants (including petty officers), warrant officers (*praporshchiki* and *michmany*), and junior, senior and general officers. The ordered models combine enlisted personnel and sergeants into one group. The binary officer variable equals one for junior, senior and general officers, including `r sum(mz$rank_coding_status == "Officer, level unknown")` records that describe the person only as an officer.
+
+The additional models are estimated in this document and saved to `models/data_annex/`.
+
+# Data and variables
+
+```{r overview}
+tibble(
+  Measure = c(
+    "Records",
+    "Rank group known",
+    "Officer status known (includes officers of unknown level)",
+    "Officers",
+    "Rank field empty in the source",
+    "Officer, level unknown",
+    "Rank text not classified",
+    "Age missing",
+    "Coded as female by the patronymic rule",
+    "Memorial score missing",
+    "Bessudnov et al. group missing or not classified"
+  ),
+  N = c(
+    n_records,
+    n_rank,
+    n_officer_known,
+    sum(mz$officer == 1, na.rm = T),
+    sum(mz$rank_missing_source),
+    sum(mz$rank_coding_status == "Officer, level unknown"),
+    sum(mz$rank_coding_status == "Unclassified"),
+    sum(mz$age_group == "Missing"),
+    sum(mz$sex == 2),
+    sum(is.na(mz$ethn_non_e_slavs)),
+    sum(is.na(mz$name_group))
+  )
+) |>
+  mutate(`% of records` = 100 * N / n_records) |>
+  show_table("Records and availability of key variables")
+```
+
+The two NESE scores are probabilities. The Memorial score (`ethn_non_e_slavs`) is one minus the probabilities that a surname is Russian, Ukrainian or Belarusian. The Bessudnov et al. score (`nese_bessudnov`) is one minus the probability that the first name and surname pair is Belarusian, Russian or Ukrainian. A coefficient on either score compares a name scored zero with a name scored one.
+
+Force type comes from the Mediazona `type` field. "Other" contains railway troops, units of the Interior Ministry, the Investigative Committee, the FSB, the FSO, the National Guard (Rosgvardiya) and spetsnaz. The airborne troops (VDV) are coded as Army. Army, Navy and Other together are the subset used in Model 8; the field mixes branches, agencies and recruitment channels, so we do not label this subset "professional".
+
+The regional variables are taken from the home region of each record. Income quintile is coded 1 to 5. Regional ethnic composition has three categories, with regions where non-Eastern Slavs form the majority as the reference. National republic and large city (one of sixteen cities with more than one million residents) are dummies.
+
+## Dates
+
+```{r dates}
+mz |>
+  mutate(
+    birth_date = lubridate::dmy(birth, quiet = T),
+    death_date = lubridate::dmy(death, quiet = T)
+  ) |>
+  summarise(
+    `Birth date parsed` = format(sum(!is.na(birth_date)), big.mark = ","),
+    `Earliest birth date` = as.character(min(birth_date, na.rm = T)),
+    `Latest birth date` = as.character(max(birth_date, na.rm = T)),
+    `Death date parsed` = format(sum(!is.na(death_date)), big.mark = ","),
+    `Earliest death date` = as.character(min(death_date, na.rm = T)),
+    `Latest death date` = as.character(max(death_date, na.rm = T))
+  ) |>
+  pivot_longer(everything(), names_to = "Measure", values_to = "Value", values_transform = as.character) |>
+  show_table("Range of birth and death dates")
+
+mz |>
+  count(`Year of death` = death_year) |>
+  mutate(`%` = 100 * n / sum(n)) |>
+  show_table("Records by year of death")
+```
+
+Some birth and death dates are partial or malformed in the source (for example, a year with a question mark); they are counted as "Unknown" year of death. A few parsed dates are implausible, such as death dates before February 2022 or birth dates after 2010. We keep the records as they are in the source and do not use exact dates in the models.
+
+# Descriptive statistics {#sec-descriptive}
+
+## Distributions used in the manuscript
+
+The tables in this section reproduce the simple counts in `analysis.R` and the manuscript's Tables 1 and 3.
+
+```{r table-1}
+tibble(
+  Description = c(
+    "Total number of records",
+    "Missing in rank",
+    "Missing in type of forces",
+    "Missing in region",
+    "Missing in age"
+  ),
+  N = c(
+    n_records,
+    sum(is.na(mz$rank_large_f)),
+    sum(mz$force_type == "No data"),
+    sum(mz$federal_district == "Unknown"),
+    sum(mz$age_group == "Missing")
+  )
+) |>
+  mutate(`%` = 100 * N / n_records) |>
+  show_table("Missing values by variable (manuscript Table 1)")
+```
+
+```{r table-2}
+# Men aged 18-54 by region on 1 January 2022 (Rosstat, with the 2020 census results), as in analysis.R
+read_excel("ancillary_data/Chisl_polvozr_01-01-2022_VPN-2020.xlsx", sheet = "М_Г+С") |>  # Men, urban + rural
+  # Filter only федеральный округ in the fist column
+  janitor::clean_names() |>
+  filter(!str_detect(cislennost_naselenia_po_polu_i_vozrastu_po_sub_ektam_rossijskoj_federacii_na_1_anvara_2022_goda, "федеральный округ")) |>
+  select(c(1, 24:(24+37))) |>
+  type_convert() |>
+  mutate(
+    total_military_age = rowSums(across(c(2:38)))
+  ) |>
+  select(1, total_military_age) |>
+  rename(fed_unit = cislennost_naselenia_po_polu_i_vozrastu_po_sub_ektam_rossijskoj_federacii_na_1_anvara_2022_goda) |>
+  # Clean up missing/total
+  filter(!str_detect(fed_unit, "Российская Федерация|Мужчины|переписи населения|1 16 \u2013 61 лет|2 62 года и более")) |>
+  # Explicitly avoid double counting
+  filter(!fed_unit %in% c("Архангельская область", "Тюменская область")) |>
+  mutate(
+    fed_unit = str_remove(fed_unit, " без автономии|г. | без автономий"),
+    # The source uses long dashes
+    fed_unit = str_replace(fed_unit, "\u2013", "-"),
+    fed_unit = str_trim(str_squish(fed_unit)),
+    fed_unit = case_when(
+      fed_unit == "Кемеровская область - Кузбасс" ~ "Кемеровская область",
+      fed_unit == "Ханты-Мансийский авт. округ - Югра" ~ "Ханты-Мансийский автономный округ - Югра",
+      fed_unit == "Карачаево-Черкесская Республика" ~ "Республика Карачаево-Черкесия",
+      fed_unit == "Республика Северная Осетия - Алания" ~ "Республика Северная Осетия-Алания",
+      TRUE ~ fed_unit
+    )
+  ) -> male_18_54_by_region
+
+# Deaths and men aged 18-54 summed over the regions of each district that match the Rosstat table
+mz |>
+  count(region, federal_district) |>
+  inner_join(male_18_54_by_region, by = c("region" = "fed_unit")) |>
+  group_by(federal_district) |>
+  summarise(deaths_matched = sum(n), men_18_54 = sum(total_military_age)) |>
+  mutate(
+    `% of men aged 18-54` = 100 * men_18_54 / sum(men_18_54),
+    `Deaths per 100,000 men aged 18-54` = 100000 * deaths_matched / men_18_54
+  ) |>
+  select(-deaths_matched, -men_18_54) -> population_by_district
+
+mz |>
+  mutate(
+    federal_district = case_when(
+      federal_district %in% c("Abroad", "DNR/LNR", "Foreigners", "Unknown") ~ "Other",
+      T ~ federal_district
+    )
+  ) |>
+  count(federal_district) |>
+  mutate(`% of records in Russian districts` = if_else(federal_district == "Other", NA_real_, 100 * n / sum(n[federal_district != "Other"]))) |>
+  left_join(population_by_district, by = "federal_district") |>
+  arrange(federal_district == "Other", desc(n)) |>
+  rename(`Federal district` = federal_district, Deaths = n) |>
+  show_table("Documented deaths by federal district (manuscript Table 3)", digits = 1)
+```
+
+The table compares the share of deaths in each district with its share of men aged 18-54. Both the shares and the deaths per 100,000 men use the number of men aged 18-54 in each region on 1 January 2022 (Rosstat, with the results of the 2020 census), the same denominator as the map in the manuscript (Figure 1). Deaths and men are summed over the regions of each district, so records from regions without a population figure, from the occupied territories and from abroad are not in the rates (@sec-population).
+
+## Deaths by type of home region
+
+```{r regional-groups}
+# Deaths and men aged 18-54 by the regional variables used in the models. Every region has
+# one value of each variable. Records from the occupied territories, from abroad, of
+# foreigners and with an unknown region have no regional variables and are not counted.
+mz |>
+  filter(!is.na(quintile)) |>
+  count(region, quintile, ethn_category, national_republics, name = "deaths") |>
+  inner_join(male_18_54_by_region, by = c("region" = "fed_unit")) |>
+  mutate(
+    homeland = if_else(national_republics == 1, "Territorial homeland", "Other region"),
+    ethnic_composition = case_when(
+      ethn_category == "Non-Eastern slav majority" ~ "Ethnic region (non-Eastern Slavs above 50%)",
+      ethn_category == "Non-Eastern slavs constitute significant minority" ~ "Mixed region (21-50%)",
+      ethn_category == "Non-Eastern slavs constitute a small minority" ~ "Slavic region (20% or less)"
+    ),
+    income = case_when(
+      quintile == 1 ~ "Quintile 1 (poorest)",
+      quintile == 5 ~ "Quintile 5 (richest)",
+      T ~ paste("Quintile", quintile)
+    )
+  ) -> deaths_by_region_type
+
+regional_shares <- function(data, group, variable) {
+  data |>
+    group_by(Group = {{ group }}) |>
+    summarise(Regions = n(), Deaths = sum(deaths), men = sum(total_military_age)) |>
+    mutate(
+      Variable = variable,
+      `% of deaths` = 100 * Deaths / sum(Deaths),
+      `% of men aged 18-54` = 100 * men / sum(men),
+      `Deaths per 100,000 men aged 18-54` = 100000 * Deaths / men
+    ) |>
+    select(Variable, Group, Regions, Deaths, `% of deaths`, `% of men aged 18-54`, `Deaths per 100,000 men aged 18-54`)
+}
+
+bind_rows(
+  regional_shares(deaths_by_region_type, homeland, "Territorial homeland"),
+  regional_shares(deaths_by_region_type, ethnic_composition, "Ethnic composition"),
+  regional_shares(deaths_by_region_type, income, "Income quintile (per capita GRP)")
+) -> deaths_by_region_type_table
+
+deaths_by_region_type_table |>
+  show_table("Documented deaths and men aged 18-54 by type of home region", digits = 1)
+
+# Numbers for the text
+region_share <- function(group, column) {
+  deaths_by_region_type_table |>
+    filter(Group %in% group) |>
+    pull({{ column }}) |>
+    sum() |>
+    sprintf(fmt = "%.1f")
+}
+```
+
+The table covers the `r format(sum(deaths_by_region_type$deaths), big.mark = ",")` records with a home region in Russia (`r sprintf("%.1f", 100 * sum(deaths_by_region_type$deaths) / n_records)`% of all records) and the same denominator as Table 3. The 25 territorial homelands are the 21 national republics (without Crimea) and four autonomous okrugs (Khanty-Mansi, Yamalo-Nenets, Nenets and Chukotka); the Jewish Autonomous Oblast is not counted as a homeland. Homelands account for `r region_share("Territorial homeland", "% of deaths")`% of documented deaths and `r region_share("Territorial homeland", "% of men aged 18-54")`% of men aged 18-54. The 13 ethnic regions account for `r region_share("Ethnic region (non-Eastern Slavs above 50%)", "% of deaths")`% of deaths and `r region_share("Ethnic region (non-Eastern Slavs above 50%)", "% of men aged 18-54")`% of men. The two poorest income quintiles account for `r region_share(c("Quintile 1 (poorest)", "Quintile 2"), "% of deaths")`% of deaths and `r region_share(c("Quintile 1 (poorest)", "Quintile 2"), "% of men aged 18-54")`% of men. The clearest difference is at the top: the richest quintile has the lowest death rate, while the four other quintiles are close to each other.
+
+```{r simple-counts}
+mz |>
+  count(`Rank group` = rank_group_f) |>
+  mutate(
+    `% of all records` = 100 * n / n_records,
+    `% of known rank` = if_else(is.na(`Rank group`), NA_real_, 100 * n / n_rank),
+    `Rank group` = replace_na(as.character(`Rank group`), "Not known")
+  ) |>
+  show_table("Rank groups")
+
+mz |>
+  count(`Rank coding status` = rank_coding_status) |>
+  mutate(`%` = 100 * n / n_records) |>
+  show_table("Rank coding status")
+
+mz |>
+  count(`Force type` = force_type) |>
+  mutate(
+    `% of all records` = 100 * n / n_records,
+    `% of records with known force type` = if_else(`Force type` == "No data", NA_real_, 100 * n / sum(n[`Force type` != "No data"]))
+  ) |>
+  show_table("Force type")
+
+mz |>
+  count(`Age group` = age_group) |>
+  mutate(`%` = 100 * n / n_records, `% of known age` = if_else(`Age group` == "Missing", NA_real_, 100 * n / sum(n[`Age group` != "Missing"]))) |>
+  show_table("Age groups")
+
+mz |>
+  count(`Age group` = age_group2) |>
+  mutate(`%` = 100 * n / n_records, `% of known age` = if_else(`Age group` == "Missing", NA_real_, 100 * n / sum(n[`Age group` != "Missing"]))) |>
+  show_table("Age groups used in the models")
+
+mz |>
+  count(`Inferred sex` = if_else(sex == 2, "Female", "Male"), `Rank known` = !is.na(rank_large_f)) |>
+  pivot_wider(names_from = `Rank known`, values_from = n, names_prefix = "Rank known: ") |>
+  show_table("Inferred sex (patronymic rule)")
+```
+
+## Ethnic groups
+
+```{r ethnic-groups}
+mz |>
+  group_by(Group = agr_ethnos) |>
+  summarise(Records = n(), `With known rank` = sum(!is.na(rank_large_f)), `With known officer status` = sum(!is.na(officer))) |>
+  mutate(
+    `% of records` = 100 * Records / n_records,
+    Group = recode(as.character(Group), !!!group_labels) |> replace_na("No prediction")
+  ) |>
+  arrange(desc(Records)) |>
+  show_table("Aggregated Bessudnov et al. groups")
+
+mz |>
+  count(`Detailed label` = replace_na(ethnos, "No prediction"), sort = T) |>
+  mutate(`% of records` = 100 * n / n_records) |>
+  show_table("Detailed Bessudnov et al. labels")
+```
+
+The detailed labels are shown for completeness. The classifier cannot accurately differentiate between Belarusian, Russian and Ukrainian records. We therefore use only the combined Eastern Slavic group.
+
+```{r yakut}
+mz |>
+  filter(agr_ethnos %in% c("Yakut", "Jewish")) |>
+  count(Group = agr_ethnos, `Rank group` = rank_group_f) |>
+  mutate(`Rank group` = replace_na(as.character(`Rank group`), "Not known")) |>
+  pivot_wider(names_from = Group, values_from = n, values_fill = 0) |>
+  show_table("Rank groups for names classified as Jewish or Yakut")
+```
+
+All Yakut-classified records with a known rank are enlisted personnel or sergeants, the lowest rank group in the ordered models. In the models here, Yakut names are part of the indigenous Siberian group.
+
+## Memorial classifier coverage
+
+```{r memorial-coverage}
+mz |>
+  filter(!is.na(rank_large_f)) |>
+  group_by(Group = agr_ethnos) |>
+  summarise(`Records with known rank` = n(), `Memorial score missing` = sum(is.na(ethn_non_e_slavs))) |>
+  mutate(
+    `% missing` = 100 * `Memorial score missing` / `Records with known rank`,
+    Group = recode(as.character(Group), !!!group_labels) |> replace_na("No prediction")
+  ) |>
+  arrange(desc(`% missing`)) |>
+  show_table("Memorial score missing among records with known rank, by Bessudnov et al. group", digits = 1)
+
+memorial_correlation <- cor(mz$ethn_non_e_slavs, mz$nese_bessudnov, use = "complete.obs")
+```
+
+The Memorial classifier does not cover many minority surnames, so requiring it removes minorities from the sample unevenly. Where both scores exist, they correlate at `r round(memorial_correlation, 2)`. As per reviewer feedback, we drop the memorial classifier from our analysis and use it only for sensitivity checks.
+
+## Rank by name group
+
+```{r rank-by-name}
+mz |>
+  filter(!is.na(rank_large_f), !is.na(name_group)) |>
+  count(name_group, rank_group_f) |>
+  group_by(name_group) |>
+  mutate(
+    N = sum(n),
+    `%` = 100 * n / N,
+    `95% CI` = wilson(n, N)
+  ) |>
+  ungroup() |>
+  rename(`Name group` = name_group, `Rank group` = rank_group_f) |>
+  show_table("Rank groups within name groups, records with known rank")
+
+mz |>
+  filter(!is.na(officer), !is.na(name_group)) |>
+  group_by(`Name group` = name_group) |>
+  summarise(N = n(), Officers = sum(officer)) |>
+  mutate(
+    `%` = 100 * Officers / N,
+    `95% CI` = wilson(Officers, N)
+  ) |>
+  show_table("Officers within name groups, records with known officer status")
+```
+
+The first table gives the shares in manuscript Table 4 with confidence intervals; Table 4 replaces Figure 4 of the submitted version. Shares are within each name group, and intervals are Wilson 95% intervals. Records not classified by the Bessudnov et al. classifier are excluded.
+
+## Rank by force type
+
+```{r rank-by-force}
+mz |>
+  group_by(`Force type` = force_type) |>
+  summarise(Records = n(), `Rank known` = sum(!is.na(rank_large_f))) |>
+  mutate(`% with rank known` = 100 * `Rank known` / Records) |>
+  show_table("Records with known rank, by force type", digits = 1)
+
+mz |>
+  filter(!is.na(rank_large_f), force_type != "No data") |>
+  count(force_type, rank_group_f) |>
+  group_by(force_type) |>
+  mutate(N = sum(n), cell = paste0(format(n, big.mark = ","), " (", round(100 * n / N, 1), "%)")) |>
+  ungroup() |>
+  select(`Force type` = force_type, N, rank_group_f, cell) |>
+  pivot_wider(names_from = rank_group_f, values_from = cell, values_fill = "0") |>
+  arrange(desc(N)) |>
+  show_table("Rank groups within force type (manuscript Figure 2), records with known rank and force type")
+```
+
+## Age and force type
+
+```{r age-by-force}
+mz |>
+  group_by(`Force type` = force_type) |>
+  summarise(
+    Records = n(),
+    `Age known` = sum(age_group2 != "Missing"),
+    `Aged 40+` = sum(age_group2 == "40+"),
+    `Aged under 30` = sum(age_group2 == "<30")
+  ) |>
+  mutate(
+    `% 40+ of known age` = 100 * `Aged 40+` / `Age known`,
+    `% under 30 of known age` = 100 * `Aged under 30` / `Age known`
+  ) |>
+  arrange(desc(Records)) |>
+  show_table("Age by force type", digits = 1)
+```
+
+## Senior officers {#sec-senior-descriptives}
+
+```{r senior-shares}
+mz |>
+  filter(!is.na(rank_large_f), !is.na(name_group), army_navy_other) |>
+  group_by(`Name group` = name_group) |>
+  summarise(
+    `Known rank` = n(),
+    Officers = sum(rank_large_f %in% c("Junior officers", "Senior officers", "General officers")),
+    `Senior or general` = sum(senior)
+  ) |>
+  mutate(
+    `% senior of known rank` = 100 * `Senior or general` / `Known rank`,
+    `95% CI (known rank)` = wilson(`Senior or general`, `Known rank`),
+    `% officers of known rank` = 100 * Officers / `Known rank`,
+    `% senior of officers` = 100 * `Senior or general` / Officers,
+    `95% CI (officers)` = wilson(`Senior or general`, Officers)
+  ) |>
+  show_table("Senior and general officers in Army, Navy and Other (manuscript footnote 17)")
+
+mz |>
+  filter(!is.na(rank_large_f), !is.na(name_group), army_navy_other) |>
+  group_by(name_group) |>
+  summarise(n = n(), senior = sum(senior)) -> senior_counts
+
+senior_test <- prop.test(senior_counts$senior, senior_counts$n, correct = F)
+
+mz |>
+  filter(rank_large_f %in% c("Junior officers", "Senior officers", "General officers"), army_navy_other, !is.na(agr_ethnos)) |>
+  group_by(Group = agr_ethnos) |>
+  summarise(Officers = n(), `Senior or general` = sum(senior)) |>
+  mutate(`% senior` = 100 * `Senior or general` / Officers, Group = recode(as.character(Group), !!!group_labels)) |>
+  arrange(desc(Officers)) |>
+  show_table("Senior and general officers among officers in Army, Navy and Other, by group", digits = 1)
+```
+
+In Army, Navy and Other, the difference in the senior and general share between Eastern Slavic and other names is `r sprintf("%.2f", 100 * (senior_test$estimate[1] - senior_test$estimate[2]))` percentage points (95% CI `r sprintf("%.2f", 100 * senior_test$conf.int[1])` to `r sprintf("%.2f", 100 * senior_test$conf.int[2])`; two-sample test of proportions, p `r if_else(senior_test$p.value < 0.001, "< 0.001", paste("=", sprintf("%.3f", senior_test$p.value)))`). @sec-senior-models reports the comparison with controls, region fixed effects and region-clustered standard errors.
+
+## Missing rank
+
+```{r missingness-descriptives}
+missing_by <- function(data, group, label) {
+  data |>
+    group_by(Group = {{ group }}) |>
+    summarise(Records = n(), `Rank missing in source` = sum(rank_missing_source)) |>
+    mutate(`% missing` = 100 * `Rank missing in source` / Records) |>
+    show_table(label, digits = 1)
+}
+
+mz |>
+  mutate(agr_ethnos = recode(as.character(agr_ethnos), !!!group_labels) |> replace_na("No prediction")) |>
+  missing_by(agr_ethnos, "Rank missing in the source, by name group")
+
+missing_by(mz, force_type, "Rank missing in the source, by force type")
+missing_by(mz, age_group2, "Rank missing in the source, by age group")
+missing_by(mz, death_year, "Rank missing in the source, by year of death")
+missing_by(mz, federal_district, "Rank missing in the source, by federal district")
+```
+
+"Rank missing in the source" means the Mediazona rank field is empty or says "no data." @sec-missing-models models this outcome.
+
+## Eastern Military District
+
+```{r emd-descriptives}
+mz |>
+  filter(emd_extended) |>
+  group_by(Region = region, `In EMD list` = if_else(emd, "Yes", "No (Eastern Siberia)")) |>
+  summarise(Records = n(), `Officer status known` = sum(!is.na(officer)), Officers = sum(officer == 1, na.rm = T), .groups = "drop") |>
+  arrange(desc(`In EMD list`), desc(Records)) |>
+  show_table("Regions in the Eastern Military District list and the Eastern Siberia extension")
+
+mz |>
+  filter(emd, !is.na(officer)) |>
+  group_by(Group = agr_ethnos) |>
+  summarise(`Officer status known` = n(), Officers = sum(officer)) |>
+  mutate(`% officers` = 100 * Officers / `Officer status known`, Group = recode(as.character(Group), !!!group_labels)) |>
+  arrange(desc(`Officer status known`)) |>
+  show_table("Officers by name group in the Eastern Military District regions", digits = 1)
+```
+
+The eleven regions follow the 2010 decree on military districts (Amur, Buryatia, Chukotka, the Jewish Autonomous Oblast, Kamchatka, Khabarovsk, Magadan, Primorsky, Sakha, Sakhalin and Zabaykalsky). They coincide with the Far Eastern federal district in the data. We also report an extension that adds Tuva, Irkutsk, Krasnoyarsk and Khakassia, as per the reviewer comment. Regions refer to the home region of the deceased, not to the unit's district.
+
+# Manuscript models {#sec-manuscript-models}
+
+The regression tables in the manuscript come from `analysis.R`, which saves the fitted models to `models/manuscript/`. The main models are linear probability models of officer status (junior, senior or general officer = 1) with region fixed effects and standard errors clustered by home region (reviewer comments 13 and 14). The sample has known officer status, a home region in Russia and a valid Bessudnov et al. prediction. The Memorial models are in @sec-sensitivity.
+
+- Model 1: NESE score, force type, age group and large city.
+- Model 2: Model 1 with the NESE score interacted with age group.
+- Model 3: Categorical predicted groups instead of the NESE score.
+- Model 4: Model 3 for the "professional" subset (Army, Navy and Other).
+- Model 5: senior or general officer against junior officers, with the groups and the same controls, for all officers.
+- Model 6: Model 5 for officers in Army, Navy and Other.
+
+The model for records matched to the leaked 2017 file is in @sec-matched.
+
+```{r manuscript-models}
+read_models <- function(prefix) {
+  files <- list.files("models/manuscript", paste0("^", prefix, "_model_\\d+\\.rds$"), full.names = T)
+  set_names(map(files, read_rds), str_replace(str_extract(files, "model_\\d+"), "model_", "Model "))
+}
+
+manuscript_lpm <- read_models("lpm")
+manuscript_regional <- read_models("regional")
+manuscript_ordered <- read_models("ordered")
+
+manuscript_lpm_table <- generate_table_4(manuscript_lpm, fit = "R2", scale = 100, digits = 2)
+manuscript_regional_table <- generate_table_4(
+  manuscript_regional,
+  coefficient_map = table_4_regional_coefficient_map(),
+  control_map = c(
+    "Force type controls" = "force_type",
+    "Age controls" = "age_group2",
+    "Region's ethnic composition (non-Eastern Slavic share)" = "ethn_category"
+  ),
+  fit = "R2", scale = 100, digits = 2
+)
+manuscript_ordered_table <- generate_table_4(manuscript_ordered)
+```
+
+```{r manuscript-lpm-table}
+manuscript_lpm_table$table |>
+  show_table("Officer status (Models 1-4) and senior rank among officers (Models 5-6): linear probability models with region fixed effects (manuscript Table 5; percentage points, region-clustered standard errors)")
+```
+
+
+```{r manuscript-slopes}
+age_slopes <- function(model, score, scale = 1) {
+  b <- coef(model)
+  v <- vcov(model)
+  cohorts <- c("<30", "30-39", "40+", "Missing")
+  map(cohorts, function(cohort) {
+    terms <- if (cohort == "<30") score else c(score, paste0("age_group2", cohort, ":", score))
+    tibble(
+      `Age group` = cohort,
+      Estimate = scale * sum(b[terms]),
+      SE = scale * sqrt(sum(v[terms, terms]))
+    )
+  }) |>
+    list_rbind() |>
+    mutate(
+      p = format_p(2 * pnorm(-abs(Estimate / SE))),
+      `95% CI` = paste0(sprintf("%.3f", Estimate - 1.96 * SE), " to ", sprintf("%.3f", Estimate + 1.96 * SE))
+    )
+}
+
+age_slopes(manuscript_lpm[["Model 2"]], "nese_bessudnov", scale = 100) |>
+  show_table("Model 2: NESE score slope within each age group (percentage points)", digits = 3)
+```
+
+## Regional variables instead of region fixed effects
+
+```{r manuscript-regional-table}
+manuscript_regional_table$table |>
+  show_table("Officer status: linear probability models with regional variables (percentage points, region-clustered standard errors)")
+```
+
+These models use the same records and covariates as the models above, but replace the region fixed effects with the region's income quintile, national republic status and ethnic composition (non-Eastern Slavs a majority, a significant minority or a small minority). Standard errors are clustered by region. The regional coefficients compare regions, so they rest on about 80 regions and they can pick up anything else that differs between these regions.
+
+## Groups compared with Tatar or Bashkir names
+
+```{r tatar-bashkir-differences}
+manuscript_senior <- read_models("senior")
+
+# Each group's coefficient minus the Tatar or Bashkir coefficient, with the region-clustered
+# covariance. Eastern Slavic names are the reference, so their difference is minus the
+# Tatar or Bashkir coefficient. Jewish-classified names are not reported.
+tatar_bashkir_differences <- function(model, column) {
+  b <- coef(model)
+  v <- vcov(model)
+  tatar_bashkir <- "ethnic_groupBashTat"
+  groups <- setdiff(str_subset(names(b), "^ethnic_group"), c(tatar_bashkir, "ethnic_groupJewish"))
+
+  tibble(
+    group = c("BelRusUkr", str_remove(groups, "ethnic_group")),
+    estimate = c(-b[[tatar_bashkir]], b[groups] - b[[tatar_bashkir]]),
+    se = c(
+      sqrt(v[tatar_bashkir, tatar_bashkir]),
+      sqrt(diag(v)[groups] + v[tatar_bashkir, tatar_bashkir] - 2 * v[groups, tatar_bashkir])
+    )
+  ) |>
+    mutate(
+      p = 2 * pt(-abs(estimate / se), fixest::degrees_freedom(model, type = "t")),
+      stars = case_when(p < 0.001 ~ "***", p < 0.01 ~ "**", p < 0.05 ~ "*", T ~ ""),
+      cell = paste0(sprintf("%.2f", 100 * estimate), stars, " (", sprintf("%.2f", 100 * se), ")"),
+      column = column
+    )
+}
+
+bind_rows(
+  tatar_bashkir_differences(manuscript_lpm[["Model 3"]], "Officer, all force types"),
+  tatar_bashkir_differences(manuscript_lpm[["Model 4"]], "Officer, Army, Navy and Other"),
+  tatar_bashkir_differences(manuscript_senior[["Model 1"]], "Senior vs junior officer, all force types"),
+  tatar_bashkir_differences(manuscript_senior[["Model 2"]], "Senior vs junior officer, Army, Navy and Other")
+) -> tatar_bashkir_table
+
+# Rows ordered by the officer difference in all force types
+tatar_bashkir_table |>
+  filter(column == "Officer, all force types") |>
+  arrange(estimate) |>
+  pull(group) -> row_order
+
+tatar_bashkir_table |>
+  mutate(group = factor(group, levels = row_order)) |>
+  select(group, column, cell) |>
+  pivot_wider(names_from = column, values_from = cell) |>
+  arrange(group) |>
+  mutate(Group = recode(as.character(group), !!!group_labels), .before = 1) |>
+  select(-group) |>
+  show_table("Difference from Tatar or Bashkir names (percentage points, region-clustered standard errors)")
+```
+
+Each cell is a group's coefficient minus the Tatar or Bashkir coefficient from the same model, in percentage points, with the standard error of the difference from the region-clustered covariance matrix. A negative value means a lower probability of being an officer (or, among officers, a senior or general officer) than for Tatar or Bashkir names in the same region, at the same force type, age group and large-city status. The senior officer comparisons for the larger groups, together with their differences from Eastern Slavic names, are plotted in manuscript Figure 3. Several groups have few officers, so their differences are imprecise.
+
+## Ordered logit versions (robustness)
+
+```{r manuscript-ordered-table}
+manuscript_ordered_table$table |>
+  show_table("Rank group: ordered logit models with region dummies (log odds)")
+```
+
+The ordered logits use the same samples and covariates as the linear probability models, with the six rank groups (enlisted personnel, sergeants, warrant officers, junior, senior and general officers) as the outcome and region dummies in place of the fixed effects. The 165 records that describe the person only as an officer drop out, because their rank group is unknown. Regions where all records have the same rank group are dropped, because their region coefficients are infinite. Models 5 and 6 have no ordered version, because they already compare ranks within the officer corps. Standard errors are model-based and are not clustered by region. Coefficients are log odds of being in a higher rank group.
+
+### Proportional odds
+
+The ordered logits assume proportional odds: each variable shifts every step of the rank ladder (enlisted to sergeant, sergeant to warrant officer, and so on) by the same amount. We test this assumption in two ways, for the NESE score (Model 1) and the groups (Models 3 and 4). The first is a likelihood ratio test of the ordered model against a model in which the NESE score or the groups have a separate effect at each step (Brant-type test; nominal effects in `ordinal::clm`). For this test, senior and general officers are merged, because with 18 general officers the model with step-specific effects does not converge. The second fits a binary logit at each cut-point of the rank ladder, with the same controls and region fixed effects; under proportional odds, the coefficients would be about the same at every cut-point.
+
+```{r proportional-odds-tests}
+read_csv("figures_and_tables/table_ordered_proportional_odds_tests.csv", show_col_types = FALSE) |>
+  transmute(
+    Model = model,
+    Variable = recode(variable, nese_bessudnov = "NESE score", ethnic_group = "Bessudnov et al. groups"),
+    N = n,
+    `LR statistic` = lr,
+    df,
+    p = format_p(p),
+    Converged = if_else(converged, "Yes", "No")
+  ) |>
+  show_table("Likelihood ratio tests of proportional odds (five rank groups, senior and general officers merged)", digits = 1)
+```
+
+```{r cutpoint-logits, results = "asis"}
+read_csv("figures_and_tables/table_ordered_cutpoint_logits.csv", show_col_types = FALSE) |>
+  # Jewish-classified names are in the models but not reported
+  filter(term != "ethnic_groupJewish") |>
+  mutate(
+    Term = recode(term, nese_bessudnov = "NESE score", !!!set_names(group_labels, paste0("ethnic_group", names(group_labels)))),
+    stars = case_when(p < 0.001 ~ "***", p < 0.01 ~ "**", p < 0.05 ~ "*", T ~ ""),
+    # Separation: a group with no one above the cut-point has no finite coefficient
+    cell = if_else(abs(estimate) > 8, "Not estimable", paste0(sprintf("%.2f", estimate), stars, " (", sprintf("%.2f", se), ")")),
+    cut = factor(cut, levels = paste(c("Sergeants", "Warrant officers", "Junior officers", "Senior officers"), "or above"))
+  ) -> cutpoint_table
+
+for (sample_name in c("All force types", "Army, Navy and Other")) {
+  cutpoint_table |>
+    filter(sample == sample_name) |>
+    arrange(cut) |>
+    select(Term, cut, cell) |>
+    pivot_wider(names_from = cut, values_from = cell) |>
+    show_table(paste0("Binary logits at each cut-point of the rank ladder: ", sample_name, " (log odds, region-clustered standard errors)")) |>
+    print_table()
+}
+```
+
+Proportional odds are rejected for both the NESE score and the groups. In Models 3 and 4 the model with step-specific group effects reaches the maximum of the likelihood but has a singular Hessian ("Converged: No"), because no record with a Georgian name is a senior or general officer and that effect has no finite estimate; the likelihood ratio test uses only the log likelihoods and is not affected.
+
+The cut-point logits show where the assumption fails. The NESE score raises the chance of being a sergeant or above (0.12) but lowers the chance of being a senior officer or above (−0.33). Several groups, including the indigenous Siberian, Tatar or Bashkir, Kazakh or Kyrgyz and Kalmyk groups, are more likely than Eastern Slavs to be sergeants rather than enlisted personnel, while indigenous Siberian, Armenian and (in Army, Navy and Other) Kalmyk names are much less likely to be senior officers. The ordered logits average these opposite effects into one coefficient per group, so their group coefficients should be read with this in mind; the linear probability models of officer status and of senior officers in the manuscript estimate the cut-points that matter for the argument separately. "Not estimable" marks a group with no one above the cut-point.
+
+# Model samples
+
+```{r model-samples}
+mz |>
+  filter(!is.na(officer)) |>
+  summarise(across(c(force_type, nese_bessudnov, agr_ethnos, age_group2, millionaires, quintile, ethn_category, national_republics, ethn_non_e_slavs), ~ sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "Missing among records with known officer status") |>
+  show_table("Missing values among the records with known officer status")
+
+tibble(
+  Step = c(
+    "Records",
+    "Officer status known",
+    "and a home region in Russia",
+    "and a valid Bessudnov et al. prediction (manuscript Models 1-3)",
+    "of which Army, Navy and Other (Model 4)"
+  ),
+  N = c(
+    n_records,
+    n_officer_known,
+    sum(!is.na(mz$officer) & !is.na(mz$quintile)),
+    sum(!is.na(mz$officer) & !is.na(mz$quintile) & !is.na(mz$name_group)),
+    sum(!is.na(mz$officer) & !is.na(mz$quintile) & !is.na(mz$name_group) & mz$army_navy_other)
+  )
+) |>
+  show_table("From all records to the model sample")
+```
+
+All models use the same base sample: records with known officer status, a home region in Russia and a valid Bessudnov et al. prediction. Records without a home region in Russia are deaths from the occupied territories, foreign citizens and records without a known region; they have no regional variables and no region in the fixed effects. Models that use a subset (Army, Navy and Other, the Eastern Military District, matched records, officers only) say so in their description. `fixest` drops records that are the only record in their region. The Memorial score is used only in the sensitivity models of @sec-sensitivity.
+
+# Additional models requested by the reviewer
+
+## Specification
+
+All additional models are linear probability models estimated with `fixest::feols`. Unless noted otherwise, the outcome is officer status (junior, senior or general officer = 1; enlisted personnel, sergeants and warrant officers = 0). Coefficients are reported in percentage points. Standard errors are clustered by home region.
+
+The base sample contains records with known officer status, a home region in Russia, and a valid Bessudnov et al. prediction, as in the manuscript models (@sec-manuscript-models). All Bessudnov et al. groups are included, with Buryat, Tuvan and Yakut names merged into one indigenous Siberian group. Jewish-classified names are in the models but their coefficients are not reported. Inferred sex is not used (reviewer comment 21). Controls are force type, age group (with missing age as its own group) and large-city residence. All models include region fixed effects, which absorb income quintile, national republic, regional ethnic composition and anything else that does not vary within a region, so these regional variables are not in the models.
+
+```{r additional-fit, eval = refit_models}
+dir.create("models/data_annex", showWarnings = F, recursive = T)
+
+mz |>
+  filter(!is.na(officer), !is.na(quintile), !is.na(name_group)) |>
+  mutate(ethnic_group = fct_drop(ethnic_group)) -> lpm_base
+
+mz |>
+  filter(!is.na(quintile), !is.na(name_group)) |>
+  mutate(rank_missing = as.integer(rank_missing_source), ethnic_group = fct_drop(ethnic_group)) -> missing_base
+
+# Senior or general officers against all other records with known rank, and against junior officers
+mz |>
+  filter(!is.na(rank_large_f), !is.na(name_group), !is.na(quintile)) |>
+  mutate(ethnic_group = fct_drop(ethnic_group)) -> senior_all_ranks
+
+senior_all_ranks |>
+  filter(rank_large_f %in% c("Junior officers", "Senior officers", "General officers")) |>
+  mutate(ethnic_group = fct_drop(ethnic_group)) -> senior_officers
+
+# Matched sample: one-to-one matches on full name and complete date of birth.
+# Missing dates never match, and names with more than one record on either side are dropped.
+leak <- read_csv(leak_path, show_col_types = F) |>
+  mutate(dob = as.Date(dob))
+
+mz |>
+  filter(str_detect(birth, "^\\d{2}\\.\\d{2}\\.\\d{4}$")) |>
+  mutate(dob = lubridate::dmy(birth, quiet = T)) |>
+  filter(!is.na(dob)) -> mz_with_dob
+
+mz_with_dob |> count(name, dob, name = "n_mz") -> mz_keys
+leak |> filter(!is.na(dob), !is.na(name)) |> count(name, dob, name = "n_leak") -> leak_keys
+
+inner_join(mz_keys, leak_keys, by = c("name", "dob"), na_matches = "never") -> overlapping_keys
+
+overlapping_keys |>
+  filter(n_mz == 1, n_leak == 1) |>
+  select(name, dob) -> unique_keys
+
+mz_with_dob |>
+  semi_join(unique_keys, by = c("name", "dob")) |>
+  pull(uid) -> matched_uids
+
+tibble(
+  Step = c(
+    "Mediazona records",
+    "Mediazona records with a complete date of birth",
+    "Leaked file records",
+    "Leaked file records with a date of birth",
+    "Name and date of birth pairs found in both files",
+    "Pairs dropped because a side has more than one record",
+    "Matched records (one to one)",
+    "Matched records with known officer status",
+    "Matched records in the model sample"
+  ),
+  N = c(
+    nrow(mz),
+    nrow(mz_with_dob),
+    nrow(leak),
+    sum(!is.na(leak$dob)),
+    nrow(overlapping_keys),
+    sum(overlapping_keys$n_mz > 1 | overlapping_keys$n_leak > 1),
+    length(matched_uids),
+    sum(mz$uid %in% matched_uids & !is.na(mz$officer)),
+    sum(lpm_base$uid %in% matched_uids)
+  )
+) |>
+  write_csv("models/data_annex/matching_flow.csv")
+
+lpm_base |> filter(uid %in% matched_uids) -> lpm_matched
+
+samples <- list(
+  base = lpm_base,
+  known_age = lpm_base |> filter(age_group2 != "Missing"),
+  memorial_paired = lpm_base |> filter(!is.na(ethn_non_e_slavs)),
+  army_navy_other = lpm_base |> filter(army_navy_other),
+  emd = lpm_base |> filter(emd),
+  emd_army_navy_other = lpm_base |> filter(emd, army_navy_other),
+  emd_extended = lpm_base |> filter(emd_extended),
+  emd_extended_army_navy_other = lpm_base |> filter(emd_extended, army_navy_other),
+  rest_of_russia = lpm_base |> filter(!emd_extended),
+  matched = lpm_matched,
+  missing = missing_base,
+  senior_all_ranks = senior_all_ranks,
+  senior_all_ranks_army_navy_other = senior_all_ranks |> filter(army_navy_other),
+  senior_officers = senior_officers,
+  senior_officers_army_navy_other = senior_officers |> filter(army_navy_other)
+)
+
+controls <- "force_type + age_group2 + millionaires"
+
+tribble(
+  ~id, ~sample, ~formula, ~description,
+  "A1", "base", paste("officer ~ nese_bessudnov +", controls, "| region"), "Bessudnov et al. NESE score, region fixed effects",
+  "A2", "base", paste("officer ~ ethnic_group +", controls, "| region"), "Bessudnov et al. groups, region fixed effects",
+  "A5", "known_age", paste("officer ~ ethnic_group +", controls, "| region"), "Groups, records with known age only",
+  "A6", "memorial_paired", paste("officer ~ ethn_non_e_slavs +", controls, "| region"), "Memorial NESE score, records with both scores",
+  "A7", "memorial_paired", paste("officer ~ nese_bessudnov +", controls, "| region"), "Bessudnov et al. NESE score, records with both scores",
+  "B1", "army_navy_other", paste("officer ~ nese_bessudnov +", controls, "| region"), "Army, Navy and Other: NESE score",
+  "B2", "army_navy_other", paste("officer ~ ethnic_group +", controls, "| region"), "Army, Navy and Other: groups",
+  "C1", "emd", paste("officer ~ nese_bessudnov +", controls, "| region"), "Eastern Military District: NESE score",
+  "C2", "emd", paste("officer ~ ethnic_group +", controls, "| region"), "Eastern Military District: groups",
+  "C3", "emd_army_navy_other", paste("officer ~ ethnic_group +", controls, "| region"), "Eastern Military District, Army, Navy and Other: groups",
+  "C4", "emd_extended", paste("officer ~ nese_bessudnov +", controls, "| region"), "Eastern Military District and Eastern Siberia: NESE score",
+  "C5", "emd_extended", paste("officer ~ ethnic_group +", controls, "| region"), "Eastern Military District and Eastern Siberia: groups",
+  "C6", "emd_extended_army_navy_other", paste("officer ~ ethnic_group +", controls, "| region"), "Eastern Military District and Eastern Siberia, Army, Navy and Other: groups",
+  "C7", "rest_of_russia", paste("officer ~ ethnic_group +", controls, "| region"), "Rest of Russia (outside the extended eastern regions): groups",
+  "D1", "matched", paste("officer ~ nese_bessudnov +", controls, "| region"), "Records matched to the leaked file: NESE score",
+  "D2", "matched", paste("officer ~ ethnic_group +", controls, "| region"), "Records matched to the leaked file: groups",
+  "E1", "missing", paste("rank_missing ~ nese_bessudnov +", controls, "+ death_year | region"), "Rank missing in the source: NESE score",
+  "E2", "missing", paste("rank_missing ~ ethnic_group +", controls, "+ death_year | region"), "Rank missing in the source: groups",
+  "F1", "senior_all_ranks", paste("senior ~ nese_bessudnov +", controls, "| region"), "Senior or general officer among all records with known rank: NESE score",
+  "F2", "senior_all_ranks", paste("senior ~ ethnic_group +", controls, "| region"), "Senior or general officer among all records with known rank: groups",
+  "F3", "senior_all_ranks_army_navy_other", paste("senior ~ nese_bessudnov +", controls, "| region"), "Senior or general officer among Army, Navy and Other records with known rank: NESE score",
+  "F4", "senior_all_ranks_army_navy_other", paste("senior ~ ethnic_group +", controls, "| region"), "Senior or general officer among Army, Navy and Other records with known rank: groups",
+  "F5", "senior_officers", paste("senior ~ nese_bessudnov +", controls, "| region"), "Senior or general officer among all officers: NESE score",
+  "F6", "senior_officers", paste("senior ~ ethnic_group +", controls, "| region"), "Senior or general officer among all officers: groups",
+  "F7", "senior_officers_army_navy_other", paste("senior ~ nese_bessudnov +", controls, "| region"), "Senior or general officer among Army, Navy and Other officers: NESE score",
+  "F8", "senior_officers_army_navy_other", paste("senior ~ ethnic_group +", controls, "| region"), "Senior or general officer among Army, Navy and Other officers: groups"
+) -> model_specs
+
+fit_lpm <- function(id, sample, formula, description) {
+  data <- samples[[sample]]
+  fit <- fixest::feols(as.formula(formula), data = data, vcov = ~region)
+  fit_hc1 <- summary(fit, vcov = "hetero")
+  outcome <- all.vars(as.formula(formula))[1]
+
+  fixest::coeftable(fit) |>
+    as_tibble(rownames = "term") |>
+    select(term, estimate = Estimate, se_cluster = `Std. Error`, p_cluster = `Pr(>|t|)`) |>
+    mutate(se_hc1 = fixest::se(fit_hc1)[term], p_hc1 = fixest::pvalue(fit_hc1)[term], id = id) |>
+    write_csv(paste0("models/data_annex/", id, "_coefficients.csv"))
+
+  fixest::feols(as.formula(formula), data = data, vcov = ~region, lean = T) |>
+    write_rds(paste0("models/data_annex/", id, ".rds"))
+
+  tibble(
+    id = id,
+    description = description,
+    sample = sample,
+    formula = formula,
+    n_input = nrow(data),
+    n = nobs(fit),
+    regions = n_distinct(data$region),
+    outcome_mean = mean(data[[outcome]]),
+    r2 = unname(fixest::r2(fit, "r2")),
+    within_r2 = unname(fixest::r2(fit, "wr2")),
+    fitted_below_0 = sum(fitted(fit) < 0),
+    fitted_above_1 = sum(fitted(fit) > 1),
+    dropped_collinear = paste(fit$collin.var, collapse = "; ")
+  )
+}
+
+pmap(model_specs, fit_lpm) |>
+  list_rbind() |>
+  write_csv("models/data_annex/diagnostics.csv")
+
+# Group sizes and geographic concentration in each sample (no individual data)
+samples[c("base", "army_navy_other", "emd", "emd_extended", "matched")] |>
+  map(function(data) {
+    data |>
+      group_by(ethnic_group, region) |>
+      summarise(records = n(), officers = sum(officer), .groups = "drop") |>
+      group_by(ethnic_group) |>
+      summarise(
+        regions = n(),
+        largest_region_share = max(records) / sum(records),
+        officers = sum(officers),
+        records = sum(records)
+      )
+  }) |>
+  list_rbind(names_to = "sample") |>
+  write_csv("models/data_annex/group_concentration.csv")
+```
+
+```{r additional-read}
+diagnostics <- read_csv("models/data_annex/diagnostics.csv", show_col_types = F)
+annex_models <- map(set_names(diagnostics$id), ~ read_rds(paste0("models/data_annex/", .x, ".rds")))
+annex_coefficients <- map(diagnostics$id, ~ read_csv(paste0("models/data_annex/", .x, "_coefficients.csv"), show_col_types = F)) |> list_rbind()
+matching_flow <- read_csv("models/data_annex/matching_flow.csv", show_col_types = F)
+group_concentration <- read_csv("models/data_annex/group_concentration.csv", show_col_types = F)
+
+term_labels <- c(
+  "nese_bessudnov" = "NESE score (Bessudnov et al.)",
+  "ethn_non_e_slavs" = "NESE score (Memorial)",
+  "nese_name" = "NESE name group",
+  set_names(group_labels, paste0("ethnic_group", names(group_labels))),
+  "millionaires" = "Large city"
+)
+
+# Jewish-classified names are in the models but not reported (reviewer comment 8)
+term_labels <- term_labels[names(term_labels) != "ethnic_groupJewish"]
+
+# One column per model: estimate (clustered SE) in percentage points
+lpm_table <- function(ids, caption) {
+  annex_coefficients |>
+    filter(id %in% ids, term %in% names(term_labels)) |>
+    mutate(
+      Term = factor(term_labels[term], levels = unique(term_labels)),
+      stars = case_when(p_cluster < 0.001 ~ "***", p_cluster < 0.01 ~ "**", p_cluster < 0.05 ~ "*", p_cluster < 0.1 ~ ".", T ~ ""),
+      cell = paste0(sprintf("%.2f", 100 * estimate), " (", sprintf("%.2f", 100 * se_cluster), ")", stars)
+    ) |>
+    select(Term, id, cell) |>
+    pivot_wider(names_from = id, values_from = cell) |>
+    arrange(Term) |>
+    mutate(Term = as.character(Term)) |>
+    bind_rows(
+      diagnostics |>
+        filter(id %in% ids) |>
+        transmute(
+          id,
+          N = format(n, big.mark = ","),
+          Regions = as.character(regions),
+          `Outcome mean, %` = sprintf("%.2f", 100 * outcome_mean),
+          `R²` = sprintf("%.3f", r2)
+        ) |>
+        pivot_longer(-id, names_to = "Term") |>
+        pivot_wider(names_from = id, values_from = value)
+    ) |>
+    select(Term, all_of(ids)) |>
+    show_table(caption)
+}
+
+matched_n <- diagnostics |> filter(id == "D1") |> pull(n)
+
+# Inline helpers: coefficient and SE in percentage points, and groups with p < 0.05
+pp <- function(model_id, term_name) {
+  estimate <- annex_coefficients |> filter(id == model_id, term == term_name) |> pull(estimate)
+  sprintf("%.2f", 100 * estimate)
+}
+
+se_pp <- function(model_id, term_name) {
+  se <- annex_coefficients |> filter(id == model_id, term == term_name) |> pull(se_cluster)
+  sprintf("%.2f", 100 * se)
+}
+
+significant_groups <- function(model_id) {
+  groups <- annex_coefficients |>
+    filter(id == model_id, term %in% names(term_labels), str_detect(term, "ethnic_group"), p_cluster < 0.05) |>
+    arrange(estimate) |>
+    mutate(text = paste0(term_labels[term], " (", sprintf("%.1f", 100 * estimate), " pp)")) |>
+    pull(text)
+  if (length(groups) == 0) "none" else paste(groups, collapse = ", ")
+}
+```
+
+```{r additional-overview}
+diagnostics |>
+  transmute(Model = id, Description = description, N = n, Regions = regions, `Outcome mean, %` = 100 * outcome_mean, `R²` = r2, `Within R²` = within_r2) |>
+  show_table("Additional models: samples and fit", digits = 3)
+
+diagnostics |>
+  transmute(
+    Model = id,
+    `Records in sample` = n_input,
+    `Used in estimation` = n,
+    `Fitted below 0` = fitted_below_0,
+    `Fitted above 1` = fitted_above_1,
+    `Dropped as collinear` = dropped_collinear
+  ) |>
+  show_table("Additional models: estimation checks")
+```
+
+The linear probability model can predict values outside 0 and 1, and the table counts such records. In the officer models most of them are incarcerated recruits and volunteers, for whom the base rate is close to zero. `fixest` drops records that are the only record in their region (16 in the matched sample, one in Models F2 and F3). Variables that do not vary within a subsample are dropped as collinear: force types other than Army, Navy and Other in the Army, Navy and Other models, and the large-city indicator in the Eastern Military District models, which contain no city of over one million. Samples with fewer than about 30 regions give unreliable clustered standard errors, which applies to the eastern models (11 and 15 regions) and to the matched sample.
+
+## Main models
+
+```{r table-main}
+lpm_table(c("A1", "A2"), "Officer status: NESE score and name groups, all force types (percentage points)")
+```
+
+Models A1 and A2 have the same specifications as Models 1 and 3 in the manuscript table, Model B2 the same as Model 4, and Models F6 and F8 the same as Models 5 and 6; we keep them here so that the other models can be read next to them. Standard errors in both models are clustered by home region; heteroskedasticity-robust standard errors for the same coefficients are in @sec-sensitivity.
+
+In Model A1 the NESE score coefficient is `r pp("A1", "nese_bessudnov")` percentage points (SE `r se_pp("A1", "nese_bessudnov")`), against an officer share of `r sprintf("%.1f", 100 * diagnostics$outcome_mean[diagnostics$id == "A1"])`%. Groups that differ from Eastern Slavic names at p < 0.05 in Model A2: `r significant_groups("A2")`. Large-city residence is associated with a `r pp("A2", "millionaires")` point higher officer share.
+
+## Army, Navy and Other
+
+```{r table-ano}
+lpm_table(c("B1", "B2"), "Officer status in Army, Navy and Other (percentage points)")
+```
+
+The NESE score coefficient in Army, Navy and Other is `r pp("B1", "nese_bessudnov")` points (SE `r se_pp("B1", "nese_bessudnov")`). Groups that differ from Eastern Slavic names at p < 0.05: `r significant_groups("B2")`.
+
+## Eastern Military District
+
+```{r table-emd}
+lpm_table(c("C1", "C2", "C3"), "Officer status in the Eastern Military District regions (percentage points)")
+lpm_table(c("C4", "C5", "C6", "C7"), "Officer status in the Eastern Military District and Eastern Siberia, and in the rest of Russia (percentage points)")
+```
+
+Models C1-C3 use the eleven regions of the Eastern Military District list. Models C4-C6 add Tuva, Irkutsk, Krasnoyarsk and Khakassia, and C7 estimates the same model for all other regions. With 11 or 15 regions, the clustered standard errors are approximate, and several groups have few records in these regions (see @sec-sensitivity).
+
+In the Eastern Military District regions the NESE score coefficient is `r pp("C1", "nese_bessudnov")` points (SE `r se_pp("C1", "nese_bessudnov")`), and the indigenous Siberian coefficient is `r pp("C2", "ethnic_groupSiberian")` points (SE `r se_pp("C2", "ethnic_groupSiberian")`). Groups that differ from Eastern Slavic names at p < 0.05: `r significant_groups("C2")` in Model C2, `r significant_groups("C5")` in Model C5, and `r significant_groups("C7")` in the rest of Russia (Model C7).
+
+## Matched records {#sec-matched}
+
+```{r matching}
+matching_flow |>
+  show_table("Matching Mediazona records to the leaked 2017 personnel file")
+
+lpm_table(c("D1", "D2"), "Officer status among records matched to the leaked file (percentage points)")
+```
+
+Model D2 is the matched-record model that was Model 5 of the manuscript table in an earlier draft. The match requires the same full name and the same complete date of birth in both files. Dates of birth that are missing are dropped, so is the name and date pair that appears more than once in either file, totaling `r format(matched_n, big.mark = ",")`.
+
+## Missing rank {#sec-missing-models}
+
+```{r table-missing}
+lpm_table(c("E1", "E2"), "Rank missing in the source (percentage points)")
+
+annex_coefficients |>
+  filter(id == "E2", str_detect(term, "force_type|death_year|age_group2")) |>
+  transmute(Term = term, `Estimate, pp` = 100 * estimate, `Clustered SE, pp` = 100 * se_cluster, p = format_p(p_cluster)) |>
+  show_table("Rank missing in the source: force type, age and year of death (Model E2)", digits = 3)
+```
+
+The outcome is one when the rank field is empty in the source. A positive coefficient means a higher chance that rank is missing.
+
+The NESE score coefficient for missing rank is `r pp("E1", "nese_bessudnov")` points (SE `r se_pp("E1", "nese_bessudnov")`), against a missing share of `r sprintf("%.1f", 100 * diagnostics$outcome_mean[diagnostics$id == "E1"])`%. Groups that differ from Eastern Slavic names at p < 0.05: `r significant_groups("E2")`. Force type and year of death have much larger coefficients, as the second table shows.
+
+## Senior officers {#sec-senior-models}
+
+```{r table-senior}
+lpm_table(c("F1", "F2", "F3", "F4"), "Senior or general officer against all other ranks: all force types (F1, F2) and Army, Navy and Other (F3, F4) (percentage points)")
+lpm_table(c("F5", "F6", "F7", "F8"), "Senior or general officer against junior officers: all force types (F5, F6) and Army, Navy and Other (F7, F8) (percentage points)")
+```
+
+Models F6 and F8 are Models 5 and 6 of manuscript Table 5, and manuscript Figure 3 plots their coefficients for the larger groups. The NESE score models F1, F3, F5 and F7 are not in the manuscript.
+
+Models F1-F4 compare them with all other records with known rank, so they mix the officer-non-officer gap with the gap within the officer corps. Models F5-F8 use officers only and compare senior and general officers with junior officers.
+
+## Sensitivity models and group sizes {#sec-sensitivity}
+
+```{r table-sensitivity}
+lpm_table(c("A2", "A5"), "Officer status: all records and records with known age only (A5) (percentage points)")
+lpm_table(c("A6", "A7"), "Officer status: Memorial and Bessudnov et al. scores on records with both scores (percentage points)")
+```
+
+Models A6 and A7 use the same records, so the difference between them comes from the score, not from the sample.
+
+```{r concentration}
+group_concentration |>
+  mutate(
+    Group = recode(ethnic_group, !!!group_labels),
+    `Largest region, %` = 100 * largest_region_share
+  ) |>
+  select(Sample = sample, Group, Records = records, Officers = officers, Regions = regions, `Largest region, %`) |>
+  show_table("Group sizes and geographic concentration in the model samples", digits = 1)
+
+annex_coefficients |>
+  filter(id %in% c("A1", "A2", "B1", "B2"), str_detect(term, "ethnic_group|nese_bessudnov"), term %in% names(term_labels)) |>
+  transmute(
+    Model = id,
+    Term = term_labels[term],
+    `Estimate, pp` = 100 * estimate,
+    `Clustered SE` = 100 * se_cluster,
+    `Heteroskedasticity-robust SE` = 100 * se_hc1,
+    `p, clustered` = format_p(p_cluster),
+    `p, robust` = format_p(p_hc1)
+  ) |>
+  show_table("Clustered and heteroskedasticity-robust standard errors for the NESE score and group coefficients (Models A1, A2, B1 and B2)", digits = 3)
+```
+
+# Rank coding validation
+
+```{r rank-status}
+mz |>
+  filter(rank_coding_status != "Source missing") |>
+  count(`Coding status` = rank_coding_status, `Rank group` = rank_group_f) |>
+  show_table("Coded rank among records with a non-empty rank field")
+```
+
+The rank field is free text. Our regular expressions map it to the ranks in the rank reference table and then to the rank groups. Records that name only a position, such as a rifleman, are not given a rank, and records that say only "officer" count as officers with an unknown rank group.
+
+## Coding by large language models
+
+We checked the regular expression coding against an independent coding by three large language models as per reviewer request. Every distinct non-empty string in the rank field was coded separately by each model, with the same prompt and output schema, and without access to our coding or to the other models' codes. The prompt and schema are reproduced at the end of this section. The script is `helpers/validate_ranks_llm.R`; the codes of each model are saved in `results/rank_validation/`.
+
+```{r llm-models}
+tribble(
+  ~Coder, ~Model, ~Provider,
+  "Claude", "claude-opus-5-5 (Claude Opus 5.5)", "Anthropic",
+  "GPT", "gpt-6-luna (GPT-6 Luna)", "OpenAI",
+  "Gemini", "gemini-3.1-pro-preview (Gemini 3.1 Pro)", "Google"
+) |>
+  show_table("Language models used for the rank coding")
+```
+
+All three models were called through the `ellmer` R package with `parallel_chat_structured()`, which returns one structured answer per string. We used the default settings of each model. As Claude Opus 5.5 and GPT-6 Luna do not accept a temperature setting, we dropped this setting. The coding was run on 9 October, 2026.
+
+The models code nine groups: enlisted, sergeants, warrant officers, junior, senior and general officers, officer of unknown level, no rank stated, and ambiguous. The consensus code of a string is the code that at least two of the three models gave. A string counts as ambiguous when the consensus is that the text holds ranks from different groups and does not say which is current.
+
+```{r llm-agreement}
+read_csv(
+  "results/rank_validation/comparison.csv",
+  col_types = cols(.default = "c", n = "d", llms_agree = "l", regex_agrees = "l", officer_regex = "l", officer_consensus = "l")
+) -> llm_comparison
+
+# Agreement of each model with the regular expressions; "Ambiguous" counts as no rank for the regex
+model_agreement <- function(code, label) {
+  agree <- llm_comparison$regex == if_else(llm_comparison[[code]] == "Ambiguous", "No rank", llm_comparison[[code]])
+  tibble(Comparison = label, Strings = sum(agree), `% of strings` = 100 * mean(agree), Records = sum(llm_comparison$n[agree]), `% of records` = 100 * weighted.mean(agree, llm_comparison$n))
+}
+
+bind_rows(
+  llm_comparison |>
+    summarise(
+      Comparison = "All three models give the same code",
+      Strings = sum(llms_agree), `% of strings` = 100 * mean(llms_agree),
+      Records = sum(n[llms_agree]), `% of records` = 100 * weighted.mean(llms_agree, n)
+    ),
+  llm_comparison |>
+    summarise(
+      Comparison = "Regular expressions agree with the consensus",
+      Strings = sum(regex_agrees), `% of strings` = 100 * mean(regex_agrees),
+      Records = sum(n[regex_agrees]), `% of records` = 100 * weighted.mean(regex_agrees, n)
+    ),
+  model_agreement("code_claude", "Regular expressions agree with Claude"),
+  model_agreement("code_gpt", "Regular expressions agree with GPT"),
+  model_agreement("code_gemini", "Regular expressions agree with Gemini")
+) |>
+  show_table(paste0("Agreement on ", nrow(llm_comparison), " distinct rank strings (", format(sum(llm_comparison$n), big.mark = ","), " records)"), digits = 2)
+
+llm_ambiguous <- llm_comparison |> filter(consensus == "Ambiguous")
+llm_errors <- llm_comparison |> filter(!regex_agrees, consensus != "Ambiguous")
+llm_officer <- llm_comparison |> filter(consensus != "Ambiguous", officer_regex != officer_consensus)
+```
+
+The three models agree with each other on almost every string, and at least two of them agree on every string. The regular expressions match the consensus for most strings and for almost all records: the disagreements concern rare, unusual strings, so they weigh much less in records than in strings. In `r nrow(llm_ambiguous)` strings (`r sum(llm_ambiguous$n)` records) the models judged the rank to be ambiguous, mostly because the string lists ranks from two groups, such as "капитан ефрейтор", and the regular expressions pick one of them. The remaining `r nrow(llm_errors)` strings (`r sum(llm_errors$n)` records) point to errors in the regular expressions: ranks written without a space, such as "старшийлейтенант"; Cossack ranks, such as "младший урядник" and "войсковой старшина"; and retired police ranks listed next to a current military rank, such as "рядовой майор полиции в отставке", which the regular expressions code by the police rank. Officer status, the outcome of the main models, differs between the two codings for `r nrow(llm_officer)` strings (`r sum(llm_officer$n)` records).
+
+```{r llm-confusion}
+read_csv("results/rank_validation/confusion_records.csv", show_col_types = FALSE, col_types = cols(.default = "c")) |>
+  show_table("Regular expression coding (rows) against the model consensus (columns): records")
+
+read_csv("results/rank_validation/confusion_strings.csv", show_col_types = FALSE, col_types = cols(.default = "c")) |>
+  show_table("Regular expression coding (rows) against the model consensus (columns): distinct strings")
+```
+
+Rows give the regular expression coding and columns the consensus of the three models. "Enl/Sgt" are enlisted personnel and sergeants, "Officer?" officers of unknown level, "No rank" strings with no rank (for the regular expressions, also strings they could not code), and "Ambiguous" strings that list ranks from different groups. "% agree" is the share of each row on the diagonal.
+
+```{r llm-disagreements}
+read_csv("results/rank_validation/disagreements.csv", show_col_types = FALSE) |>
+  rename(`Regular expressions` = Regex, `Model consensus` = LLM) |>
+  show_table("Disagreements between the regular expressions and the model consensus, with examples")
+```
+
+### Prompt
+
+The same system prompt was given to all three models. Each string was sent as "Rank field: " followed by the string.
+
+```{r llm-prompt, results = "asis"}
+# Print the prompt as a block quote
+prompt_lines <- read_lines("helpers/rank_llm_prompt.md")
+if_else(prompt_lines == "", ">", paste(">", prompt_lines)) |>
+  cat(sep = "\n")
+```
+
+### Output schema
+
+```{r llm-schema}
+tribble(
+  ~Field, ~Type, ~Description,
+  "input_echo", "string", "The input exactly as received",
+  "rank_text", "string, optional", "Coded rank in Russian, nominative case; empty if none",
+  "rank_group", "one of nine groups", "Enlisted, Sergeants, Warrant officers, Junior officers, Senior officers, General officers, Officer, level unknown, No rank stated, Ambiguous",
+  "service", "one of six", "Not stated, Navy, Cossack, FSB / Rosgvardiya / MVD troops, Special-service rank, Other",
+  "status", "one of four", "None stated, Reserve, Retired, Posthumous",
+  "multiple_ranks", "true or false", "More than one rank in the text",
+  "uncertain_marker", "true or false", "Question mark or hedging word present",
+  "position_or_status_only", "true or false", "Only a position, specialty or status, no rank",
+  "other_ranks", "list of strings", "Ranks mentioned but not coded",
+  "confidence", "high, medium or low", "Confidence",
+  "note", "string", "One sentence; empty if confidence is high"
+) |>
+  show_table("Output schema returned by each model")
+```
+
+We used the echoed input to check that each answer belongs to the string it was sent with.
+
+# Population denominators {#sec-population}
+
+```{r population}
+mz |>
+  count(region, federal_district) |>
+  inner_join(male_18_54_by_region, by = c("region" = "fed_unit")) |>
+  transmute(
+    Region = region,
+    `Federal district` = federal_district,
+    Deaths = n,
+    `Men aged 18-54` = total_military_age,
+    `Deaths per 100,000 men aged 18-54` = 100000 * n / total_military_age
+  ) |>
+  arrange(desc(`Deaths per 100,000 men aged 18-54`)) |>
+  show_table("Documented deaths per 100,000 men aged 18-54, by region (manuscript Figure 1)", digits = 0)
+
+mz |>
+  count(Region = replace_na(region, "No region"), name = "Deaths") |>
+  anti_join(male_18_54_by_region, by = c("Region" = "fed_unit")) |>
+  arrange(desc(Deaths)) |>
+  show_table("Records without a population figure")
+```
+
+The denominator is the number of men aged 18-54 in each region on 1 January 2022, from the Rosstat table of the population by sex and age that includes the results of the 2020 census (`Chisl_polvozr_01-01-2022_VPN-2020.xlsx`, men, urban and rural). Regions are joined to the death counts by name. Arkhangelsk and Tyumen oblasts are counted without their autonomous okrugs, which are separate regions in the data. Records from the occupied territories of Ukraine, from abroad and without a known region have no population figure and are left out of the rates; they are listed in the second table. The same figures give the district shares and rates in @sec-descriptive and manuscript Table 3, and the map in manuscript Figure 1.
+
+## Population by ethnicity
+
+```{r census-ethnicity}
+# 2020 census, volume 5, table 8: largest nationalities by age and sex, Russia as a whole
+read_excel(
+  "ancillary_data/Tom5_tab8_VPN-2020.xlsx", sheet = "Российская Федерация",
+  col_names = FALSE, col_types = "text", .name_repair = "unique_quiet"
+) |>
+  select(label = 1, total = 2, men = 3) |>
+  mutate(
+    # The source uses long dashes
+    label = str_replace_all(str_squish(label), "\u2013", "-"),
+    # Each block starts with the ethnicity, on the row before "в том числе в возрасте, лет:"
+    block_start = lead(str_detect(label, "^в том числе"), default = FALSE),
+    ethnicity = if_else(block_start, label, NA_character_)
+  ) |>
+  fill(ethnicity) |>
+  filter(!is.na(ethnicity), !is.na(label)) |>
+  mutate(
+    across(c(total, men), ~ as.numeric(if_else(.x == "-", "0", .x))),
+    ethnicity = str_squish(str_remove(ethnicity, "\\s*\\(.*$"))
+  ) -> census_rows
+
+# Age bands of men; 18-19 year olds are estimated as 40% of the 15-19 band.
+# men_total comes last: summarise() works column by column and would overwrite men.
+census_rows |>
+  group_by(ethnicity) |>
+  summarise(
+    population = total[block_start],
+    men_18_19 = round(men[label == "15 - 19"] * 0.4, 2),
+    men_20_54 = sum(men[label %in% c("20 - 24", "25 - 29", "30 - 34", "35 - 39", "40 - 44", "45 - 49", "50 - 54")]),
+    men_total = men[block_start]
+  ) |>
+  mutate(men_18_54 = men_18_19 + men_20_54) |>
+  # Subgroups are already counted in Russians, Tatars and Mordva
+  filter(!ethnicity %in% c("Казаки", "Кряшены", "Мордва-эрзя")) -> census_ethnicity
+
+# Census nationalities behind each group of the Bessudnov et al. classifier
+classifier_groups <- c(
+  "Русские" = "BelRusUkr", "Украинцы" = "BelRusUkr", "Белорусы" = "BelRusUkr",
+  "Татары" = "BashTat", "Башкиры" = "BashTat", "Крымские татары" = "BashTat",
+  "Чеченцы" = "CheDagIng", "Ингуши" = "CheDagIng", "Аварцы" = "CheDagIng", "Даргинцы" = "CheDagIng",
+  "Кумыки" = "CheDagIng", "Лезгины" = "CheDagIng", "Лакцы" = "CheDagIng", "Табасараны" = "CheDagIng",
+  "Ногайцы" = "CheDagIng", "Агулы" = "CheDagIng", "Рутульцы" = "CheDagIng",
+  "Кабардинцы" = "KabAdKarBalOs", "Адыгейцы" = "KabAdKarBalOs", "Черкесы" = "KabAdKarBalOs",
+  "Карачаевцы" = "KabAdKarBalOs", "Балкарцы" = "KabAdKarBalOs", "Осетины" = "KabAdKarBalOs",
+  "Армяне" = "Armenian", "Азербайджанцы" = "Azerbaijani", "Грузины" = "Georgian",
+  "Казахи" = "KazKyr", "Киргизы" = "KazKyr", "Таджики" = "TajUzb", "Узбеки" = "TajUzb",
+  "Буряты" = "Buryat", "Тувинцы" = "Tuvan", "Якуты" = "Yakut",
+  "Калмыки" = "Kalmyk", "Молдаване" = "Moldovan", "Евреи" = "Jewish"
+)
+
+# Everyone with a known nationality in this table is the 100% for the census shares
+census_known <- census_ethnicity |> summarise(across(c(population, men_total, men_18_54), sum))
+
+# Nationalities without a classifier group are not shown
+census_ethnicity |>
+  mutate(classifier_group = classifier_groups[ethnicity]) |>
+  filter(!is.na(classifier_group)) -> census_ethnicity
+
+# Deaths by classifier group: all records with a valid prediction
+mz |>
+  filter(!is.na(name_group)) |>
+  count(classifier_group = as.character(agr_ethnos), name = "deaths") -> deaths_by_group
+
+census_ethnicity |>
+  arrange(desc(men_18_54)) |>
+  transmute(
+    Ethnicity = ethnicity,
+    `Classifier group` = recode(classifier_group, !!!group_labels),
+    Population = population,
+    Men = men_total,
+    `Men 18-19 (estimated)` = men_18_19,
+    `Men 20-54` = men_20_54,
+    `Men 18-54` = men_18_54
+  ) |>
+  show_table("Population and men aged 18-54 by ethnicity, 2020 census")
+
+census_ethnicity |>
+  group_by(classifier_group) |>
+  summarise(across(c(population, men_total, men_18_54), sum)) |>
+  left_join(deaths_by_group, by = "classifier_group") |>
+  arrange(desc(men_18_54)) |>
+  mutate(classifier_group = recode(classifier_group, !!!group_labels)) |>
+  bind_rows(
+    census_known |>
+      mutate(classifier_group = "All with known nationality", deaths = sum(deaths_by_group$deaths))
+  ) |>
+  transmute(
+    Group = classifier_group,
+    Population = population,
+    `% of population` = round(100 * population / census_known$population, 2),
+    `Men 18-54` = round(men_18_54),
+    `% of men 18-54` = round(100 * men_18_54 / census_known$men_18_54, 2),
+    `Deaths documented by Mediazona` = deaths,
+    `% of deaths` = round(100 * deaths / sum(deaths_by_group$deaths), 2)
+  ) |>
+  show_table("Population, men aged 18-54 and documented deaths by Bessudnov et al. group (manuscript Table 2)")
+
+census_siberian <- census_ethnicity |> filter(classifier_group %in% c("Buryat", "Tuvan", "Yakut"))
+```
+
+The figures come from the 2020 census (volume 5, table 8; `Tom5_tab8_VPN-2020.xlsx`), which gives the largest nationalities by age and sex for Russia as a whole. Men aged 18-54 are the age bands from 20-24 to 50-54 plus an estimate of men aged 18-19, taken as 40% of the 15-19 band. Cossacks, Kryashens and Erzya are left out of the tables because they are already counted within Russians, Tatars and Mordva.
+
+Census percentages are out of everyone with a known nationality in this table: `r format(census_known$population, big.mark = ",")` people, of whom `r format(round(census_known$men_18_54), big.mark = ",")` are men aged 18-54. The groups shown add up to less than 100% because nationalities without a classifier group are not shown. Death counts are all Mediazona records, by the group the Bessudnov et al. classifier assigns, and percentages are out of the `r format(sum(deaths_by_group$deaths), big.mark = ",")` records with a valid prediction.
+
+The census total of men aged 18-54 is lower than the `r format(sum(male_18_54_by_region$total_military_age), big.mark = ",")` in the Rosstat table used above, because the census counts people by stated nationality and about 16.6 million people did not state one, because smaller nationalities are not in this table, and because the two sources have different reference dates. The indigenous Siberian group of our models (Buryats, Tuvans and Yakuts) has `r format(round(sum(census_siberian$men_18_54)), big.mark = ",")` men aged 18-54.
+
+Each classifier group is matched to the census nationalities it covers. Crimean Tatars are counted with Tatars and Bashkirs, and Nogais with the Dagestani peoples in the Chechen, Dagestani or Ingush group.
+
+# Software
+
+```{r software}
+c("tidyverse", "knitr", "MASS", "ordinal", "fixest", "lubridate") |>
+  map(~ tibble(Package = .x, Version = as.character(packageVersion(.x)))) |>
+  list_rbind() |>
+  bind_rows(tibble(Package = "R", Version = paste(R.version$major, R.version$minor, sep = "."))) |>
+  show_table("Software versions used to render this annex")
+```
+
+To reproduce the annex, render it from the replication folder with `quarto render data_annex.qmd`. Delete `models/data_annex/` to re-estimate the additional models; the matched comparison then needs the leaked file, which cannot distribute. Comment it out if you want to render the annex without it.
+
+# References
+
+::: {#refs}
+:::
