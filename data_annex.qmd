@@ -146,7 +146,7 @@ n_officer_known <- sum(!is.na(mz$officer))
 
 This annex accompanies our PSA manuscript. It reports the descriptive statistics behind the numbers in the manuscript and in the response, the regression models in the revised manuscript and their ordered logit versions, the additional models the reviewer asked for, and the population figures behind the death rates. Everything is computed from the processed file `mediazona_cases_processed_2026-10-24.csv`, which contains `r format(n_records, big.mark = ",")` records.
 
-Our data cover documented fatalities. Ethnicity is inferred from names, for which we use two classifiers. The Bessudnov et al. classifier gives each name a probability of belonging to each group and a most likely group; the Memorial classifier gives probabilities based on surnames only. The manuscript uses the Bessudnov et al. classifier. Finally, the rank variable follows our rank reference table. The descriptive tables use six rank groups: enlisted personnel (privates and seamen), sergeants (including petty officers), warrant officers (*praporshchiki* and *michmany*), and junior, senior and general officers. The ordered models combine enlisted personnel and sergeants into one group. The binary officer variable equals one for junior, senior and general officers, including `r sum(mz$rank_coding_status == "Officer, level unknown")` records that describe the person only as an officer.
+Our data cover documented fatalities. Ethnicity is inferred from names, for which we use two classifiers. The Bessudnov et al. classifier gives each name a probability of belonging to each group and a most likely group; the Memorial classifier gives probabilities based on surnames only. The manuscript uses the Bessudnov et al. classifier. Finally, the rank variable follows our rank reference table. The descriptive tables use six rank groups: enlisted personnel (privates and seamen), sergeants (including petty officers), warrant officers (*praporshchiki* and *michmany*), and junior, senior and general officers. In ordered models, we combine enlisted personnel and sergeants into one group, with the binary officer variable is one for junior, senior and general officers, including `r sum(mz$rank_coding_status == "Officer, level unknown")` records that describe the person simply as an officer.
 
 The additional models are estimated in this document and saved to `models/data_annex/`.
 
@@ -185,11 +185,11 @@ tibble(
   show_table("Records and availability of key variables")
 ```
 
-The two NESE scores are probabilities. The Memorial score (`ethn_non_e_slavs`) is one minus the probabilities that a surname is Russian, Ukrainian or Belarusian. The Bessudnov et al. score (`nese_bessudnov`) is one minus the probability that the first name and surname pair is Belarusian, Russian or Ukrainian. A coefficient on either score compares a name scored zero with a name scored one.
+The two NESE scores are probabilities. The Memorial score (`ethn_non_e_slavs`) is one minus the probabilities that a surname is Russian, Ukrainian or Belarusian. The Bessudnov et al. score (`nese_bessudnov`) is one minus the probability that the first name and surname pair is Belarusian, Russian or Ukrainian.
 
-Force type comes from the Mediazona `type` field. "Other" contains railway troops, units of the Interior Ministry, the Investigative Committee, the FSB, the FSO, the National Guard (Rosgvardiya) and spetsnaz. The airborne troops (VDV) are coded as Army. Army, Navy and Other together are the subset used in Model 8; the field mixes branches, agencies and recruitment channels, so we do not label this subset "professional".
+We parse force type from the Mediazona `type` field. Besides commonly recognizable categories, we have "Other" category, where we lump railway troops, units of the Interior Ministry, the Investigative Committee, the FSB, the FSO, the National Guard (Rosgvardiya) and spetsnaz. The airborne troops (VDV) are coded as Army. Army, Navy and Other together are the "professional" subset used in Model 8.
 
-The regional variables are taken from the home region of each record. Income quintile is coded 1 to 5. Regional ethnic composition has three categories, with regions where non-Eastern Slavs form the majority as the reference. National republic and large city (one of sixteen cities with more than one million residents) are dummies.
+The regional variables are derived from the home region of each record, where that is recognizeable. Income quintile come from Rosstat's data and is coded 1 to 5. Regional ethnic composition has three categories, with regions where non-Eastern Slavs form the majority as the reference. National republic and large city (one of sixteen cities with more than one million residents) are dummies.
 
 ## Dates
 
@@ -823,9 +823,9 @@ All models use the same base sample: records with known officer status, a home r
 
 ## Specification
 
-All additional models are linear probability models estimated with `fixest::feols`. Unless noted otherwise, the outcome is officer status (junior, senior or general officer = 1; enlisted personnel, sergeants and warrant officers = 0). Coefficients are reported in percentage points. Standard errors are clustered by home region.
+All additional models are linear probability models which we estimate using the `feols` routine from package `fixest`. Unless noted otherwise, the outcome is officer status. Coefficients are reported in percentage points. Standard errors are clustered by home region.
 
-The base sample contains records with known officer status, a home region in Russia, and a valid Bessudnov et al. prediction, as in the manuscript models (@sec-manuscript-models). All Bessudnov et al. groups are included, with Buryat, Tuvan and Yakut names merged into one indigenous Siberian group. Jewish-classified names are in the models but their coefficients are not reported. Inferred sex is not used (reviewer comment 21). Controls are force type, age group (with missing age as its own group) and large-city residence. All models include region fixed effects, which absorb income quintile, national republic, regional ethnic composition and anything else that does not vary within a region, so these regional variables are not in the models.
+In the base sample, we include records that have known officer status, a home region in Russia, and a valid Bessudnov et al. prediction, as in the manuscript models (@sec-manuscript-models). All Bessudnov et al. groups are included, with Buryat, Tuvan and Yakut names merged into one indigenous Siberian group. Jewish-classified names are in the models but their coefficients are not reported as their estimates are unstable (noted by reviewer, and we agree). Inferred sex is not used (as per reviewer comment). Controls are force type, age group (with missing age as its own group) and large-city residence. All models include region fixed effects, which absorb income quintile, national republic, regional ethnic composition and anything else that does not vary within a region, so these regional variables are not in the models.
 
 ```{r additional-fit, eval = refit_models}
 dir.create("models/data_annex", showWarnings = F, recursive = T)
@@ -1142,8 +1142,6 @@ annex_coefficients |>
   transmute(Term = term, `Estimate, pp` = 100 * estimate, `Clustered SE, pp` = 100 * se_cluster, p = format_p(p_cluster)) |>
   show_table("Rank missing in the source: force type, age and year of death (Model E2)", digits = 3)
 ```
-
-The outcome is one when the rank field is empty in the source. A positive coefficient means a higher chance that rank is missing.
 
 The NESE score coefficient for missing rank is `r pp("E1", "nese_bessudnov")` points (SE `r se_pp("E1", "nese_bessudnov")`), against a missing share of `r sprintf("%.1f", 100 * diagnostics$outcome_mean[diagnostics$id == "E1"])`%. Groups that differ from Eastern Slavic names at p < 0.05: `r significant_groups("E2")`. Force type and year of death have much larger coefficients, as the second table shows.
 
