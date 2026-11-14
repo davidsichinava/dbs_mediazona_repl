@@ -83,6 +83,8 @@ read_output("table_1_missing_values.csv") |>
   typst_table()
 ```
 
+{{< pagebreak >}}
+
 ```{r}
 #| label: tbl-population
 #| tbl-cap: "Distribution of inferred nationality group in the Mediazona dataset vs 2020 census"
@@ -96,8 +98,6 @@ read_output("table_2_population_deaths_by_group.csv") |>
   rename(`% of deaths documented by Mediazona` = `% of deaths`) |>
   typst_table(widths = c("2.4fr", rep("1fr", 6)), size = "9pt")
 ```
-
-Population and men aged 18-54 from the 2020 census (Rosstat 2020, volume 5, table 8), by Bessudnov et al. group. Men aged 18-19 are estimated as 40% of men aged 15-19. Percentages are out of everyone with a known nationality; nationalities without a classifier group count in the 100% but are not shown.
 
 {{< pagebreak >}}
 
@@ -144,7 +144,7 @@ read_output("table_3_deaths_by_district.csv") |>
   typst_table(widths = c("2.2fr", "1fr", "1fr", "1.2fr", "1.6fr"))
 ```
 
-Men aged 18-54 on 1 January 2022 (Rosstat, with the results of the 2020 census). The leak shares are as reported in the manuscript and are not computed from the Mediazona data.
+{{< pagebreak >}}
 
 ```{r}
 #| label: tbl-ranks
@@ -156,7 +156,6 @@ read_output("table_4_rank_by_name_group.csv") |>
   typst_table()
 ```
 
-Records with a known rank group and a valid Bessudnov et al. prediction. Column percentages.
 
 {{< pagebreak >}}
 
@@ -191,10 +190,14 @@ Linear probability models with region fixed effects. Models 1-4: officer (junior
 
 ![Distribution of the Mediazona KIA data by regions (population corrected)](figures_and_tables/figure_1_map_casualty_per_male_pop.png){#fig-map width="100%"}
 
-![Distribution of ranks by the type of armed forces](figures_and_tables/figure_2_rank_by_force_type.png){#fig-force-type width="100%"}
+{{< pagebreak >}}
+
+![Distribution of ranks by force type](figures_and_tables/figure_2_rank_by_force_type.png){#fig-force-type width="100%"}
 
 {{< pagebreak >}}
 
 ![Adjusted group differences between Eastern Slavs, Tatars/Bashkirs and select minority groups.](figures_and_tables/figure_3_group_differences_senior.png){#fig-senior width="100%"}
+
+{{< pagebreak >}}
 
 ![Flow chart of data generation process described in Driscoll et al, 2025 and the current text.](figures_and_tables/figure_4_flow_chart_data_generation.png){#fig-flow width="100%"}

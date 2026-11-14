@@ -399,7 +399,7 @@ tibble(
   Description = c(
     "Total number of records",
     "Missing in rank variable",
-    "Missing in the type of forces",
+    "Missing in force type",
     "Missing in region variable",
     "Missing in the date of birth (DOB) variable"
   ),
