@@ -1,9 +1,4 @@
 # Nationalities by region from the 2020 census (VPN-2020), table "Национальный состав населения".
-# One sheet per region; column A holds the nationality, column B the total population
-# (urban and rural, men and women). Excel indentation in column A marks the row type:
-# indent 1 is a nationality, indent 2 a subgroup counted within the nationality above it,
-# indent 0 totals and notes. The output lists every nationality and subgroup with its
-# count in each region and the region where most of its members live.
 # Source: https://fadn.gov.ru/otkritoe-agenstvo/vserossijskaya-perepis-naseleniya-2020/file-download/qj8-sbvyq8bcn5ryvreagigm8pno9rg9
 
 library(tidyverse)

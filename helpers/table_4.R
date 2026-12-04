@@ -1,6 +1,4 @@
-# Table 4 is generated from fitted models, not manually typed significance flags.
-# Defaults use each model's covariance: normal inference for ordered logit,
-# residual t inference for lm, and the stored inference convention for fixest.
+# Table 4 is generated from fitted models
 
 table_4_markers <- function(p, convention = c("stars", "tilde"), alpha = 0.05) {
   convention <- match.arg(convention)

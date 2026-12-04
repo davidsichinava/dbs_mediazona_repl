@@ -1,8 +1,4 @@
-# Ordered logit Models 0-10 of the submitted manuscript (Table 4 and reviewer comment 4).
-# Kept for the record: the saved objects in models/model_0.rds ... model_10.rds come from
-# this code and are reported in the data annex. analysis.R no longer runs it.
-# Run after the data preparation in analysis.R. Model 9 needs `leaked_full`, the records
-# matched to the leaked 2017 file, which we do not share for privacy reasons.
+# Ordered logit Models 0-10 of the submitted manuscript 
 
 null_model_fe <- ordinal::clmm(rank_large_f ~  1 + (1|region), data = mz_natl_ranks_ethn_type |> filter(!is.na(rank_large_f)))
 write_rds(null_model_fe, "models/model_0.rds")

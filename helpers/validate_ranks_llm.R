@@ -1,16 +1,3 @@
-# Validate the regex rank coding with three LLM coders (reviewer comment 15).
-# Run from the replication folder. Each distinct rank string is coded blind by
-# Claude, GPT and Gemini with the same prompt (helpers/rank_llm_prompt.md).
-#
-# Requirements:
-# - ellmer >= 0.5.0 (install.packages("ellmer"))
-# - API keys in .Renviron: ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY
-# - The JSON cache built by process_data.R in processed_data/cache/json_cases/
-#   (the processed CSV does not keep the raw rank text)
-#
-# Results for each coder are saved to results/rank_validation/. A coder whose
-# file already exists is not re-run; delete the file to code again.
-
 library(tidyverse)
 library(ellmer)
 

@@ -1,7 +1,4 @@
 # Helpers for the data annex. Models and sample decisions are in analysis.R.
-# No names, dates of birth, source links or record identifiers are written to tables.
-stopifnot(requireNamespace("MASS", quietly = TRUE), requireNamespace("ordinal", quietly = TRUE),
-          requireNamespace("fixest", quietly = TRUE))
 
 annex_prepare_data <- function(data) {
   data |>
