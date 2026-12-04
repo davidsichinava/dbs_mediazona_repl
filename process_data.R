@@ -195,10 +195,16 @@ mz_natl_ranks_ethn_type |>
     )
   ) -> mz_natl_ranks_ethn_type_write
 
-# Save the final processed data frame. Re-running on the same day overwrites
-# this path. This export retains names; it is not the de-identified public file.
+# Save the final processed data frame in two versions. Re-running on the same day
+# overwrites both paths.
+# 1. With names, for the matched-sample check in the data annex. Kept locally, not shared.
+# 2. Without names, file names and source links: the file analysis.R and the annex read.
 
 path_processed_data <- paste0("processed_data/mediazona_cases_processed_", Sys.Date(), ".csv")
 
 mz_natl_ranks_ethn_type_write |>
+  write_csv(str_replace(path_processed_data, ".csv$", "_with_names.csv"))
+
+mz_natl_ranks_ethn_type_write |>
+  select(-c(name, last_name, first_name, patronymic, file_name, source)) |>
   write_csv(path_processed_data)

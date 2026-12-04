@@ -20,4 +20,4 @@ Run corresponding Quarto markdown documents to render respective documents.
 
 ## If you are viewing these files on Harvard Dataverse
 
-Harvard Dataverse blocks uploads of Jupyter notebooks, so the folder ruEthnicNamesPublic (the name classifier by Bessudnov et al.) is not included here. To run the name classification, please use the GitHub repository: https://github.com/davidsichinava/dbs_mediazona_repl.
+* Harvard Dataverse blocks uploads of Jupyter notebooks, so the folder ruEthnicNamesPublic (the name classifier by Bessudnov et al.) is not included here. To run the name classification, please use the GitHub repository: https://github.com/davidsichinava/dbs_mediazona_repl.

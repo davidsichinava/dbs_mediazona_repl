@@ -27,8 +27,12 @@ invisible(loadNamespace("fixest"))
 
 source("helpers/table_4.R")
 
-# Same processed file as analysis.R
+# Same processed file as analysis.R, without names
 data_file <- "processed_data/mediazona_cases_processed_2026-10-24.csv"
+
+# The version with names is needed only to refit the matched-sample model. It is kept
+# locally and is not shared.
+names_file <- "processed_data/mediazona_cases_processed_2026-10-24_with_names.csv"
 
 options(knitr.kable.NA = "")
 
@@ -853,6 +857,7 @@ leak <- read_csv(leak_path, show_col_types = F) |>
   mutate(dob = as.Date(dob))
 
 mz |>
+  left_join(read_csv(names_file, show_col_types = F) |> select(uid, name), by = "uid") |>
   filter(str_detect(birth, "^\\d{2}\\.\\d{2}\\.\\d{4}$")) |>
   mutate(dob = lubridate::dmy(birth, quiet = T)) |>
   filter(!is.na(dob)) -> mz_with_dob
