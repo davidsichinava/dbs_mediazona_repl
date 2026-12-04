@@ -25,7 +25,8 @@ args = parser.parse_args()
 
 server = args.server.rstrip("/")
 headers = {"X-Dataverse-key": os.environ["DATAVERSE_TOKEN"]}
-skip_dirs = {".git", ".github"}
+# ruEthnicNamesPublic is the Bessudnov et al. repository; the README points to it on GitHub
+skip_dirs = {".git", ".github", "ruEthnicNamesPublic"}
 
 
 def get_json(url, **kwargs):
