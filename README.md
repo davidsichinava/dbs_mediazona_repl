@@ -17,3 +17,7 @@ Run `analysis.R` to replicate tables and figures referenced in the manuscript. I
 ## Figures and tables, data annex
 
 Run corresponding Quarto markdown documents to render respective documents.
+
+## If you are viewing these files on Harvard Dataverse
+
+HD bars ipython notebooks from uploading. If you'd like to run name classification, please use source Github repository (https://github.com/davidsichinava/dbs_mediazona_repl) instead.
