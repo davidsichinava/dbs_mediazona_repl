@@ -1,24 +1,35 @@
 name: Upload replication files to Dataverse
 
 # Runs when a GitHub release is published, or by hand from the Actions tab.
-# Uploads as a draft: check it on Dataverse and publish it there.
+# Uploads the whole repository as a draft: check it on Dataverse and publish it there.
+# Files already in the dataset are skipped. To upload changed files again, run it by
+# hand with "replace" ticked.
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      replace:
+        description: "Replace files that are already in the dataset"
+        type: boolean
+        default: false
 
 jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
-      - name: Send replication files to Dataverse
-        uses: IQSS/dataverse-uploader@v1.7
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Send repository to Dataverse
+        env:
           DATAVERSE_TOKEN: ${{ secrets.DATAVERSE_TOKEN }}
-          DATAVERSE_SERVER: https://dataverse.harvard.edu
-          DATAVERSE_DATASET_DOI: doi:10.7910/DVN/Y0YFX3
-          # The whole repository is uploaded (no GITHUB_DIR).
-          # DELETE: False keeps files already in the dataset. Set it to True to make
-          # the dataset mirror the repository, which removes anything added by hand.
-          DELETE: False
-          PUBLISH: False
+        run: >
+          python .github/scripts/dataverse_upload.py
+          https://dataverse.harvard.edu doi:10.7910/DVN/Y0YFX3
+          ${{ (github.event_name == 'release' || inputs.replace) && '--replace' || '' }}
