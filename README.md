@@ -1,4 +1,5 @@
-## How Russian is Russia’s Military? (Under review in Post-Soviet Affairs)
+## How Russian is Russia’s Military? (accepted in Post-Soviet Affairs)
+
 ### Replication materials
 
 ## Data download
