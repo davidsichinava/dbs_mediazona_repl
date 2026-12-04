@@ -1,5 +1,13 @@
-raw_json/json_cases/
-processed_data/mediazona_cases_processed_2026-08-04.csv
 manuscript_replication.zip
-processed_data/cache/
 submission.zip
+
+# Files with names of the dead. They stay on disk but are not tracked,
+# except the processed file that analysis.R and data_annex.qmd read.
+processed_data/*
+!processed_data/mediazona_cases_processed_2026-10-24.csv
+raw_json/
+results/last_names.csv
+results/mz_lf*
+
+# Old reviewer-check models, not used by the current code. Large, and may store the model data
+models/reviewer_checks/
